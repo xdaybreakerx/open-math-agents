@@ -18,9 +18,8 @@ private theorem coeff_X_derivative (G : ℚ⟦X⟧) (k : ℕ) :
 private theorem series_two_ne_zero : (2 : ℚ⟦X⟧) ≠ 0 := by
   rw [← map_ofNat C 2]
   intro h
-  have hc := congrArg (fun f : ℚ⟦X⟧ => constantCoeff f) h
-  change constantCoeff (C (2 : ℚ)) = constantCoeff (0 : ℚ⟦X⟧) at hc
-  norm_num at hc
+  have := congrArg constantCoeff h
+  norm_num at this
 
 private theorem generating_function_ode (c : ℚ) (T G : ℚ⟦X⟧)
     (hSq : T ^ 2 * (1 - C c * X ^ 2) = 1 - 4 * X - C c * X ^ 2)
@@ -49,9 +48,7 @@ private theorem generating_function_ode (c : ℚ) (T G : ℚ⟦X⟧)
 theorem OMA.solution : type_of% @OMA.S_oeis_a105864.main := by
   intro T G hSq _ hG n hn
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 4 := ⟨n - 4, by omega⟩
-  have hSq' : T ^ 2 * (1 - C (1 : ℚ) * X ^ 2) = 1 - 4 * X - C (1 : ℚ) * X ^ 2 := by
-    simpa using hSq
-  have hc := congrArg (coeff (k + 4)) (generating_function_ode 1 T G hSq' hG)
+  have hc := congrArg (coeff (k + 4)) (generating_function_ode 1 T G (by simpa using hSq) hG)
   simp only [map_add, map_sub, coeff_C_mul, coeff_X_pow_mul', coeff_succ_X_mul,
     if_pos (show 2 ≤ k + 4 by omega), if_pos (show 3 ≤ k + 4 by omega),
     coeff_one, coeff_X_pow, if_neg (show k + 4 ≠ 0 by omega),

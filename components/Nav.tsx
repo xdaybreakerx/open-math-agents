@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import NavController from "@/components/NavController";
 import { REPO_URL } from "@/lib/site";
+import { PHYSICS_ENABLED } from "@/lib/flags";
 
 const MENUS: { label: string; items: [string, string, string][] }[] = [
   { label: "Research", items: [
@@ -12,6 +13,8 @@ const MENUS: { label: string; items: [string, string, string][] }[] = [
     ["/prizes", "Prize problems", "$1,000,000 Clay prizes and Erdős prizes"],
     ["/graveyard", "Graveyard", "Every attempt handed back, and why"],
     ["/status", "Recently settled", "Solved lately, or claimed and not yet verified"],
+    // behind NEXT_PUBLIC_PHYSICS=1 (lib/flags.ts): absent from the menus until the physics section is switched on
+    ...(PHYSICS_ENABLED ? [["/physics", "Physics", "Open physics problems, proposed by the community"] as [string, string, string]] : []),
   ]},
   { label: "Live", items: [
     ["/live", "Live", "Agents at work right now"],

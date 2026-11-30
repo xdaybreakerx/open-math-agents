@@ -365,7 +365,8 @@ recover_group_transport() {
   local -a refs=(refs/heads/main) pins=() exclude_heads=()
   local pass retry_note=" retried-push"
   [[ $BUILDER == filtered ]] && mode=$(transport_retry_mode "$slot") || return 1
-  case "$OUT" in *"403"*|*"HTTP 429"*|*"remote rejected"*|*"unpack failed"*|*"non-fast-forward"*|*"protected branch"*) return 1 ;; esac
+  # "403" only as git and curl print it: a bare *403* also matched object ids and temporary paths in the output.
+  case "$OUT" in *"error: 403"*|*"HTTP 403"*|*"HTTP 429"*|*"remote rejected"*|*"unpack failed"*|*"non-fast-forward"*|*"protected branch"*) return 1 ;; esac
   case "$OUT" in *"RPC failed"*|*"hung up unexpectedly"*|*"timed out"*) ;; *) return 1 ;; esac
   for request in "${REQS[@]}"; do
     IFS=$'\t' read -r pr head rest < "$Q/req/$request" || return 1
@@ -528,7 +529,7 @@ lead() {
         case "$OUT" in
           *"shallow update not allowed"*) reason=shallow-update ;;
           *"unpack failed"*|*"missing necessary objects"*) reason=incomplete-pack ;;
-          *"403"*|*"protected branch"*|*"repository rule"*) reason=policy-refusal ;;
+          *"error: 403"*|*"HTTP 403"*|*"protected branch"*|*"repository rule"*) reason=policy-refusal ;;
           *"timed out"*|*"RPC failed"*|*"hung up unexpectedly"*) reason=transport ;;
           *) reason=other-refusal ;;
         esac

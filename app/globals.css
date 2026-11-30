@@ -779,3 +779,100 @@ html { scroll-padding-block-start: 76px; }
 @media (max-width: 640px) {
   .map-controls .input, .map-controls .select { flex-basis: 100%; width: 100%; }
 }
+/* physics section (app/physics, behind NEXT_PUBLIC_PHYSICS=1) */
+.phys-hero { padding: 48px 0 8px; }
+.phys-sec { padding: 36px 0 8px; }
+.phys-sec:last-child { padding-bottom: 60px; }
+.phys-hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -0.02em; margin: 18px 0 14px; max-width: 20ch; }
+.phys-hero h1 em { color: var(--accent); font-style: italic; }
+.phys-hero .lead { color: var(--muted); font-size: 1.08rem; max-width: 70ch; margin: 0 0 22px; }
+.phys-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.phys-contracts { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.phys-contracts li { display: flex; }
+.phys-contract { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; background: var(--bg); text-decoration: none; }
+.phys-contract:hover { background: var(--bg-2); }
+.phys-contract-n { font-family: var(--serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.phys-contract-t { color: var(--muted); font-size: 0.84rem; }
+@media (max-width: 860px) { .phys-contracts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .phys-contracts { grid-template-columns: 1fr; } .phys-contract { flex-direction: row; flex-wrap: wrap; align-items: baseline; } .phys-contract-n { font-size: 1.4rem; margin-left: auto; } .phys-contract-t { flex-basis: 100%; } }
+.badge.phys-v { text-decoration: none; font-weight: 600; }
+.badge.phys-v-lean { color: var(--text); border-color: var(--text); }
+.badge.phys-v-certified { color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+.badge.phys-v-reproducible { color: var(--muted); border-style: dashed; border-color: var(--muted); }
+.badge.phys-v-review { color: var(--faint); }
+.phys-empty { border: 1px dashed var(--line-2); border-radius: var(--radius); padding: 22px 22px; color: var(--muted); background: var(--bg-2); }
+.phys-empty b { color: var(--text); }
+.phys-empty p { margin: 6px 0 0; }
+.phys-empty a { color: var(--accent); }
+.phys-by { color: var(--faint); font-size: 0.8rem; white-space: nowrap; }
+.phys-ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 80ch; }
+.phys-ol a { color: var(--accent); }
+.phys-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.statement.phys-small { font-size: 1.05rem; }
+.phys-text { color: var(--text); }
+.phys-text p { margin: 0 0 0.7em; }
+.phys-refs { margin: 6px 0 0; padding-left: 1.3em; font-size: 0.88rem; overflow-wrap: anywhere; }
+.phys-refs a { color: var(--accent); }
+.phys-note { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 14px; }
+.phys-kv dd { color: var(--muted); }
+.phys-fine { color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
+.phys-fine a { color: var(--accent); }
+.phys-fine code, .phys-files code { font-family: var(--mono); font-size: 0.8em; background: var(--bg-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.phys-flag { border-color: var(--text); }
+.phys-files { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.phys-files li { display: grid; gap: 2px; font-size: 0.86rem; }
+.phys-files span { color: var(--faint); font-size: 0.82rem; }
+.phys-details { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.phys-details summary { cursor: pointer; font-weight: 600; }
+.prose .phys-fine { color: var(--muted); }
+
+/* physics proposal form (components/ProposalBuilder.tsx) */
+.pb { display: grid; gap: 16px; margin: 18px 0 8px; padding: 20px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg); }
+.pb-help { color: var(--faint); font-size: 0.85rem; margin: 0; }
+.pb-l { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+.pb-l .input { font-weight: 400; }
+.pb textarea.input { resize: vertical; line-height: 1.5; font-family: var(--sans); }
+.pb-count { justify-self: end; margin-top: -24px; font-weight: 400; color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.pb-count.bad { color: var(--live); }
+.pb-id { display: flex; align-items: center; gap: 6px; font-weight: 400; font-family: var(--mono); font-size: 0.82rem; color: var(--faint); }
+.pb-id .input { font-family: var(--mono); font-size: 0.9rem; min-width: 0; flex: 1; }
+@media (max-width: 560px) { .pb { padding: 14px; } .pb-id { flex-wrap: wrap; } .pb-id > span:first-child { flex-basis: 100%; } }
+.pb-f { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pb-f legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; padding: 0; }
+.pb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pb-chips .tab:disabled { opacity: 0.45; cursor: default; }
+.pb-verify { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .pb-verify { grid-template-columns: 1fr; } }
+.pb-radio { position: relative; display: grid; gap: 4px; padding: 12px 14px 12px 40px; border: 1px solid var(--line-2); border-radius: 12px; cursor: pointer; font-size: 0.86rem; color: var(--muted); }
+.pb-radio input { position: absolute; left: 14px; top: 15px; margin: 0; accent-color: var(--accent); }
+.pb-radio b { color: var(--text); font-size: 0.95rem; }
+.pb-radio.on { border-color: var(--accent); background: var(--accent-tint); }
+.pb-acc { color: var(--faint); font-size: 0.8rem; }
+.pb-row { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 12px; }
+@media (max-width: 640px) { .pb-row { grid-template-columns: 1fr; } }
+.pb-out { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.pb-status { font-size: 0.9rem; }
+.pb-ok { color: var(--ok); font-weight: 600; }
+.pb-errs { margin: 8px 0 0; padding-left: 1.2em; color: var(--live); font-size: 0.86rem; }
+.prose pre.pb-json { margin: 0; max-height: 320px; overflow: auto; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.searchbar.phys-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.searchbar.phys-search .select:last-child { grid-column: auto; }
+@media (max-width: 560px) {
+  .row.phys-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .row.phys-row .side { flex-direction: row; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .phys-by { white-space: normal; }
+}
+.phys-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 6px; }
+@media (max-width: 640px) { .phys-cards { grid-template-columns: 1fr; } }
+.prose a.phys-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; background: var(--bg); }
+.prose a.phys-card:hover { background: var(--bg-2); }
+.phys-card dl { margin: 0; display: grid; gap: 2px; font-size: 0.88rem; }
+.phys-card dt { color: var(--faint); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+.phys-card dd { margin: 0; color: var(--text); }
+.phys-feed li { grid-template-columns: auto 1fr; }
+.phys-feed time { white-space: nowrap; }
+@media (max-width: 560px) { .kv.phys-kv { grid-template-columns: 1fr; gap: 2px; } .kv.phys-kv dd { margin-bottom: 8px; } }
+.pb-prev { margin-top: -8px; font-size: 0.88rem; }
+.pb-preview { margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); font-size: 1.08rem; }

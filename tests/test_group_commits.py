@@ -199,7 +199,9 @@ lead
                     (root / "merger_out.txt").touch()
                     hook = remote / "hooks/pre-receive"
                     hook.write_text("#!/bin/sh\nrm -f hooks/pre-receive\n"
-                                    "echo 'remote detail that stays private' >&2\nexit 1\n")
+                                    "echo 'remote detail that stays private' >&2\n"
+                                    # an object id with 403 in it is not an HTTP 403 (this made the test flaky)
+                                    "echo 'see object 4030c0ffee' >&2\nexit 1\n")
                     hook.chmod(0o755)
                 # These are independent pushes to a local fixture repository.
                 env = dict(os.environ, GITHUB_WORKSPACE=str(root), Q=str(spool), OMA_PUSH_GAP="0")

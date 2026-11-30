@@ -15,14 +15,9 @@ private theorem image_bounds (P : ℤ[X]) (m p : ℕ) [NeZero m] [NeZero p] :
     congr 1
     exact Subsingleton.elim _ _
   have eq_img : (imageSet P (m*p)).image f = imageSet P m := by
-    ext y
-    simp only [imageSet, Finset.mem_image, Finset.mem_univ, true_and]
-    constructor
-    · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
-      exact ⟨f x, (commute x).symm⟩
-    · rintro ⟨x, rfl⟩
-      obtain ⟨t, rfl⟩ := ZMod.castHom_surjective (dvd_mul_right m p) x
-      exact ⟨_, ⟨t, rfl⟩, commute t⟩
+    simp only [imageSet, Finset.image_image]
+    rw [show f ∘ _ = P.eval₂ (Int.castRingHom (ZMod m)) ∘ f from funext commute,
+      ← Finset.image_image, Finset.image_univ_of_surjective (ZMod.castHom_surjective _)]
   constructor
   · rw [← eq_img]
     exact Finset.card_image_le
@@ -43,10 +38,7 @@ private theorem image_bounds (P : ℤ[X]) (m p : ℕ) [NeZero m] [NeZero p] :
             have hs : (f x).val = (f y).val := congrArg ZMod.val (congrArg Prod.snd he)
             simpa only [f, ZMod.castHom_apply, ZMod.cast_eq_val, ZMod.val_natCast] using hs
           apply ZMod.val_injective
-          calc
-            _ = x.val % m + m * (x.val / m) := (Nat.mod_add_div _ _).symm
-            _ = y.val % m + m * (y.val / m) := by rw [hr, hq]
-            _ = _ := Nat.mod_add_div _ _
+          rw [← Nat.mod_add_div x.val m, ← Nat.mod_add_div y.val m, hq, hr]
       _ = _ := by simp
 
 theorem OMA.solution : type_of% @OMA.S_mo_432164.main := by

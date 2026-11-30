@@ -150,7 +150,7 @@ lemma subset_count (P : Finset ℕ) (M n t : ℕ) (hnt : n ≤ t)
   have bound := (card_le_card cover).trans (card_image_le (s := pairs) (f := join))
   simpa only [pairs, card_product, card_powersetCard, G] using bound
 
-lemma extract_mod_mul (h1 : H1) {k L n : ℕ} (hL : 0 < L) (hkL : Nat.Coprime k L)
+lemma extract_mod_mul (h1 : H1) {k L n b : ℕ} (hL : 0 < L) (hkL : Nat.Coprime k L)
     {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≤ b ∧ ¬ p ∣ k * L ∧ k ∣ p - 1 ∧ p - 1 ∣ k * L)
     (hdav : (Monoid.exponent (ZMod L)ˣ : ℝ) *

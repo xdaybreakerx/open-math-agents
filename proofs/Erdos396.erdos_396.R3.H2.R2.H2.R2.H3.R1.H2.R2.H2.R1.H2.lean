@@ -30,86 +30,6 @@ theorem f2 : ∀ p a n : ℕ, p.Prime → 0 < n → p ^ a ∣ n + 1 →
       have hmod := mod_of_dvd_succ (by omega) hdj
       refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hj1, Nat.le_log_of_pow_le hp.one_lt (by omega)⟩, by omega⟩
 
-theorem f4 : ∀ p a n : ℕ, p.Prime → 0 < n → p ^ a ∣ n + 1 →
-    a ≤ ((Finset.Ico 1 (Nat.log p n + 2)).filter fun j => p ≤ 2 * ((n / p ^ (j - 1)) % p)).card := by
-  intro p a n hp hn hd
-  calc a = (Icc 1 a).card := by simp
-    _ ≤ _ := by
-      apply Finset.card_le_card
-      intro j hj
-      obtain ⟨hj1, hja⟩ := Finset.mem_Icc.mp hj
-      obtain ⟨t, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : j ≠ 0)
-      have hdj : p ^ (t + 1) ∣ n + 1 := (pow_dvd_pow p hja).trans hd
-      have hq : 0 < p ^ t := pow_pos hp.pos t
-      have hP : 0 < p ^ (t + 1) := pow_pos hp.pos _
-      have hmod := mod_of_dvd_succ hP hdj
-      have hle : p ^ (t + 1) ≤ n + 1 := Nat.le_of_dvd (Nat.succ_pos n) hdj
-      have hpt : p ^ t * 2 ≤ p ^ (t + 1) := by
-        rw [pow_succ]; exact Nat.mul_le_mul_left _ hp.two_le
-      have hlog : t ≤ Nat.log p n := Nat.le_log_of_pow_le hp.one_lt (by omega)
-      have hdigit : n / p ^ t % p = p - 1 := by
-        rw [← Nat.mod_mul_right_div_self, ← pow_succ, hmod]
-        have e : p * p ^ t = p ^ (t + 1) := by ring
-        apply Nat.div_eq_of_lt_le
-        · rw [Nat.sub_one_mul]
-          omega
-        · rw [Nat.sub_add_cancel hp.one_le]
-          omega
-      refine Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨by omega, by omega⟩, ?_⟩
-      have h' : p ≤ 2 * (n / p ^ t % p) := by
-        rw [hdigit]
-        have := hp.two_le
-        omega
-      simpa only [Nat.succ_sub_one, Nat.add_sub_cancel] using h'
-
-theorem f1 : ∀ p a n : ℕ, p.Prime → p ^ a ∣ n + 1 → a ≤ (Nat.centralBinom n).factorization p := by
-  intro p a n hp hd
-  have : Fact p.Prime := ⟨hp⟩
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · have : p ^ a ≤ 1 := Nat.le_of_dvd one_pos (by simpa using hd)
-    have : a = 0 := by
-      by_contra h
-      have := Nat.pow_le_pow_right hp.pos (Nat.one_le_iff_ne_zero.mpr h)
-      have := hp.two_le
-      simp at *; omega
-    omega
-  · rw [Nat.factorization_def _ hp, Nat.centralBinom,
-      padicValNat_choose (p := p) (n := 2 * n) (k := n) (b := Nat.log p (2 * n) + 1) (by omega)
-        (by omega), show 2 * n - n = n by omega]
-    refine (f2 p a n hp hn hd).trans (Finset.card_le_card ?_)
-    intro j hj
-    simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_Ico] at hj ⊢
-    exact ⟨⟨hj.1.1, by omega⟩, by omega⟩
-
-theorem f3 : ∀ p a n : ℕ, p.Prime → 0 < n → p ^ a ∣ n + 1 →
-    a ≤ ∑ j ∈ Ico 1 (2 * n + 1), ((2 * n) / p ^ j - 2 * (n / p ^ j)) := by
-  intro p a n hp hn hd
-  calc a = ∑ j ∈ Icc 1 a, 1 := by simp
-    _ ≤ ∑ j ∈ Icc 1 a, ((2 * n) / p ^ j - 2 * (n / p ^ j)) := by
-      apply Finset.sum_le_sum
-      intro j hj
-      obtain ⟨hj1, hja⟩ := Finset.mem_Icc.mp hj
-      have hdj : p ^ j ∣ n + 1 := (pow_dvd_pow p hja).trans hd
-      have hpj : 2 ≤ p ^ j :=
-        le_trans hp.two_le (by simpa using Nat.pow_le_pow_right hp.pos hj1)
-      have hmod := mod_of_dvd_succ (by omega) hdj
-      have hdm := Nat.mod_add_div n (p ^ j)
-      have h3 : (2 * n) / p ^ j = 2 * (n / p ^ j) + 1 := by
-        apply Nat.div_eq_of_lt_le
-        · have : (2 * (n / p ^ j) + 1) * p ^ j = 2 * (p ^ j * (n / p ^ j)) + p ^ j := by ring
-          omega
-        · have : (2 * (n / p ^ j) + 1 + 1) * p ^ j = 2 * (p ^ j * (n / p ^ j)) + 2 * p ^ j := by ring
-          omega
-      omega
-    _ ≤ ∑ j ∈ Ico 1 (2 * n + 1), ((2 * n) / p ^ j - 2 * (n / p ^ j)) := by
-      apply Finset.sum_le_sum_of_subset
-      intro j hj
-      obtain ⟨hj1, hja⟩ := Finset.mem_Icc.mp hj
-      have hdj : p ^ j ∣ n + 1 := (pow_dvd_pow p hja).trans hd
-      have hle : p ^ j ≤ n + 1 := Nat.le_of_dvd (Nat.succ_pos n) hdj
-      have hjp : j < p ^ j := Nat.lt_pow_self hp.one_lt
-      exact Finset.mem_Ico.mpr ⟨hj1, by omega⟩
-
 theorem sumVal (p L : ℕ) [Fact p.Prime] :
     ∑ i ∈ range L, padicValNat p (i + 1) = padicValNat p L.factorial := by
   induction L with
@@ -165,8 +85,6 @@ theorem f5 : ∀ p k n : ℕ, p.Prime → k < n → p ^ (k + 1) ∣ n + 1 →
 
 section SqSieve
 open scoped Classical
-
-
 theorem sq_step (T m : ℕ) (hm : 1 ≤ m) : T / (m+1)^2 + T / (m+1) ≤ T / m := by
   rw [Nat.le_div_iff_mul_le hm]
   have hb : T / (m+1) * (m+1) ≤ T := Nat.div_mul_le_self T (m+1)
@@ -308,91 +226,7 @@ theorem f6 : ∀ k : ℕ, 1 ≤ k → ∀ C : ℕ, 2 ≤ C →
     omega
   exact sq_bound k C B (B.factorial ^ (k+1)) T hBA hB1 hcop hT
 
-theorem f7 : ∀ k : ℕ, 2 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (k + 1), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T :=
-  fun k hk => f6 k (by omega)
-
-theorem f8 : ∀ k : ℕ, 3 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (k + 1), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T :=
-  fun k hk => f6 k (by omega)
-
-theorem f9 : ∀ k : ℕ, 4 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (k + 1), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T :=
-  fun k hk => f6 k (by omega)
-
-theorem f10 : ∀ k : ℕ, 5 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (k + 1), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T :=
-  fun k hk => f6 k (by omega)
-
-theorem f12 : ∀ k : ℕ, 1 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (2 * k), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T := by
-  intro k hk C hC
-  obtain ⟨B₀, h⟩ := f6 k (by omega) C hC
-  refine ⟨B₀, fun B hB => h B ?_⟩
-  have := max_le_iff.mp hB
-  exact max_le_iff.mpr ⟨this.1, by omega⟩
-
-theorem f13 : ∀ k : ℕ, 2 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (2 * k), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T := by
-  intro k hk C hC
-  obtain ⟨B₀, h⟩ := f6 k (by omega) C hC
-  refine ⟨B₀, fun B hB => h B ?_⟩
-  have := max_le_iff.mp hB
-  exact max_le_iff.mpr ⟨this.1, by omega⟩
-
-theorem f14 : ∀ k : ℕ, 3 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (2 * k), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T := by
-  intro k hk C hC
-  obtain ⟨B₀, h⟩ := f6 k (by omega) C hC
-  refine ⟨B₀, fun B hB => h B ?_⟩
-  have := max_le_iff.mp hB
-  exact max_le_iff.mpr ⟨this.1, by omega⟩
-
-theorem f15 : ∀ k : ℕ, 4 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (2 * k), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T := by
-  intro k hk C hC
-  obtain ⟨B₀, h⟩ := f6 k (by omega) C hC
-  refine ⟨B₀, fun B hB => h B ?_⟩
-  have := max_le_iff.mp hB
-  exact max_le_iff.mpr ⟨this.1, by omega⟩
-
-theorem f16 : ∀ k : ℕ, 5 ≤ k → ∀ C : ℕ, 2 ≤ C →
-    ∃ B₀ : ℕ, ∀ B ≥ max B₀ (2 * k), ∃ T₀ : ℕ, ∀ T ≥ T₀,
-      C * ((range T).filter (fun u =>
-        let n := B.factorial ^ (k + 1) * (u + 1) - 1
-        ∃ i ≤ k, ∃ p : ℕ, p.Prime ∧ B < p ∧ p ^ 2 ∣ n - i)).card ≤ T := by
-  intro k hk C hC
-  obtain ⟨B₀, h⟩ := f6 k (by omega) C hC
-  refine ⟨B₀, fun B hB => h B ?_⟩
-  have := max_le_iff.mp hB
-  exact max_le_iff.mpr ⟨this.1, by omega⟩
-
 end SqSieve
-
 
 theorem f11 : ∀ p n : ℕ, p.Prime → (∃ r : ℕ, p ≤ 2 * (n / p ^ r % p)) →
     ∃ j : ℕ, 1 ≤ j ∧ p ^ j ≤ 2 * (n % p ^ j) := by

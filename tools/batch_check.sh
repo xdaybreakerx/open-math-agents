@@ -191,8 +191,9 @@ sys.exit(0 if d.get("verdict") in ("rejected", "fault") and (r.startswith("does 
 # rejection by check-proof.yml (rej.tsv, from the census job). Pull requests are grouped by the one file they add or
 # change; a group belongs to shard crc32(file) % SHARDS, and inside a group the oldest pull request is checked first and
 # alone, so a later copy of the same proof is never answered (and merged) before an earlier one: the first solve stays
-# with whoever filed first. Two picks in three take the group with the freshest head (new submissions are answered in
-# minutes), the third the group with the oldest pull request (the backlog drains in filing order).
+# with whoever filed first. One pick in three takes the group with the freshest head (new submissions are answered in
+# minutes), one the freshest group among heads older than the census (those check-proof never answered), the third
+# the group with the oldest pull request (the backlog drains in filing order).
 
 uses_pinned_refs() {
   (( (SHARDS >= 8 && SHARD < 8) || (SHARDS == 64 && SHARD < 32) ))
@@ -312,7 +313,7 @@ PY
 pick() {  # $1 pick counter
   printf '%s\n' "${LANE_ITEM[@]}" | awk 'NF {print $1}' > "$BC/running.txt"
   python3 -I - "$BC" "$SHARD" "$SHARDS" "$1" <<'PY'
-import os, sys, time, zlib
+import calendar, os, sys, time, zlib
 bc, shard, shards, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 def rows(name, k):
     path = os.path.join(bc, name)
@@ -340,8 +341,21 @@ for key, items in groups.items():
     items.sort()
     p, h, m, _ = items[0]
     cands.append((max(i[3] for i in items), p, h, m))
+def settled(pool):
+    # Heads committed 15 minutes before the census: check-proof has had time to answer them, and the census lists
+    # its answers (rej.tsv), so what is left among them has no verdict at all. A newer head is usually one that
+    # check-proof is answering right now (30 Nov: every fresh pick of a shard was a fork PR checked by check-proof
+    # within minutes, while 4,000 PRs whose check-proof run never started waited 13 hours).
+    try:
+        with open(os.path.join(os.environ.get("BATCH_CENSUS", "/mnt/oma/census"), "cursor")) as source:
+            limit = calendar.timegm(time.strptime(source.read().strip(), "%Y-%m-%dT%H:%M:%SZ")) - 900
+    except (OSError, ValueError, OverflowError):
+        return pool
+    return [c for c in pool if c[0] <= limit] or pool
 if cands:
-    c = min(cands, key=lambda c: c[1]) if n % 3 == 2 else max(cands, key=lambda c: (c[0], -c[1]))
+    # One pick in three: the group with the freshest head (a new submission answered in minutes); one in three: the
+    # freshest among heads the census could already see; one in three: the oldest pull request (filing order).
+    c = min(cands, key=lambda c: c[1]) if n % 3 == 2 else max(settled(cands) if n % 3 == 1 else cands, key=lambda c: (c[0], -c[1]))
     # On fresh turns only, prefer an eligible file whose first filing still needs a check.
     # A queued result is a scheduling hint. Keep the oldest turn and the all-green fallback.
     if n % 3 != 2 and shards == 64 and 32 <= shard < 40:

@@ -432,4 +432,23 @@ echo 'Timed worker capacity, disk limit, budget pause, expiry, and checkout retr
   done
 )
 
+(
+  # Below the emergency floor, idle slot copies are released (highest first, two per minute);
+  # a slot with a live review or copy keeps its checkout.
+  unset SPID SYNC_PIDS SYNCED SYNCED_AT; declare -A SPID=() SYNC_PIDS=() SYNCED=() SYNCED_AT=()
+  HIGH_SLOT=4; SLOTS=4; NOW=1000000000; unset REVIEW_DISK_RECLAIM_AT
+  for s in 1 2 3 4; do mkdir -p "$ROOT/base_$s"; SYNCED[$s]=x; SYNCED_AT[$s]=1; done
+  sleep 60 & SPID[4]=$!
+  SYNC_PIDS[3]=99999
+  review_disk_free() { echo 5000; }
+  reclaim_review_disk 2>/dev/null; [[ -d "$ROOT/base_1" && -d "$ROOT/base_2" ]]
+  review_disk_free() { echo 1000; }
+  NOW=$((NOW + 1)); reclaim_review_disk 2>/dev/null; [[ -d "$ROOT/base_1" && -d "$ROOT/base_2" ]]  # at most once a minute
+  NOW=$((NOW + 60)); reclaim_review_disk 2>/dev/null
+  [[ -d "$ROOT/base_4" && -d "$ROOT/base_3" && ! -d "$ROOT/base_2" && ! -d "$ROOT/base_1" ]]
+  [[ -z ${SYNCED[2]:-} && -z ${SYNCED[1]:-} && -n ${SYNCED[4]:-} ]]
+  kill "${SPID[4]}" 2>/dev/null; wait "${SPID[4]}" 2>/dev/null || true
+  rm -rf "$ROOT"/base_[34]
+)
+
 python3 -I "$repo/tests/test_rejected_diff.py"

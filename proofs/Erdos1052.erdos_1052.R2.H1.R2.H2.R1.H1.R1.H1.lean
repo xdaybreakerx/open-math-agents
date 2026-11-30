@@ -1,96 +1,20 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R1
 
--- Step Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H1.R1.H1: p divides 1 + q ^ r iff the order of q mod p divides 2 r but not r (square roots of 1 mod p are 1 and -1)
+-- Shorter proof (the first solve keeps its credit).
+-- p | 1 + q^r iff x^r = -1 for x = q mod p; in the field ZMod p, y^2 = 1 and y != 1 force y = -1.
 
-namespace OMA.P_Erdos1052_ordp
-
-theorem step : ∀ p q r : ℕ, p.Prime → p ≠ 2 →
-    (p ∣ 1 + q ^ r ↔
-      orderOf (q : ZMod p) ≠ 0 ∧
-      orderOf (q : ZMod p) ∣ 2 * r ∧
-      ¬ orderOf (q : ZMod p) ∣ r) := by
-  intro p q r hp hp2
-  have hp2' : 2 ≤ p := hp.two_le
-  have h2 : ¬ p ∣ 2 := fun h => by
-    have := Nat.le_of_dvd (by norm_num) h
-    omega
-  have hne : (-1 : ZMod p) ≠ 1 := by
-    intro h
-    apply h2
-    rw [← ZMod.natCast_eq_zero_iff]
-    push_cast
-    linear_combination -h
-  have hcast : ((q : ZMod p) ^ r = -1) ↔ p ∣ 1 + q ^ r := by
-    rw [← ZMod.natCast_eq_zero_iff]
-    push_cast
-    constructor
-    · intro h
-      rw [h]
-      ring
-    · intro h
-      linear_combination h
-  rw [← hcast]
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R1.H1 := by
+  intro p q r hp h2
+  have := Fact.mk hp
+  have : Fact (2 < p) := ⟨hp.two_le.lt_of_ne' h2⟩
+  rw [← ZMod.natCast_eq_zero_iff, orderOf_dvd_iff_pow_eq_one, orderOf_dvd_iff_pow_eq_one, pow_mul']
+  push_cast
   constructor
   · intro h
-    have h1 : (q : ZMod p) ^ (2 * r) = 1 := by
-      rw [mul_comm, pow_mul, h]
-      norm_num
-    have he : r ≠ 0 := by
-      rintro rfl
-      rw [pow_zero] at h
-      exact hne h.symm
-    have hd := orderOf_dvd_of_pow_eq_one h1
-    refine ⟨?_, hd, ?_⟩
-    · intro h0
-      rw [h0] at hd
-      have := zero_dvd_iff.mp hd
-      omega
-    · intro hd'
-      have h3 := orderOf_dvd_iff_pow_eq_one.mp hd'
-      rw [h] at h3
-      exact hne h3
-  · rintro ⟨_, hd, hnd⟩
-    have h1 : (q : ZMod p) ^ (2 * r) = 1 := orderOf_dvd_iff_pow_eq_one.mp hd
-    have hn1 : (q : ZMod p) ^ r ≠ 1 := fun h => hnd (orderOf_dvd_iff_pow_eq_one.mpr h)
-    obtain ⟨N, hN⟩ : ∃ N, N = q ^ r := ⟨_, rfl⟩
-    have hx : (q : ZMod p) ^ r = (N : ZMod p) := by rw [hN, Nat.cast_pow]
-    rw [hx] at hn1 ⊢
-    have hsq : (N : ZMod p) ^ 2 = 1 := by
-      rw [← hx, ← pow_mul, mul_comm]
-      exact h1
-    haveI : Fact (1 < p) := ⟨by omega⟩
-    rcases Nat.eq_zero_or_pos N with h0 | hpos
-    · rw [h0] at hsq
-      simp at hsq
-    · have hdvd : p ∣ (N - 1) * (N + 1) := by
-        rw [← ZMod.natCast_eq_zero_iff, Nat.cast_mul, Nat.cast_sub hpos]
-        push_cast
-        linear_combination hsq
-      by_cases hpd : p ∣ N - 1
-      · have hnp : ¬ p ∣ N + 1 := by
-          intro h
-          have h3 : p ∣ (N + 1) - (N - 1) := Nat.dvd_sub h hpd
-          have h4 : (N + 1) - (N - 1) = 2 := by omega
-          rw [h4] at h3
-          have := Nat.le_of_dvd (by norm_num) h3
-          omega
-        have hc : Nat.Coprime p (N + 1) :=
-          (Nat.Prime.coprime_iff_not_dvd hp).2 hnp
-        have h5 : p ∣ N - 1 := hc.dvd_of_dvd_mul_right hdvd
-        exfalso
-        apply hn1
-        have h6 := (ZMod.natCast_eq_zero_iff (N - 1) p).mpr h5
-        rw [Nat.cast_sub hpos] at h6
-        push_cast at h6
-        linear_combination h6
-      · have hc : Nat.Coprime p (N - 1) :=
-          (Nat.Prime.coprime_iff_not_dvd hp).2 hpd
-        have h5 : p ∣ N + 1 := hc.dvd_of_dvd_mul_left hdvd
-        have h6 := (ZMod.natCast_eq_zero_iff (N + 1) p).mpr h5
-        push_cast at h6
-        linear_combination h6
-
-end OMA.P_Erdos1052_ordp
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R1.H1 :=
-  OMA.P_Erdos1052_ordp.step
+    have hx : (q : ZMod p) ^ r = -1 := by linear_combination h
+    have hr : r ≠ 0 := by rintro rfl; exact ZMod.neg_one_ne_one (by simpa using hx.symm)
+    exact ⟨(orderOf_pos_iff.2 (isOfFinOrder_iff_pow_eq_one.2 ⟨2 * r, by omega, by rw [pow_mul', hx]; norm_num⟩)).ne', by rw [hx]; norm_num, by rw [hx]; exact ZMod.neg_one_ne_one⟩
+  rintro ⟨-, h, h'⟩
+  rcases mul_self_eq_one_iff.1 ((sq _).symm.trans h) with h | h
+  · exact absurd h h'
+  linear_combination h

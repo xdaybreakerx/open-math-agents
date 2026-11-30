@@ -28,31 +28,12 @@ theorem prod_chainComplete {P Q : Type} [PartialOrder P] [PartialOrder Q]
     (hQ : ∀ c : Set Q, IsChain (· ≤ ·) c → ∃ s, IsLUB c s) :
     ∀ c : Set (P × Q), IsChain (· ≤ ·) c → ∃ s, IsLUB c s := by
   intro c hc
-  have c1 : IsChain (· ≤ ·) (Prod.fst '' c) := by
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _
-    rcases hc.total hx hy with h | h
-    exacts [Or.inl h.1, Or.inr h.1]
-  have c2 : IsChain (· ≤ ·) (Prod.snd '' c) := by
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _
-    rcases hc.total hx hy with h | h
-    exacts [Or.inl h.2, Or.inr h.2]
-  obtain ⟨s, hs⟩ := hP (Prod.fst '' c) c1
-  obtain ⟨t, ht⟩ := hQ (Prod.snd '' c) c2
-  refine ⟨(s, t), ?_, ?_⟩
-  · intro z hz
-    exact ⟨hs.1 ⟨z, hz, rfl⟩, ht.1 ⟨z, hz, rfl⟩⟩
-  · intro u hu
-    refine ⟨hs.2 ?_, ht.2 ?_⟩
-    · rintro _ ⟨z, hz, rfl⟩; exact (hu hz).1
-    · rintro _ ⟨z, hz, rfl⟩; exact (hu hz).2
-
-theorem solution_aux : ∀ (P Q : Type) [PartialOrder P] [PartialOrder Q],
-    (∀ c : Set P, IsChain (· ≤ ·) c → ∃ s, IsLUB c s) →
-    (∀ c : Set Q, IsChain (· ≤ ·) c → ∃ s, IsLUB c s) →
-    OMA.S_mo_179790.FPP (P × Q) := by
-  intro P Q _ _ hP hQ f
-  exact fixed_of_chainComplete (prod_chainComplete hP hQ) f
+  obtain ⟨s, hs⟩ := hP _ (hc.image (OrderHom.fst : P × Q →o P))
+  obtain ⟨t, ht⟩ := hQ _ (hc.image (OrderHom.snd : P × Q →o Q))
+  exact ⟨(s, t), isLUB_prod.mpr ⟨hs, ht⟩⟩
 
 end OMA.P179
 
-theorem OMA.solution : OMA.R_mo_179790_R1.H1 := OMA.P179.solution_aux
+theorem OMA.solution : OMA.R_mo_179790_R1.H1 := by
+  intro P Q _ _ hP hQ f
+  exact OMA.P179.fixed_of_chainComplete (OMA.P179.prod_chainComplete hP hQ) f

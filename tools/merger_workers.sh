@@ -159,6 +159,29 @@ review_disk_fits() {
   free=$(review_disk_free) && (( free >= 3072 + $1 ))
 }
 
+# 29 Nov: two mergers died when the root disk filled (the runner itself crashed writing its
+# diagnostics log, so no successor was requested and merging stopped until a manual dispatch).
+# Below the emergency floor, give back the private copies of idle slots, highest slot first, at
+# most two per minute. A slot that runs a review or a copy keeps its checkout; a released slot is
+# copied again by ready_review_slot once can_prepare_review_slot finds room for it.
+REVIEW_DISK_FLOOR=${REVIEW_DISK_FLOOR:-1536}
+reclaim_review_disk() {
+  local free slot freed=0
+  (( NOW - ${REVIEW_DISK_RECLAIM_AT:-0} >= 60 )) || return 0
+  REVIEW_DISK_RECLAIM_AT=$NOW
+  free=$(review_disk_free) || return 0
+  (( free < REVIEW_DISK_FLOOR )) || return 0
+  for (( slot=${HIGH_SLOT:-$SLOTS}; slot>=1 && freed<2; slot-- )); do
+    [[ -d "$ROOT/base_$slot" ]] || continue
+    if [[ -n ${SPID[$slot]:-} ]] && kill -0 "${SPID[$slot]}" 2>/dev/null; then continue; fi
+    [[ -z ${SYNC_PIDS[$slot]:-} ]] || continue
+    rm -rf -- "$ROOT/base_$slot" "$ROOT/work_$slot"
+    unset 'SYNCED[$slot]' 'SYNCED_AT[$slot]'
+    freed=$((freed + 1))
+  done
+  echo "$(date -u +%H:%M:%S) merger: low disk ($free MiB free), released $freed idle slot checkout(s)" | tee -a "$ROOT/merger_out.txt" >&2
+}
+
 # One reading per dispatch pass, before a slot can take a queue row. Keep
 # the existing reserve for in-flight reviews, credits and the checkpoint.
 review_disk_allows_work() {

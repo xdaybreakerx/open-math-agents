@@ -3873,30 +3873,32 @@ private def s14 : RawNode := ⟨[23,43,127],2,1622016,1381633⟩
 private def s16 : RawNode := ⟨[23,43,47],1,608256,511313⟩
 private def s17 : RawNode := ⟨[23,43,47,127],1,77856768,64936751⟩
 private def s19 : RawNode := ⟨[11,23,47,127],1,1769472,1510157⟩
+private abbrev RJ (d t : ℕ) (s : RawNode) : Prop := s.rejects banned target d t
+private abbrev CS (k d t : ℕ) := RawNode.cover_stride banned target k d t
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h13 : (s13).rejects banned target 1 7 :=
-  RawNode.cover_stride banned target 1 0 7 s13 [] (by decide +kernel) raw_local_nil
+private theorem h13 : RJ 1 7 s13 :=
+  CS 1 0 7 s13 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h14 : (s14).rejects banned target 1 7 :=
-  RawNode.cover_stride banned target 1 0 7 s14 [] (by decide +kernel) raw_local_nil
+private theorem h14 : RJ 1 7 s14 :=
+  CS 1 0 7 s14 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h16 : (s16).rejects banned target 1 7 :=
-  RawNode.cover_stride banned target 1 0 7 s16 [] (by decide +kernel) raw_local_nil
+private theorem h16 : RJ 1 7 s16 :=
+  CS 1 0 7 s16 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h17 : (s17).rejects banned target 1 7 :=
-  RawNode.cover_stride banned target 1 0 7 s17 [] (by decide +kernel) raw_local_nil
+private theorem h17 : RJ 1 7 s17 :=
+  CS 1 0 7 s17 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h19 : (s19).rejects banned target 1 7 :=
-  RawNode.cover_stride banned target 1 0 7 s19 [] (by decide +kernel) raw_local_nil
+private theorem h19 : RJ 1 7 s19 :=
+  CS 1 0 7 s19 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h0 : (s0).rejects banned target 5 3 :=
-  RawNode.cover_stride banned target 4 1 3 s0 [s13,s14,s16,s17,s19] (by decide +kernel) (raw_local_cons h13 (raw_local_cons h14 (raw_local_cons h16 (raw_local_cons h17 (raw_local_cons h19 raw_local_nil)))))
+private theorem h0 : RJ 5 3 s0 :=
+  CS 4 1 3 s0 [s13,s14,s16,s17,s19] (by decide +kernel) (raw_local_cons h13 (raw_local_cons h14 (raw_local_cons h16 (raw_local_cons h17 (raw_local_cons h19 raw_local_nil)))))
 theorem closed : replayListAvoid trialPass [31] (window 81 64) 5 3 [] 4 1 1 = false := h0
 end Ban31
 
@@ -3933,122 +3935,124 @@ private def s49 : RawNode := ⟨[11,47,61,127],2,146276352,124161169⟩
 private def s52 : RawNode := ⟨[11,53,61,127],0,164560896,140011531⟩
 private def s54 : RawNode := ⟨[11,61,71,127],1,219414528,187562617⟩
 private def s55 : RawNode := ⟨[11,61,127],3,3047424,2641727⟩
+private abbrev RJ (d t : ℕ) (s : RawNode) : Prop := s.rejects banned target d t
+private abbrev CS (k d t : ℕ) := RawNode.cover_stride banned target k d t
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h15 : (s15).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s15 [] (by decide +kernel) raw_local_nil
+private theorem h15 : RJ 2 7 s15 :=
+  CS 2 0 7 s15 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h16 : (s16).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s16 [] (by decide +kernel) raw_local_nil
+private theorem h16 : RJ 2 7 s16 :=
+  CS 2 0 7 s16 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h17 : (s17).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s17 [] (by decide +kernel) raw_local_nil
+private theorem h17 : RJ 2 7 s17 :=
+  CS 2 0 7 s17 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h19 : (s19).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s19 [] (by decide +kernel) raw_local_nil
+private theorem h19 : RJ 2 7 s19 :=
+  CS 2 0 7 s19 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h20 : (s20).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s20 [] (by decide +kernel) raw_local_nil
+private theorem h20 : RJ 2 7 s20 :=
+  CS 2 0 7 s20 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h21 : (s21).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s21 [] (by decide +kernel) raw_local_nil
+private theorem h21 : RJ 2 7 s21 :=
+  CS 2 0 7 s21 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h22 : (s22).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s22 [] (by decide +kernel) raw_local_nil
+private theorem h22 : RJ 2 7 s22 :=
+  CS 2 0 7 s22 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h24 : (s24).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s24 [] (by decide +kernel) raw_local_nil
+private theorem h24 : RJ 2 7 s24 :=
+  CS 2 0 7 s24 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h25 : (s25).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s25 [] (by decide +kernel) raw_local_nil
+private theorem h25 : RJ 2 7 s25 :=
+  CS 2 0 7 s25 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h26 : (s26).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s26 [] (by decide +kernel) raw_local_nil
+private theorem h26 : RJ 2 7 s26 :=
+  CS 2 0 7 s26 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h28 : (s28).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s28 [] (by decide +kernel) raw_local_nil
+private theorem h28 : RJ 2 7 s28 :=
+  CS 2 0 7 s28 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h32 : (s32).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s32 [] (by decide +kernel) raw_local_nil
+private theorem h32 : RJ 2 7 s32 :=
+  CS 2 0 7 s32 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h34 : (s34).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s34 [] (by decide +kernel) raw_local_nil
+private theorem h34 : RJ 2 7 s34 :=
+  CS 2 0 7 s34 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h35 : (s35).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s35 [] (by decide +kernel) raw_local_nil
+private theorem h35 : RJ 2 7 s35 :=
+  CS 2 0 7 s35 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h37 : (s37).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s37 [] (by decide +kernel) raw_local_nil
+private theorem h37 : RJ 2 7 s37 :=
+  CS 2 0 7 s37 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h38 : (s38).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s38 [] (by decide +kernel) raw_local_nil
+private theorem h38 : RJ 2 7 s38 :=
+  CS 2 0 7 s38 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h39 : (s39).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s39 [] (by decide +kernel) raw_local_nil
+private theorem h39 : RJ 2 7 s39 :=
+  CS 2 0 7 s39 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h40 : (s40).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s40 [] (by decide +kernel) raw_local_nil
+private theorem h40 : RJ 2 7 s40 :=
+  CS 2 0 7 s40 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h41 : (s41).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s41 [] (by decide +kernel) raw_local_nil
+private theorem h41 : RJ 2 7 s41 :=
+  CS 2 0 7 s41 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h43 : (s43).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s43 [] (by decide +kernel) raw_local_nil
+private theorem h43 : RJ 2 7 s43 :=
+  CS 2 0 7 s43 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h44 : (s44).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s44 [] (by decide +kernel) raw_local_nil
+private theorem h44 : RJ 2 7 s44 :=
+  CS 2 0 7 s44 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h46 : (s46).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s46 [] (by decide +kernel) raw_local_nil
+private theorem h46 : RJ 2 7 s46 :=
+  CS 2 0 7 s46 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h47 : (s47).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s47 [] (by decide +kernel) raw_local_nil
+private theorem h47 : RJ 2 7 s47 :=
+  CS 2 0 7 s47 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h48 : (s48).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s48 [] (by decide +kernel) raw_local_nil
+private theorem h48 : RJ 2 7 s48 :=
+  CS 2 0 7 s48 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h49 : (s49).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s49 [] (by decide +kernel) raw_local_nil
+private theorem h49 : RJ 2 7 s49 :=
+  CS 2 0 7 s49 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h52 : (s52).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s52 [] (by decide +kernel) raw_local_nil
+private theorem h52 : RJ 2 7 s52 :=
+  CS 2 0 7 s52 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h54 : (s54).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s54 [] (by decide +kernel) raw_local_nil
+private theorem h54 : RJ 2 7 s54 :=
+  CS 2 0 7 s54 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h55 : (s55).rejects banned target 2 7 :=
-  RawNode.cover_stride banned target 2 0 7 s55 [] (by decide +kernel) raw_local_nil
+private theorem h55 : RJ 2 7 s55 :=
+  CS 2 0 7 s55 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h0 : (s0).rejects banned target 6 3 :=
-  RawNode.cover_stride banned target 4 2 3 s0 [s15,s16,s17,s19,s20,s21,s22,s24,s25,s26,s28,s32,s34,s35,s37,s38,s39,s40,s41,s43,s44,s46,s47,s48,s49,s52,s54,s55] (by decide +kernel) (raw_local_cons h15 (raw_local_cons h16 (raw_local_cons h17 (raw_local_cons h19 (raw_local_cons h20 (raw_local_cons h21 (raw_local_cons h22 (raw_local_cons h24 (raw_local_cons h25 (raw_local_cons h26 (raw_local_cons h28 (raw_local_cons h32 (raw_local_cons h34 (raw_local_cons h35 (raw_local_cons h37 (raw_local_cons h38 (raw_local_cons h39 (raw_local_cons h40 (raw_local_cons h41 (raw_local_cons h43 (raw_local_cons h44 (raw_local_cons h46 (raw_local_cons h47 (raw_local_cons h48 (raw_local_cons h49 (raw_local_cons h52 (raw_local_cons h54 (raw_local_cons h55 raw_local_nil))))))))))))))))))))))))))))
+private theorem h0 : RJ 6 3 s0 :=
+  CS 4 2 3 s0 [s15,s16,s17,s19,s20,s21,s22,s24,s25,s26,s28,s32,s34,s35,s37,s38,s39,s40,s41,s43,s44,s46,s47,s48,s49,s52,s54,s55] (by decide +kernel) (raw_local_cons h15 (raw_local_cons h16 (raw_local_cons h17 (raw_local_cons h19 (raw_local_cons h20 (raw_local_cons h21 (raw_local_cons h22 (raw_local_cons h24 (raw_local_cons h25 (raw_local_cons h26 (raw_local_cons h28 (raw_local_cons h32 (raw_local_cons h34 (raw_local_cons h35 (raw_local_cons h37 (raw_local_cons h38 (raw_local_cons h39 (raw_local_cons h40 (raw_local_cons h41 (raw_local_cons h43 (raw_local_cons h44 (raw_local_cons h46 (raw_local_cons h47 (raw_local_cons h48 (raw_local_cons h49 (raw_local_cons h52 (raw_local_cons h54 (raw_local_cons h55 raw_local_nil))))))))))))))))))))))))))))
 theorem closed : replayListAvoid trialPass [23] (window 81 64) 6 3 [] 4 1 1 = false := h0
 end Ban23
 
@@ -4093,154 +4097,156 @@ private def s150 : RawNode := ⟨[43,61,127],3,134086656,113594261⟩
 private def s153 : RawNode := ⟨[11,53,61,127],0,164560896,140011531⟩
 private def s155 : RawNode := ⟨[11,61,71,127],1,219414528,187562617⟩
 private def s156 : RawNode := ⟨[11,61,127],3,3047424,2641727⟩
+private abbrev RJ (d t : ℕ) (s : RawNode) : Prop := s.rejects banned target d t
+private abbrev CS (k d t : ℕ) := RawNode.cover_stride banned target k d t
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h61 : (s61).rejects banned target 1 11 :=
-  RawNode.cover_stride banned target 1 0 11 s61 [] (by decide +kernel) raw_local_nil
+private theorem h61 : RJ 1 11 s61 :=
+  CS 1 0 11 s61 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h62 : (s62).rejects banned target 1 11 :=
-  RawNode.cover_stride banned target 1 0 11 s62 [] (by decide +kernel) raw_local_nil
+private theorem h62 : RJ 1 11 s62 :=
+  CS 1 0 11 s62 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h65 : (s65).rejects banned target 1 11 :=
-  RawNode.cover_stride banned target 1 0 11 s65 [] (by decide +kernel) raw_local_nil
+private theorem h65 : RJ 1 11 s65 :=
+  CS 1 0 11 s65 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h67 : (s67).rejects banned target 1 11 :=
-  RawNode.cover_stride banned target 1 0 11 s67 [] (by decide +kernel) raw_local_nil
+private theorem h67 : RJ 1 11 s67 :=
+  CS 1 0 11 s67 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h15 : (s15).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s15 [] (by decide +kernel) raw_local_nil
+private theorem h15 : RJ 5 7 s15 :=
+  CS 4 1 7 s15 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h16 : (s16).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s16 [] (by decide +kernel) raw_local_nil
+private theorem h16 : RJ 5 7 s16 :=
+  CS 4 1 7 s16 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h19 : (s19).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s19 [] (by decide +kernel) raw_local_nil
+private theorem h19 : RJ 5 7 s19 :=
+  CS 4 1 7 s19 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h20 : (s20).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s20 [] (by decide +kernel) raw_local_nil
+private theorem h20 : RJ 5 7 s20 :=
+  CS 4 1 7 s20 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h21 : (s21).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s21 [] (by decide +kernel) raw_local_nil
+private theorem h21 : RJ 5 7 s21 :=
+  CS 4 1 7 s21 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h22 : (s22).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s22 [] (by decide +kernel) raw_local_nil
+private theorem h22 : RJ 5 7 s22 :=
+  CS 4 1 7 s22 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h24 : (s24).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s24 [] (by decide +kernel) raw_local_nil
+private theorem h24 : RJ 5 7 s24 :=
+  CS 4 1 7 s24 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h27 : (s27).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s27 [] (by decide +kernel) raw_local_nil
+private theorem h27 : RJ 5 7 s27 :=
+  CS 4 1 7 s27 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h29 : (s29).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s29 [] (by decide +kernel) raw_local_nil
+private theorem h29 : RJ 5 7 s29 :=
+  CS 4 1 7 s29 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h32 : (s32).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s32 [] (by decide +kernel) raw_local_nil
+private theorem h32 : RJ 5 7 s32 :=
+  CS 4 1 7 s32 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h38 : (s38).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s38 [] (by decide +kernel) raw_local_nil
+private theorem h38 : RJ 5 7 s38 :=
+  CS 4 1 7 s38 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h44 : (s44).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s44 [] (by decide +kernel) raw_local_nil
+private theorem h44 : RJ 5 7 s44 :=
+  CS 4 1 7 s44 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h53 : (s53).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s53 [s61,s62,s65,s67] (by decide +kernel) (raw_local_cons h61 (raw_local_cons h62 (raw_local_cons h65 (raw_local_cons h67 raw_local_nil))))
+private theorem h53 : RJ 5 7 s53 :=
+  CS 4 1 7 s53 [s61,s62,s65,s67] (by decide +kernel) (raw_local_cons h61 (raw_local_cons h62 (raw_local_cons h65 (raw_local_cons h67 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h78 : (s78).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s78 [] (by decide +kernel) raw_local_nil
+private theorem h78 : RJ 5 7 s78 :=
+  CS 4 1 7 s78 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h122 : (s122).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s122 [] (by decide +kernel) raw_local_nil
+private theorem h122 : RJ 5 7 s122 :=
+  CS 4 1 7 s122 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h123 : (s123).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s123 [] (by decide +kernel) raw_local_nil
+private theorem h123 : RJ 5 7 s123 :=
+  CS 4 1 7 s123 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h124 : (s124).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s124 [] (by decide +kernel) raw_local_nil
+private theorem h124 : RJ 5 7 s124 :=
+  CS 4 1 7 s124 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h126 : (s126).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s126 [] (by decide +kernel) raw_local_nil
+private theorem h126 : RJ 5 7 s126 :=
+  CS 4 1 7 s126 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h137 : (s137).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s137 [] (by decide +kernel) raw_local_nil
+private theorem h137 : RJ 5 7 s137 :=
+  CS 4 1 7 s137 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h138 : (s138).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s138 [] (by decide +kernel) raw_local_nil
+private theorem h138 : RJ 5 7 s138 :=
+  CS 4 1 7 s138 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h139 : (s139).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s139 [] (by decide +kernel) raw_local_nil
+private theorem h139 : RJ 5 7 s139 :=
+  CS 4 1 7 s139 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h141 : (s141).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s141 [] (by decide +kernel) raw_local_nil
+private theorem h141 : RJ 5 7 s141 :=
+  CS 4 1 7 s141 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h143 : (s143).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s143 [] (by decide +kernel) raw_local_nil
+private theorem h143 : RJ 5 7 s143 :=
+  CS 4 1 7 s143 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h144 : (s144).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s144 [] (by decide +kernel) raw_local_nil
+private theorem h144 : RJ 5 7 s144 :=
+  CS 4 1 7 s144 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h146 : (s146).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s146 [] (by decide +kernel) raw_local_nil
+private theorem h146 : RJ 5 7 s146 :=
+  CS 4 1 7 s146 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h147 : (s147).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s147 [] (by decide +kernel) raw_local_nil
+private theorem h147 : RJ 5 7 s147 :=
+  CS 4 1 7 s147 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h148 : (s148).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s148 [] (by decide +kernel) raw_local_nil
+private theorem h148 : RJ 5 7 s148 :=
+  CS 4 1 7 s148 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h149 : (s149).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s149 [] (by decide +kernel) raw_local_nil
+private theorem h149 : RJ 5 7 s149 :=
+  CS 4 1 7 s149 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h150 : (s150).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s150 [] (by decide +kernel) raw_local_nil
+private theorem h150 : RJ 5 7 s150 :=
+  CS 4 1 7 s150 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h153 : (s153).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s153 [] (by decide +kernel) raw_local_nil
+private theorem h153 : RJ 5 7 s153 :=
+  CS 4 1 7 s153 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h155 : (s155).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s155 [] (by decide +kernel) raw_local_nil
+private theorem h155 : RJ 5 7 s155 :=
+  CS 4 1 7 s155 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h156 : (s156).rejects banned target 5 7 :=
-  RawNode.cover_stride banned target 4 1 7 s156 [] (by decide +kernel) raw_local_nil
+private theorem h156 : RJ 5 7 s156 :=
+  CS 4 1 7 s156 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h0 : (s0).rejects banned target 9 3 :=
-  RawNode.cover_stride banned target 4 5 3 s0 [s15,s16,s19,s20,s21,s22,s24,s27,s29,s32,s38,s44,s53,s78,s122,s123,s124,s126,s137,s138,s139,s141,s143,s144,s146,s147,s148,s149,s150,s153,s155,s156] (by decide +kernel) (raw_local_cons h15 (raw_local_cons h16 (raw_local_cons h19 (raw_local_cons h20 (raw_local_cons h21 (raw_local_cons h22 (raw_local_cons h24 (raw_local_cons h27 (raw_local_cons h29 (raw_local_cons h32 (raw_local_cons h38 (raw_local_cons h44 (raw_local_cons h53 (raw_local_cons h78 (raw_local_cons h122 (raw_local_cons h123 (raw_local_cons h124 (raw_local_cons h126 (raw_local_cons h137 (raw_local_cons h138 (raw_local_cons h139 (raw_local_cons h141 (raw_local_cons h143 (raw_local_cons h144 (raw_local_cons h146 (raw_local_cons h147 (raw_local_cons h148 (raw_local_cons h149 (raw_local_cons h150 (raw_local_cons h153 (raw_local_cons h155 (raw_local_cons h156 raw_local_nil))))))))))))))))))))))))))))))))
+private theorem h0 : RJ 9 3 s0 :=
+  CS 4 5 3 s0 [s15,s16,s19,s20,s21,s22,s24,s27,s29,s32,s38,s44,s53,s78,s122,s123,s124,s126,s137,s138,s139,s141,s143,s144,s146,s147,s148,s149,s150,s153,s155,s156] (by decide +kernel) (raw_local_cons h15 (raw_local_cons h16 (raw_local_cons h19 (raw_local_cons h20 (raw_local_cons h21 (raw_local_cons h22 (raw_local_cons h24 (raw_local_cons h27 (raw_local_cons h29 (raw_local_cons h32 (raw_local_cons h38 (raw_local_cons h44 (raw_local_cons h53 (raw_local_cons h78 (raw_local_cons h122 (raw_local_cons h123 (raw_local_cons h124 (raw_local_cons h126 (raw_local_cons h137 (raw_local_cons h138 (raw_local_cons h139 (raw_local_cons h141 (raw_local_cons h143 (raw_local_cons h144 (raw_local_cons h146 (raw_local_cons h147 (raw_local_cons h148 (raw_local_cons h149 (raw_local_cons h150 (raw_local_cons h153 (raw_local_cons h155 (raw_local_cons h156 raw_local_nil))))))))))))))))))))))))))))))))
 theorem closed : replayListAvoid trialPass [47] (window 81 64) 9 3 [] 4 1 1 = false := h0
 end Ban47
 
@@ -4306,238 +4312,240 @@ private def s206 : RawNode := ⟨[127,1033],0,76234752,67825747⟩
 private def s210 : RawNode := ⟨[11,127,751],0,55443456,49309909⟩
 private def s217 : RawNode := ⟨[11,127,6007,8191],0,2728790291644416,2426212069966333⟩
 private def s219 : RawNode := ⟨[11,127,6007,16381],0,44703042557718822912,39743779918118500873⟩
+private abbrev RJ (d t : ℕ) (s : RawNode) : Prop := s.rejects banned target d t
+private abbrev CS (k d t : ℕ) := RawNode.cover_stride banned target k d t
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h74 : (s74).rejects banned target 1 23 :=
-  RawNode.cover_stride banned target 1 0 23 s74 [] (by decide +kernel) raw_local_nil
+private theorem h74 : RJ 1 23 s74 :=
+  CS 1 0 23 s74 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h79 : (s79).rejects banned target 1 23 :=
-  RawNode.cover_stride banned target 1 0 23 s79 [] (by decide +kernel) raw_local_nil
+private theorem h79 : RJ 1 23 s79 :=
+  CS 1 0 23 s79 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h67 : (s67).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s67 [] (by decide +kernel) raw_local_nil
+private theorem h67 : RJ 5 19 s67 :=
+  CS 4 1 19 s67 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h70 : (s70).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s70 [s74] (by decide +kernel) (raw_local_cons h74 raw_local_nil)
+private theorem h70 : RJ 5 19 s70 :=
+  CS 4 1 19 s70 [s74] (by decide +kernel) (raw_local_cons h74 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h75 : (s75).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s75 [s79] (by decide +kernel) (raw_local_cons h79 raw_local_nil)
+private theorem h75 : RJ 5 19 s75 :=
+  CS 4 1 19 s75 [s79] (by decide +kernel) (raw_local_cons h79 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h118 : (s118).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s118 [] (by decide +kernel) raw_local_nil
+private theorem h118 : RJ 5 19 s118 :=
+  CS 4 1 19 s118 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h119 : (s119).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s119 [] (by decide +kernel) raw_local_nil
+private theorem h119 : RJ 5 19 s119 :=
+  CS 4 1 19 s119 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h121 : (s121).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s121 [] (by decide +kernel) raw_local_nil
+private theorem h121 : RJ 5 19 s121 :=
+  CS 4 1 19 s121 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h122 : (s122).rejects banned target 5 19 :=
-  RawNode.cover_stride banned target 4 1 19 s122 [] (by decide +kernel) raw_local_nil
+private theorem h122 : RJ 5 19 s122 :=
+  CS 4 1 19 s122 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h54 : (s54).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s54 [] (by decide +kernel) raw_local_nil
+private theorem h54 : RJ 9 15 s54 :=
+  CS 4 5 15 s54 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h56 : (s56).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s56 [] (by decide +kernel) raw_local_nil
+private theorem h56 : RJ 9 15 s56 :=
+  CS 4 5 15 s56 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h59 : (s59).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s59 [] (by decide +kernel) raw_local_nil
+private theorem h59 : RJ 9 15 s59 :=
+  CS 4 5 15 s59 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h63 : (s63).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s63 [s67,s70,s75] (by decide +kernel) (raw_local_cons h67 (raw_local_cons h70 (raw_local_cons h75 raw_local_nil)))
+private theorem h63 : RJ 9 15 s63 :=
+  CS 4 5 15 s63 [s67,s70,s75] (by decide +kernel) (raw_local_cons h67 (raw_local_cons h70 (raw_local_cons h75 raw_local_nil)))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h82 : (s82).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s82 [] (by decide +kernel) raw_local_nil
+private theorem h82 : RJ 9 15 s82 :=
+  CS 4 5 15 s82 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h85 : (s85).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s85 [] (by decide +kernel) raw_local_nil
+private theorem h85 : RJ 9 15 s85 :=
+  CS 4 5 15 s85 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h92 : (s92).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s92 [] (by decide +kernel) raw_local_nil
+private theorem h92 : RJ 9 15 s92 :=
+  CS 4 5 15 s92 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h111 : (s111).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s111 [s118,s119,s121,s122] (by decide +kernel) (raw_local_cons h118 (raw_local_cons h119 (raw_local_cons h121 (raw_local_cons h122 raw_local_nil))))
+private theorem h111 : RJ 9 15 s111 :=
+  CS 4 5 15 s111 [s118,s119,s121,s122] (by decide +kernel) (raw_local_cons h118 (raw_local_cons h119 (raw_local_cons h121 (raw_local_cons h122 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h130 : (s130).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s130 [] (by decide +kernel) raw_local_nil
+private theorem h130 : RJ 9 15 s130 :=
+  CS 4 5 15 s130 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h217 : (s217).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s217 [] (by decide +kernel) raw_local_nil
+private theorem h217 : RJ 9 15 s217 :=
+  CS 4 5 15 s217 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h219 : (s219).rejects banned target 9 15 :=
-  RawNode.cover_stride banned target 4 5 15 s219 [] (by decide +kernel) raw_local_nil
+private theorem h219 : RJ 9 15 s219 :=
+  CS 4 5 15 s219 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h31 : (s31).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s31 [] (by decide +kernel) raw_local_nil
+private theorem h31 : RJ 13 11 s31 :=
+  CS 4 9 11 s31 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h34 : (s34).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s34 [] (by decide +kernel) raw_local_nil
+private theorem h34 : RJ 13 11 s34 :=
+  CS 4 9 11 s34 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h35 : (s35).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s35 [] (by decide +kernel) raw_local_nil
+private theorem h35 : RJ 13 11 s35 :=
+  CS 4 9 11 s35 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h37 : (s37).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s37 [] (by decide +kernel) raw_local_nil
+private theorem h37 : RJ 13 11 s37 :=
+  CS 4 9 11 s37 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h38 : (s38).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s38 [] (by decide +kernel) raw_local_nil
+private theorem h38 : RJ 13 11 s38 :=
+  CS 4 9 11 s38 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h41 : (s41).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s41 [] (by decide +kernel) raw_local_nil
+private theorem h41 : RJ 13 11 s41 :=
+  CS 4 9 11 s41 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h50 : (s50).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s50 [s54,s56,s59,s63,s82,s85,s92] (by decide +kernel) (raw_local_cons h54 (raw_local_cons h56 (raw_local_cons h59 (raw_local_cons h63 (raw_local_cons h82 (raw_local_cons h85 (raw_local_cons h92 raw_local_nil)))))))
+private theorem h50 : RJ 13 11 s50 :=
+  CS 4 9 11 s50 [s54,s56,s59,s63,s82,s85,s92] (by decide +kernel) (raw_local_cons h54 (raw_local_cons h56 (raw_local_cons h59 (raw_local_cons h63 (raw_local_cons h82 (raw_local_cons h85 (raw_local_cons h92 raw_local_nil)))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h99 : (s99).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s99 [] (by decide +kernel) raw_local_nil
+private theorem h99 : RJ 13 11 s99 :=
+  CS 4 9 11 s99 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h100 : (s100).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s100 [] (by decide +kernel) raw_local_nil
+private theorem h100 : RJ 13 11 s100 :=
+  CS 4 9 11 s100 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h104 : (s104).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s104 [] (by decide +kernel) raw_local_nil
+private theorem h104 : RJ 13 11 s104 :=
+  CS 4 9 11 s104 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h107 : (s107).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s107 [s111] (by decide +kernel) (raw_local_cons h111 raw_local_nil)
+private theorem h107 : RJ 13 11 s107 :=
+  CS 4 9 11 s107 [s111] (by decide +kernel) (raw_local_cons h111 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h126 : (s126).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s126 [s130] (by decide +kernel) (raw_local_cons h130 raw_local_nil)
+private theorem h126 : RJ 13 11 s126 :=
+  CS 4 9 11 s126 [s130] (by decide +kernel) (raw_local_cons h130 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h136 : (s136).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s136 [] (by decide +kernel) raw_local_nil
+private theorem h136 : RJ 13 11 s136 :=
+  CS 4 9 11 s136 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h138 : (s138).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s138 [] (by decide +kernel) raw_local_nil
+private theorem h138 : RJ 13 11 s138 :=
+  CS 4 9 11 s138 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h139 : (s139).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s139 [] (by decide +kernel) raw_local_nil
+private theorem h139 : RJ 13 11 s139 :=
+  CS 4 9 11 s139 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h195 : (s195).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s195 [] (by decide +kernel) raw_local_nil
+private theorem h195 : RJ 13 11 s195 :=
+  CS 4 9 11 s195 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h204 : (s204).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s204 [] (by decide +kernel) raw_local_nil
+private theorem h204 : RJ 13 11 s204 :=
+  CS 4 9 11 s204 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h206 : (s206).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s206 [] (by decide +kernel) raw_local_nil
+private theorem h206 : RJ 13 11 s206 :=
+  CS 4 9 11 s206 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h210 : (s210).rejects banned target 13 11 :=
-  RawNode.cover_stride banned target 4 9 11 s210 [s217,s219] (by decide +kernel) (raw_local_cons h217 (raw_local_cons h219 raw_local_nil))
+private theorem h210 : RJ 13 11 s210 :=
+  CS 4 9 11 s210 [s217,s219] (by decide +kernel) (raw_local_cons h217 (raw_local_cons h219 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h6 : (s6).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s6 [] (by decide +kernel) raw_local_nil
+private theorem h6 : RJ 17 7 s6 :=
+  CS 4 13 7 s6 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h9 : (s9).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s9 [] (by decide +kernel) raw_local_nil
+private theorem h9 : RJ 17 7 s9 :=
+  CS 4 13 7 s9 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h10 : (s10).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s10 [] (by decide +kernel) raw_local_nil
+private theorem h10 : RJ 17 7 s10 :=
+  CS 4 13 7 s10 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h15 : (s15).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s15 [] (by decide +kernel) raw_local_nil
+private theorem h15 : RJ 17 7 s15 :=
+  CS 4 13 7 s15 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h17 : (s17).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s17 [] (by decide +kernel) raw_local_nil
+private theorem h17 : RJ 17 7 s17 :=
+  CS 4 13 7 s17 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h26 : (s26).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s26 [s31,s34,s35,s37,s38,s41,s50,s99,s100,s104,s107,s126,s136,s138,s139] (by decide +kernel) (raw_local_cons h31 (raw_local_cons h34 (raw_local_cons h35 (raw_local_cons h37 (raw_local_cons h38 (raw_local_cons h41 (raw_local_cons h50 (raw_local_cons h99 (raw_local_cons h100 (raw_local_cons h104 (raw_local_cons h107 (raw_local_cons h126 (raw_local_cons h136 (raw_local_cons h138 (raw_local_cons h139 raw_local_nil)))))))))))))))
+private theorem h26 : RJ 17 7 s26 :=
+  CS 4 13 7 s26 [s31,s34,s35,s37,s38,s41,s50,s99,s100,s104,s107,s126,s136,s138,s139] (by decide +kernel) (raw_local_cons h31 (raw_local_cons h34 (raw_local_cons h35 (raw_local_cons h37 (raw_local_cons h38 (raw_local_cons h41 (raw_local_cons h50 (raw_local_cons h99 (raw_local_cons h100 (raw_local_cons h104 (raw_local_cons h107 (raw_local_cons h126 (raw_local_cons h136 (raw_local_cons h138 (raw_local_cons h139 raw_local_nil)))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h141 : (s141).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s141 [] (by decide +kernel) raw_local_nil
+private theorem h141 : RJ 17 7 s141 :=
+  CS 4 13 7 s141 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h145 : (s145).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s145 [] (by decide +kernel) raw_local_nil
+private theorem h145 : RJ 17 7 s145 :=
+  CS 4 13 7 s145 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h168 : (s168).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s168 [] (by decide +kernel) raw_local_nil
+private theorem h168 : RJ 17 7 s168 :=
+  CS 4 13 7 s168 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h170 : (s170).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s170 [] (by decide +kernel) raw_local_nil
+private theorem h170 : RJ 17 7 s170 :=
+  CS 4 13 7 s170 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h171 : (s171).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s171 [] (by decide +kernel) raw_local_nil
+private theorem h171 : RJ 17 7 s171 :=
+  CS 4 13 7 s171 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h174 : (s174).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s174 [] (by decide +kernel) raw_local_nil
+private theorem h174 : RJ 17 7 s174 :=
+  CS 4 13 7 s174 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h175 : (s175).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s175 [] (by decide +kernel) raw_local_nil
+private theorem h175 : RJ 17 7 s175 :=
+  CS 4 13 7 s175 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h179 : (s179).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s179 [] (by decide +kernel) raw_local_nil
+private theorem h179 : RJ 17 7 s179 :=
+  CS 4 13 7 s179 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h180 : (s180).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s180 [] (by decide +kernel) raw_local_nil
+private theorem h180 : RJ 17 7 s180 :=
+  CS 4 13 7 s180 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h185 : (s185).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s185 [s195] (by decide +kernel) (raw_local_cons h195 raw_local_nil)
+private theorem h185 : RJ 17 7 s185 :=
+  CS 4 13 7 s185 [s195] (by decide +kernel) (raw_local_cons h195 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h197 : (s197).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s197 [] (by decide +kernel) raw_local_nil
+private theorem h197 : RJ 17 7 s197 :=
+  CS 4 13 7 s197 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h200 : (s200).rejects banned target 17 7 :=
-  RawNode.cover_stride banned target 4 13 7 s200 [s204,s206,s210] (by decide +kernel) (raw_local_cons h204 (raw_local_cons h206 (raw_local_cons h210 raw_local_nil)))
+private theorem h200 : RJ 17 7 s200 :=
+  CS 4 13 7 s200 [s204,s206,s210] (by decide +kernel) (raw_local_cons h204 (raw_local_cons h206 (raw_local_cons h210 raw_local_nil)))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h0 : (s0).rejects banned target 21 3 :=
-  RawNode.cover_stride banned target 4 17 3 s0 [s6,s9,s10,s15,s17,s26,s141,s145,s168,s170,s171,s174,s175,s179,s180,s185,s197,s200] (by decide +kernel) (raw_local_cons h6 (raw_local_cons h9 (raw_local_cons h10 (raw_local_cons h15 (raw_local_cons h17 (raw_local_cons h26 (raw_local_cons h141 (raw_local_cons h145 (raw_local_cons h168 (raw_local_cons h170 (raw_local_cons h171 (raw_local_cons h174 (raw_local_cons h175 (raw_local_cons h179 (raw_local_cons h180 (raw_local_cons h185 (raw_local_cons h197 (raw_local_cons h200 raw_local_nil))))))))))))))))))
+private theorem h0 : RJ 21 3 s0 :=
+  CS 4 17 3 s0 [s6,s9,s10,s15,s17,s26,s141,s145,s168,s170,s171,s174,s175,s179,s180,s185,s197,s200] (by decide +kernel) (raw_local_cons h6 (raw_local_cons h9 (raw_local_cons h10 (raw_local_cons h15 (raw_local_cons h17 (raw_local_cons h26 (raw_local_cons h141 (raw_local_cons h145 (raw_local_cons h168 (raw_local_cons h170 (raw_local_cons h171 (raw_local_cons h174 (raw_local_cons h175 (raw_local_cons h179 (raw_local_cons h180 (raw_local_cons h185 (raw_local_cons h197 (raw_local_cons h200 raw_local_nil))))))))))))))))))
 theorem closed : replayListAvoid trialPass [] (window 9 8) 21 3 [] 2 1 1 = false := h0
 end Two
 
@@ -4970,1706 +4978,1708 @@ private def s1931 : RawNode := ⟨[127,191,463,3061,16381],0,4961965327698546846
 private def s1934 : RawNode := ⟨[127,191,463],1,2052587520,1628493695⟩
 private def s1935 : RawNode := ⟨[191,463,1523],0,3128143380480,2480195897485⟩
 private def s1937 : RawNode := ⟨[191,463,761],0,1564071690240,1239283701895⟩
+private abbrev RJ (d t : ℕ) (s : RawNode) : Prop := s.rejects banned target d t
+private abbrev CS (k d t : ℕ) := RawNode.cover_stride banned target k d t
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h652 : (s652).rejects banned target 1 31 :=
-  RawNode.cover_stride banned target 1 0 31 s652 [] (by decide +kernel) raw_local_nil
+private theorem h652 : RJ 1 31 s652 :=
+  CS 1 0 31 s652 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h571 : (s571).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s571 [] (by decide +kernel) raw_local_nil
+private theorem h571 : RJ 5 27 s571 :=
+  CS 4 1 27 s571 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h573 : (s573).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s573 [] (by decide +kernel) raw_local_nil
+private theorem h573 : RJ 5 27 s573 :=
+  CS 4 1 27 s573 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h645 : (s645).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s645 [] (by decide +kernel) raw_local_nil
+private theorem h645 : RJ 5 27 s645 :=
+  CS 4 1 27 s645 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h648 : (s648).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s648 [s652] (by decide +kernel) (raw_local_cons h652 raw_local_nil)
+private theorem h648 : RJ 5 27 s648 :=
+  CS 4 1 27 s648 [s652] (by decide +kernel) (raw_local_cons h652 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h747 : (s747).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s747 [] (by decide +kernel) raw_local_nil
+private theorem h747 : RJ 5 27 s747 :=
+  CS 4 1 27 s747 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h781 : (s781).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s781 [] (by decide +kernel) raw_local_nil
+private theorem h781 : RJ 5 27 s781 :=
+  CS 4 1 27 s781 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h795 : (s795).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s795 [] (by decide +kernel) raw_local_nil
+private theorem h795 : RJ 5 27 s795 :=
+  CS 4 1 27 s795 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h818 : (s818).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s818 [] (by decide +kernel) raw_local_nil
+private theorem h818 : RJ 5 27 s818 :=
+  CS 4 1 27 s818 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h820 : (s820).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s820 [] (by decide +kernel) raw_local_nil
+private theorem h820 : RJ 5 27 s820 :=
+  CS 4 1 27 s820 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h822 : (s822).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s822 [] (by decide +kernel) raw_local_nil
+private theorem h822 : RJ 5 27 s822 :=
+  CS 4 1 27 s822 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h949 : (s949).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s949 [] (by decide +kernel) raw_local_nil
+private theorem h949 : RJ 5 27 s949 :=
+  CS 4 1 27 s949 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h952 : (s952).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s952 [] (by decide +kernel) raw_local_nil
+private theorem h952 : RJ 5 27 s952 :=
+  CS 4 1 27 s952 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1134 : (s1134).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1134 [] (by decide +kernel) raw_local_nil
+private theorem h1134 : RJ 5 27 s1134 :=
+  CS 4 1 27 s1134 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1138 : (s1138).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1138 [] (by decide +kernel) raw_local_nil
+private theorem h1138 : RJ 5 27 s1138 :=
+  CS 4 1 27 s1138 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1140 : (s1140).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1140 [] (by decide +kernel) raw_local_nil
+private theorem h1140 : RJ 5 27 s1140 :=
+  CS 4 1 27 s1140 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1155 : (s1155).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1155 [] (by decide +kernel) raw_local_nil
+private theorem h1155 : RJ 5 27 s1155 :=
+  CS 4 1 27 s1155 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1358 : (s1358).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1358 [] (by decide +kernel) raw_local_nil
+private theorem h1358 : RJ 5 27 s1358 :=
+  CS 4 1 27 s1358 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1361 : (s1361).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1361 [] (by decide +kernel) raw_local_nil
+private theorem h1361 : RJ 5 27 s1361 :=
+  CS 4 1 27 s1361 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1443 : (s1443).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1443 [] (by decide +kernel) raw_local_nil
+private theorem h1443 : RJ 5 27 s1443 :=
+  CS 4 1 27 s1443 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1445 : (s1445).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1445 [] (by decide +kernel) raw_local_nil
+private theorem h1445 : RJ 5 27 s1445 :=
+  CS 4 1 27 s1445 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1461 : (s1461).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1461 [] (by decide +kernel) raw_local_nil
+private theorem h1461 : RJ 5 27 s1461 :=
+  CS 4 1 27 s1461 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1465 : (s1465).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1465 [] (by decide +kernel) raw_local_nil
+private theorem h1465 : RJ 5 27 s1465 :=
+  CS 4 1 27 s1465 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1468 : (s1468).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1468 [] (by decide +kernel) raw_local_nil
+private theorem h1468 : RJ 5 27 s1468 :=
+  CS 4 1 27 s1468 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1479 : (s1479).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1479 [] (by decide +kernel) raw_local_nil
+private theorem h1479 : RJ 5 27 s1479 :=
+  CS 4 1 27 s1479 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1480 : (s1480).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1480 [] (by decide +kernel) raw_local_nil
+private theorem h1480 : RJ 5 27 s1480 :=
+  CS 4 1 27 s1480 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1483 : (s1483).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1483 [] (by decide +kernel) raw_local_nil
+private theorem h1483 : RJ 5 27 s1483 :=
+  CS 4 1 27 s1483 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1484 : (s1484).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1484 [] (by decide +kernel) raw_local_nil
+private theorem h1484 : RJ 5 27 s1484 :=
+  CS 4 1 27 s1484 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1493 : (s1493).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1493 [] (by decide +kernel) raw_local_nil
+private theorem h1493 : RJ 5 27 s1493 :=
+  CS 4 1 27 s1493 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1494 : (s1494).rejects banned target 5 27 :=
-  RawNode.cover_stride banned target 4 1 27 s1494 [] (by decide +kernel) raw_local_nil
+private theorem h1494 : RJ 5 27 s1494 :=
+  CS 4 1 27 s1494 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h134 : (s134).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s134 [] (by decide +kernel) raw_local_nil
+private theorem h134 : RJ 9 23 s134 :=
+  CS 4 5 23 s134 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h136 : (s136).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s136 [] (by decide +kernel) raw_local_nil
+private theorem h136 : RJ 9 23 s136 :=
+  CS 4 5 23 s136 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h140 : (s140).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s140 [] (by decide +kernel) raw_local_nil
+private theorem h140 : RJ 9 23 s140 :=
+  CS 4 5 23 s140 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h142 : (s142).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s142 [] (by decide +kernel) raw_local_nil
+private theorem h142 : RJ 9 23 s142 :=
+  CS 4 5 23 s142 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h145 : (s145).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s145 [] (by decide +kernel) raw_local_nil
+private theorem h145 : RJ 9 23 s145 :=
+  CS 4 5 23 s145 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h148 : (s148).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s148 [] (by decide +kernel) raw_local_nil
+private theorem h148 : RJ 9 23 s148 :=
+  CS 4 5 23 s148 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h161 : (s161).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s161 [] (by decide +kernel) raw_local_nil
+private theorem h161 : RJ 9 23 s161 :=
+  CS 4 5 23 s161 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h163 : (s163).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s163 [] (by decide +kernel) raw_local_nil
+private theorem h163 : RJ 9 23 s163 :=
+  CS 4 5 23 s163 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h463 : (s463).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s463 [] (by decide +kernel) raw_local_nil
+private theorem h463 : RJ 9 23 s463 :=
+  CS 4 5 23 s463 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h466 : (s466).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s466 [] (by decide +kernel) raw_local_nil
+private theorem h466 : RJ 9 23 s466 :=
+  CS 4 5 23 s466 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h545 : (s545).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s545 [] (by decide +kernel) raw_local_nil
+private theorem h545 : RJ 9 23 s545 :=
+  CS 4 5 23 s545 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h548 : (s548).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s548 [] (by decide +kernel) raw_local_nil
+private theorem h548 : RJ 9 23 s548 :=
+  CS 4 5 23 s548 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h554 : (s554).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s554 [] (by decide +kernel) raw_local_nil
+private theorem h554 : RJ 9 23 s554 :=
+  CS 4 5 23 s554 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h557 : (s557).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s557 [] (by decide +kernel) raw_local_nil
+private theorem h557 : RJ 9 23 s557 :=
+  CS 4 5 23 s557 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h567 : (s567).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s567 [s571,s573] (by decide +kernel) (raw_local_cons h571 (raw_local_cons h573 raw_local_nil))
+private theorem h567 : RJ 9 23 s567 :=
+  CS 4 5 23 s567 [s571,s573] (by decide +kernel) (raw_local_cons h571 (raw_local_cons h573 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h599 : (s599).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s599 [] (by decide +kernel) raw_local_nil
+private theorem h599 : RJ 9 23 s599 :=
+  CS 4 5 23 s599 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h605 : (s605).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s605 [] (by decide +kernel) raw_local_nil
+private theorem h605 : RJ 9 23 s605 :=
+  CS 4 5 23 s605 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h625 : (s625).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s625 [] (by decide +kernel) raw_local_nil
+private theorem h625 : RJ 9 23 s625 :=
+  CS 4 5 23 s625 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h628 : (s628).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s628 [] (by decide +kernel) raw_local_nil
+private theorem h628 : RJ 9 23 s628 :=
+  CS 4 5 23 s628 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h631 : (s631).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s631 [] (by decide +kernel) raw_local_nil
+private theorem h631 : RJ 9 23 s631 :=
+  CS 4 5 23 s631 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h636 : (s636).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s636 [] (by decide +kernel) raw_local_nil
+private theorem h636 : RJ 9 23 s636 :=
+  CS 4 5 23 s636 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h641 : (s641).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s641 [s645,s648] (by decide +kernel) (raw_local_cons h645 (raw_local_cons h648 raw_local_nil))
+private theorem h641 : RJ 9 23 s641 :=
+  CS 4 5 23 s641 [s645,s648] (by decide +kernel) (raw_local_cons h645 (raw_local_cons h648 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h683 : (s683).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s683 [] (by decide +kernel) raw_local_nil
+private theorem h683 : RJ 9 23 s683 :=
+  CS 4 5 23 s683 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h729 : (s729).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s729 [] (by decide +kernel) raw_local_nil
+private theorem h729 : RJ 9 23 s729 :=
+  CS 4 5 23 s729 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h733 : (s733).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s733 [] (by decide +kernel) raw_local_nil
+private theorem h733 : RJ 9 23 s733 :=
+  CS 4 5 23 s733 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h737 : (s737).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s737 [s747] (by decide +kernel) (raw_local_cons h747 raw_local_nil)
+private theorem h737 : RJ 9 23 s737 :=
+  CS 4 5 23 s737 [s747] (by decide +kernel) (raw_local_cons h747 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h755 : (s755).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s755 [] (by decide +kernel) raw_local_nil
+private theorem h755 : RJ 9 23 s755 :=
+  CS 4 5 23 s755 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h757 : (s757).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s757 [] (by decide +kernel) raw_local_nil
+private theorem h757 : RJ 9 23 s757 :=
+  CS 4 5 23 s757 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h761 : (s761).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s761 [] (by decide +kernel) raw_local_nil
+private theorem h761 : RJ 9 23 s761 :=
+  CS 4 5 23 s761 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h764 : (s764).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s764 [] (by decide +kernel) raw_local_nil
+private theorem h764 : RJ 9 23 s764 :=
+  CS 4 5 23 s764 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h769 : (s769).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s769 [s781] (by decide +kernel) (raw_local_cons h781 raw_local_nil)
+private theorem h769 : RJ 9 23 s769 :=
+  CS 4 5 23 s769 [s781] (by decide +kernel) (raw_local_cons h781 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h785 : (s785).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s785 [] (by decide +kernel) raw_local_nil
+private theorem h785 : RJ 9 23 s785 :=
+  CS 4 5 23 s785 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h791 : (s791).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s791 [s795] (by decide +kernel) (raw_local_cons h795 raw_local_nil)
+private theorem h791 : RJ 9 23 s791 :=
+  CS 4 5 23 s791 [s795] (by decide +kernel) (raw_local_cons h795 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h800 : (s800).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s800 [] (by decide +kernel) raw_local_nil
+private theorem h800 : RJ 9 23 s800 :=
+  CS 4 5 23 s800 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h802 : (s802).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s802 [] (by decide +kernel) raw_local_nil
+private theorem h802 : RJ 9 23 s802 :=
+  CS 4 5 23 s802 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h807 : (s807).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s807 [s818,s820,s822] (by decide +kernel) (raw_local_cons h818 (raw_local_cons h820 (raw_local_cons h822 raw_local_nil)))
+private theorem h807 : RJ 9 23 s807 :=
+  CS 4 5 23 s807 [s818,s820,s822] (by decide +kernel) (raw_local_cons h818 (raw_local_cons h820 (raw_local_cons h822 raw_local_nil)))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h919 : (s919).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s919 [] (by decide +kernel) raw_local_nil
+private theorem h919 : RJ 9 23 s919 :=
+  CS 4 5 23 s919 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h921 : (s921).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s921 [] (by decide +kernel) raw_local_nil
+private theorem h921 : RJ 9 23 s921 :=
+  CS 4 5 23 s921 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h924 : (s924).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s924 [] (by decide +kernel) raw_local_nil
+private theorem h924 : RJ 9 23 s924 :=
+  CS 4 5 23 s924 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h926 : (s926).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s926 [] (by decide +kernel) raw_local_nil
+private theorem h926 : RJ 9 23 s926 :=
+  CS 4 5 23 s926 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h932 : (s932).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s932 [] (by decide +kernel) raw_local_nil
+private theorem h932 : RJ 9 23 s932 :=
+  CS 4 5 23 s932 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h936 : (s936).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s936 [] (by decide +kernel) raw_local_nil
+private theorem h936 : RJ 9 23 s936 :=
+  CS 4 5 23 s936 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h945 : (s945).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s945 [s949,s952] (by decide +kernel) (raw_local_cons h949 (raw_local_cons h952 raw_local_nil))
+private theorem h945 : RJ 9 23 s945 :=
+  CS 4 5 23 s945 [s949,s952] (by decide +kernel) (raw_local_cons h949 (raw_local_cons h952 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1014 : (s1014).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1014 [] (by decide +kernel) raw_local_nil
+private theorem h1014 : RJ 9 23 s1014 :=
+  CS 4 5 23 s1014 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1016 : (s1016).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1016 [] (by decide +kernel) raw_local_nil
+private theorem h1016 : RJ 9 23 s1016 :=
+  CS 4 5 23 s1016 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1075 : (s1075).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1075 [] (by decide +kernel) raw_local_nil
+private theorem h1075 : RJ 9 23 s1075 :=
+  CS 4 5 23 s1075 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1078 : (s1078).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1078 [] (by decide +kernel) raw_local_nil
+private theorem h1078 : RJ 9 23 s1078 :=
+  CS 4 5 23 s1078 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1083 : (s1083).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1083 [] (by decide +kernel) raw_local_nil
+private theorem h1083 : RJ 9 23 s1083 :=
+  CS 4 5 23 s1083 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1093 : (s1093).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1093 [] (by decide +kernel) raw_local_nil
+private theorem h1093 : RJ 9 23 s1093 :=
+  CS 4 5 23 s1093 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1101 : (s1101).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1101 [] (by decide +kernel) raw_local_nil
+private theorem h1101 : RJ 9 23 s1101 :=
+  CS 4 5 23 s1101 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1103 : (s1103).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1103 [] (by decide +kernel) raw_local_nil
+private theorem h1103 : RJ 9 23 s1103 :=
+  CS 4 5 23 s1103 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1105 : (s1105).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1105 [] (by decide +kernel) raw_local_nil
+private theorem h1105 : RJ 9 23 s1105 :=
+  CS 4 5 23 s1105 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1108 : (s1108).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1108 [] (by decide +kernel) raw_local_nil
+private theorem h1108 : RJ 9 23 s1108 :=
+  CS 4 5 23 s1108 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1114 : (s1114).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1114 [] (by decide +kernel) raw_local_nil
+private theorem h1114 : RJ 9 23 s1114 :=
+  CS 4 5 23 s1114 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1120 : (s1120).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1120 [] (by decide +kernel) raw_local_nil
+private theorem h1120 : RJ 9 23 s1120 :=
+  CS 4 5 23 s1120 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1128 : (s1128).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1128 [s1134,s1138,s1140] (by decide +kernel) (raw_local_cons h1134 (raw_local_cons h1138 (raw_local_cons h1140 raw_local_nil)))
+private theorem h1128 : RJ 9 23 s1128 :=
+  CS 4 5 23 s1128 [s1134,s1138,s1140] (by decide +kernel) (raw_local_cons h1134 (raw_local_cons h1138 (raw_local_cons h1140 raw_local_nil)))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1145 : (s1145).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1145 [] (by decide +kernel) raw_local_nil
+private theorem h1145 : RJ 9 23 s1145 :=
+  CS 4 5 23 s1145 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1149 : (s1149).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1149 [s1155] (by decide +kernel) (raw_local_cons h1155 raw_local_nil)
+private theorem h1149 : RJ 9 23 s1149 :=
+  CS 4 5 23 s1149 [s1155] (by decide +kernel) (raw_local_cons h1155 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1244 : (s1244).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1244 [] (by decide +kernel) raw_local_nil
+private theorem h1244 : RJ 9 23 s1244 :=
+  CS 4 5 23 s1244 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1296 : (s1296).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1296 [] (by decide +kernel) raw_local_nil
+private theorem h1296 : RJ 9 23 s1296 :=
+  CS 4 5 23 s1296 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1297 : (s1297).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1297 [] (by decide +kernel) raw_local_nil
+private theorem h1297 : RJ 9 23 s1297 :=
+  CS 4 5 23 s1297 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1300 : (s1300).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1300 [] (by decide +kernel) raw_local_nil
+private theorem h1300 : RJ 9 23 s1300 :=
+  CS 4 5 23 s1300 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1302 : (s1302).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1302 [] (by decide +kernel) raw_local_nil
+private theorem h1302 : RJ 9 23 s1302 :=
+  CS 4 5 23 s1302 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1314 : (s1314).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1314 [] (by decide +kernel) raw_local_nil
+private theorem h1314 : RJ 9 23 s1314 :=
+  CS 4 5 23 s1314 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1317 : (s1317).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1317 [] (by decide +kernel) raw_local_nil
+private theorem h1317 : RJ 9 23 s1317 :=
+  CS 4 5 23 s1317 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1328 : (s1328).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1328 [] (by decide +kernel) raw_local_nil
+private theorem h1328 : RJ 9 23 s1328 :=
+  CS 4 5 23 s1328 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1330 : (s1330).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1330 [] (by decide +kernel) raw_local_nil
+private theorem h1330 : RJ 9 23 s1330 :=
+  CS 4 5 23 s1330 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1334 : (s1334).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1334 [] (by decide +kernel) raw_local_nil
+private theorem h1334 : RJ 9 23 s1334 :=
+  CS 4 5 23 s1334 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1344 : (s1344).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1344 [] (by decide +kernel) raw_local_nil
+private theorem h1344 : RJ 9 23 s1344 :=
+  CS 4 5 23 s1344 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1350 : (s1350).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1350 [] (by decide +kernel) raw_local_nil
+private theorem h1350 : RJ 9 23 s1350 :=
+  CS 4 5 23 s1350 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1354 : (s1354).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1354 [s1358,s1361] (by decide +kernel) (raw_local_cons h1358 (raw_local_cons h1361 raw_local_nil))
+private theorem h1354 : RJ 9 23 s1354 :=
+  CS 4 5 23 s1354 [s1358,s1361] (by decide +kernel) (raw_local_cons h1358 (raw_local_cons h1361 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1365 : (s1365).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1365 [] (by decide +kernel) raw_local_nil
+private theorem h1365 : RJ 9 23 s1365 :=
+  CS 4 5 23 s1365 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1385 : (s1385).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1385 [] (by decide +kernel) raw_local_nil
+private theorem h1385 : RJ 9 23 s1385 :=
+  CS 4 5 23 s1385 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1386 : (s1386).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1386 [] (by decide +kernel) raw_local_nil
+private theorem h1386 : RJ 9 23 s1386 :=
+  CS 4 5 23 s1386 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1387 : (s1387).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1387 [] (by decide +kernel) raw_local_nil
+private theorem h1387 : RJ 9 23 s1387 :=
+  CS 4 5 23 s1387 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1389 : (s1389).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1389 [] (by decide +kernel) raw_local_nil
+private theorem h1389 : RJ 9 23 s1389 :=
+  CS 4 5 23 s1389 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1391 : (s1391).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1391 [] (by decide +kernel) raw_local_nil
+private theorem h1391 : RJ 9 23 s1391 :=
+  CS 4 5 23 s1391 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1394 : (s1394).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1394 [] (by decide +kernel) raw_local_nil
+private theorem h1394 : RJ 9 23 s1394 :=
+  CS 4 5 23 s1394 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1397 : (s1397).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1397 [] (by decide +kernel) raw_local_nil
+private theorem h1397 : RJ 9 23 s1397 :=
+  CS 4 5 23 s1397 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1402 : (s1402).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1402 [] (by decide +kernel) raw_local_nil
+private theorem h1402 : RJ 9 23 s1402 :=
+  CS 4 5 23 s1402 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1407 : (s1407).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1407 [] (by decide +kernel) raw_local_nil
+private theorem h1407 : RJ 9 23 s1407 :=
+  CS 4 5 23 s1407 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1410 : (s1410).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1410 [] (by decide +kernel) raw_local_nil
+private theorem h1410 : RJ 9 23 s1410 :=
+  CS 4 5 23 s1410 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1415 : (s1415).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1415 [] (by decide +kernel) raw_local_nil
+private theorem h1415 : RJ 9 23 s1415 :=
+  CS 4 5 23 s1415 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1426 : (s1426).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1426 [] (by decide +kernel) raw_local_nil
+private theorem h1426 : RJ 9 23 s1426 :=
+  CS 4 5 23 s1426 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1433 : (s1433).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1433 [s1443,s1445] (by decide +kernel) (raw_local_cons h1443 (raw_local_cons h1445 raw_local_nil))
+private theorem h1433 : RJ 9 23 s1433 :=
+  CS 4 5 23 s1433 [s1443,s1445] (by decide +kernel) (raw_local_cons h1443 (raw_local_cons h1445 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1447 : (s1447).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1447 [s1461,s1465,s1468,s1479,s1480,s1483,s1484,s1493,s1494] (by decide +kernel) (raw_local_cons h1461 (raw_local_cons h1465 (raw_local_cons h1468 (raw_local_cons h1479 (raw_local_cons h1480 (raw_local_cons h1483 (raw_local_cons h1484 (raw_local_cons h1493 (raw_local_cons h1494 raw_local_nil)))))))))
+private theorem h1447 : RJ 9 23 s1447 :=
+  CS 4 5 23 s1447 [s1461,s1465,s1468,s1479,s1480,s1483,s1484,s1493,s1494] (by decide +kernel) (raw_local_cons h1461 (raw_local_cons h1465 (raw_local_cons h1468 (raw_local_cons h1479 (raw_local_cons h1480 (raw_local_cons h1483 (raw_local_cons h1484 (raw_local_cons h1493 (raw_local_cons h1494 raw_local_nil)))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1501 : (s1501).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1501 [] (by decide +kernel) raw_local_nil
+private theorem h1501 : RJ 9 23 s1501 :=
+  CS 4 5 23 s1501 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1502 : (s1502).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1502 [] (by decide +kernel) raw_local_nil
+private theorem h1502 : RJ 9 23 s1502 :=
+  CS 4 5 23 s1502 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1503 : (s1503).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1503 [] (by decide +kernel) raw_local_nil
+private theorem h1503 : RJ 9 23 s1503 :=
+  CS 4 5 23 s1503 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1505 : (s1505).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1505 [] (by decide +kernel) raw_local_nil
+private theorem h1505 : RJ 9 23 s1505 :=
+  CS 4 5 23 s1505 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1508 : (s1508).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1508 [] (by decide +kernel) raw_local_nil
+private theorem h1508 : RJ 9 23 s1508 :=
+  CS 4 5 23 s1508 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1510 : (s1510).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1510 [] (by decide +kernel) raw_local_nil
+private theorem h1510 : RJ 9 23 s1510 :=
+  CS 4 5 23 s1510 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1769 : (s1769).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1769 [] (by decide +kernel) raw_local_nil
+private theorem h1769 : RJ 9 23 s1769 :=
+  CS 4 5 23 s1769 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1771 : (s1771).rejects banned target 9 23 :=
-  RawNode.cover_stride banned target 4 5 23 s1771 [] (by decide +kernel) raw_local_nil
+private theorem h1771 : RJ 9 23 s1771 :=
+  CS 4 5 23 s1771 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h77 : (s77).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s77 [] (by decide +kernel) raw_local_nil
+private theorem h77 : RJ 13 19 s77 :=
+  CS 4 9 19 s77 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h78 : (s78).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s78 [] (by decide +kernel) raw_local_nil
+private theorem h78 : RJ 13 19 s78 :=
+  CS 4 9 19 s78 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h80 : (s80).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s80 [] (by decide +kernel) raw_local_nil
+private theorem h80 : RJ 13 19 s80 :=
+  CS 4 9 19 s80 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h82 : (s82).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s82 [] (by decide +kernel) raw_local_nil
+private theorem h82 : RJ 13 19 s82 :=
+  CS 4 9 19 s82 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h83 : (s83).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s83 [] (by decide +kernel) raw_local_nil
+private theorem h83 : RJ 13 19 s83 :=
+  CS 4 9 19 s83 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h84 : (s84).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s84 [] (by decide +kernel) raw_local_nil
+private theorem h84 : RJ 13 19 s84 :=
+  CS 4 9 19 s84 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h85 : (s85).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s85 [] (by decide +kernel) raw_local_nil
+private theorem h85 : RJ 13 19 s85 :=
+  CS 4 9 19 s85 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h87 : (s87).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s87 [] (by decide +kernel) raw_local_nil
+private theorem h87 : RJ 13 19 s87 :=
+  CS 4 9 19 s87 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h88 : (s88).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s88 [] (by decide +kernel) raw_local_nil
+private theorem h88 : RJ 13 19 s88 :=
+  CS 4 9 19 s88 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h89 : (s89).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s89 [] (by decide +kernel) raw_local_nil
+private theorem h89 : RJ 13 19 s89 :=
+  CS 4 9 19 s89 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h90 : (s90).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s90 [] (by decide +kernel) raw_local_nil
+private theorem h90 : RJ 13 19 s90 :=
+  CS 4 9 19 s90 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h91 : (s91).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s91 [] (by decide +kernel) raw_local_nil
+private theorem h91 : RJ 13 19 s91 :=
+  CS 4 9 19 s91 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h92 : (s92).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s92 [] (by decide +kernel) raw_local_nil
+private theorem h92 : RJ 13 19 s92 :=
+  CS 4 9 19 s92 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h93 : (s93).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s93 [] (by decide +kernel) raw_local_nil
+private theorem h93 : RJ 13 19 s93 :=
+  CS 4 9 19 s93 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h96 : (s96).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s96 [] (by decide +kernel) raw_local_nil
+private theorem h96 : RJ 13 19 s96 :=
+  CS 4 9 19 s96 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h97 : (s97).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s97 [] (by decide +kernel) raw_local_nil
+private theorem h97 : RJ 13 19 s97 :=
+  CS 4 9 19 s97 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h103 : (s103).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s103 [] (by decide +kernel) raw_local_nil
+private theorem h103 : RJ 13 19 s103 :=
+  CS 4 9 19 s103 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h105 : (s105).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s105 [] (by decide +kernel) raw_local_nil
+private theorem h105 : RJ 13 19 s105 :=
+  CS 4 9 19 s105 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h107 : (s107).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s107 [] (by decide +kernel) raw_local_nil
+private theorem h107 : RJ 13 19 s107 :=
+  CS 4 9 19 s107 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h112 : (s112).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s112 [] (by decide +kernel) raw_local_nil
+private theorem h112 : RJ 13 19 s112 :=
+  CS 4 9 19 s112 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h117 : (s117).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s117 [] (by decide +kernel) raw_local_nil
+private theorem h117 : RJ 13 19 s117 :=
+  CS 4 9 19 s117 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h123 : (s123).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s123 [s134,s136,s140,s142,s145,s148] (by decide +kernel) (raw_local_cons h134 (raw_local_cons h136 (raw_local_cons h140 (raw_local_cons h142 (raw_local_cons h145 (raw_local_cons h148 raw_local_nil))))))
+private theorem h123 : RJ 13 19 s123 :=
+  CS 4 9 19 s123 [s134,s136,s140,s142,s145,s148] (by decide +kernel) (raw_local_cons h134 (raw_local_cons h136 (raw_local_cons h140 (raw_local_cons h142 (raw_local_cons h145 (raw_local_cons h148 raw_local_nil))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h157 : (s157).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s157 [s161,s163] (by decide +kernel) (raw_local_cons h161 (raw_local_cons h163 raw_local_nil))
+private theorem h157 : RJ 13 19 s157 :=
+  CS 4 9 19 s157 [s161,s163] (by decide +kernel) (raw_local_cons h161 (raw_local_cons h163 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h166 : (s166).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s166 [] (by decide +kernel) raw_local_nil
+private theorem h166 : RJ 13 19 s166 :=
+  CS 4 9 19 s166 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h167 : (s167).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s167 [] (by decide +kernel) raw_local_nil
+private theorem h167 : RJ 13 19 s167 :=
+  CS 4 9 19 s167 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h168 : (s168).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s168 [] (by decide +kernel) raw_local_nil
+private theorem h168 : RJ 13 19 s168 :=
+  CS 4 9 19 s168 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h182 : (s182).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s182 [] (by decide +kernel) raw_local_nil
+private theorem h182 : RJ 13 19 s182 :=
+  CS 4 9 19 s182 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h189 : (s189).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s189 [] (by decide +kernel) raw_local_nil
+private theorem h189 : RJ 13 19 s189 :=
+  CS 4 9 19 s189 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h190 : (s190).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s190 [] (by decide +kernel) raw_local_nil
+private theorem h190 : RJ 13 19 s190 :=
+  CS 4 9 19 s190 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h196 : (s196).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s196 [] (by decide +kernel) raw_local_nil
+private theorem h196 : RJ 13 19 s196 :=
+  CS 4 9 19 s196 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h198 : (s198).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s198 [] (by decide +kernel) raw_local_nil
+private theorem h198 : RJ 13 19 s198 :=
+  CS 4 9 19 s198 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h200 : (s200).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s200 [] (by decide +kernel) raw_local_nil
+private theorem h200 : RJ 13 19 s200 :=
+  CS 4 9 19 s200 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h207 : (s207).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s207 [] (by decide +kernel) raw_local_nil
+private theorem h207 : RJ 13 19 s207 :=
+  CS 4 9 19 s207 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h211 : (s211).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s211 [] (by decide +kernel) raw_local_nil
+private theorem h211 : RJ 13 19 s211 :=
+  CS 4 9 19 s211 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h213 : (s213).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s213 [] (by decide +kernel) raw_local_nil
+private theorem h213 : RJ 13 19 s213 :=
+  CS 4 9 19 s213 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h217 : (s217).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s217 [] (by decide +kernel) raw_local_nil
+private theorem h217 : RJ 13 19 s217 :=
+  CS 4 9 19 s217 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h222 : (s222).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s222 [] (by decide +kernel) raw_local_nil
+private theorem h222 : RJ 13 19 s222 :=
+  CS 4 9 19 s222 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h235 : (s235).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s235 [] (by decide +kernel) raw_local_nil
+private theorem h235 : RJ 13 19 s235 :=
+  CS 4 9 19 s235 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h245 : (s245).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s245 [] (by decide +kernel) raw_local_nil
+private theorem h245 : RJ 13 19 s245 :=
+  CS 4 9 19 s245 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h248 : (s248).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s248 [] (by decide +kernel) raw_local_nil
+private theorem h248 : RJ 13 19 s248 :=
+  CS 4 9 19 s248 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h253 : (s253).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s253 [] (by decide +kernel) raw_local_nil
+private theorem h253 : RJ 13 19 s253 :=
+  CS 4 9 19 s253 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h424 : (s424).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s424 [] (by decide +kernel) raw_local_nil
+private theorem h424 : RJ 13 19 s424 :=
+  CS 4 9 19 s424 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h446 : (s446).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s446 [] (by decide +kernel) raw_local_nil
+private theorem h446 : RJ 13 19 s446 :=
+  CS 4 9 19 s446 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h451 : (s451).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s451 [s463,s466] (by decide +kernel) (raw_local_cons h463 (raw_local_cons h466 raw_local_nil))
+private theorem h451 : RJ 13 19 s451 :=
+  CS 4 9 19 s451 [s463,s466] (by decide +kernel) (raw_local_cons h463 (raw_local_cons h466 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h481 : (s481).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s481 [] (by decide +kernel) raw_local_nil
+private theorem h481 : RJ 13 19 s481 :=
+  CS 4 9 19 s481 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h482 : (s482).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s482 [] (by decide +kernel) raw_local_nil
+private theorem h482 : RJ 13 19 s482 :=
+  CS 4 9 19 s482 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h483 : (s483).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s483 [] (by decide +kernel) raw_local_nil
+private theorem h483 : RJ 13 19 s483 :=
+  CS 4 9 19 s483 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h484 : (s484).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s484 [] (by decide +kernel) raw_local_nil
+private theorem h484 : RJ 13 19 s484 :=
+  CS 4 9 19 s484 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h486 : (s486).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s486 [] (by decide +kernel) raw_local_nil
+private theorem h486 : RJ 13 19 s486 :=
+  CS 4 9 19 s486 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h487 : (s487).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s487 [] (by decide +kernel) raw_local_nil
+private theorem h487 : RJ 13 19 s487 :=
+  CS 4 9 19 s487 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h490 : (s490).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s490 [] (by decide +kernel) raw_local_nil
+private theorem h490 : RJ 13 19 s490 :=
+  CS 4 9 19 s490 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h491 : (s491).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s491 [] (by decide +kernel) raw_local_nil
+private theorem h491 : RJ 13 19 s491 :=
+  CS 4 9 19 s491 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h492 : (s492).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s492 [] (by decide +kernel) raw_local_nil
+private theorem h492 : RJ 13 19 s492 :=
+  CS 4 9 19 s492 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h493 : (s493).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s493 [] (by decide +kernel) raw_local_nil
+private theorem h493 : RJ 13 19 s493 :=
+  CS 4 9 19 s493 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h496 : (s496).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s496 [] (by decide +kernel) raw_local_nil
+private theorem h496 : RJ 13 19 s496 :=
+  CS 4 9 19 s496 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h499 : (s499).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s499 [] (by decide +kernel) raw_local_nil
+private theorem h499 : RJ 13 19 s499 :=
+  CS 4 9 19 s499 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h500 : (s500).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s500 [] (by decide +kernel) raw_local_nil
+private theorem h500 : RJ 13 19 s500 :=
+  CS 4 9 19 s500 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h505 : (s505).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s505 [] (by decide +kernel) raw_local_nil
+private theorem h505 : RJ 13 19 s505 :=
+  CS 4 9 19 s505 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h510 : (s510).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s510 [] (by decide +kernel) raw_local_nil
+private theorem h510 : RJ 13 19 s510 :=
+  CS 4 9 19 s510 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h514 : (s514).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s514 [] (by decide +kernel) raw_local_nil
+private theorem h514 : RJ 13 19 s514 :=
+  CS 4 9 19 s514 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h536 : (s536).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s536 [] (by decide +kernel) raw_local_nil
+private theorem h536 : RJ 13 19 s536 :=
+  CS 4 9 19 s536 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h541 : (s541).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s541 [s545,s548] (by decide +kernel) (raw_local_cons h545 (raw_local_cons h548 raw_local_nil))
+private theorem h541 : RJ 13 19 s541 :=
+  CS 4 9 19 s541 [s545,s548] (by decide +kernel) (raw_local_cons h545 (raw_local_cons h548 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h550 : (s550).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s550 [s554,s557,s567] (by decide +kernel) (raw_local_cons h554 (raw_local_cons h557 (raw_local_cons h567 raw_local_nil)))
+private theorem h550 : RJ 13 19 s550 :=
+  CS 4 9 19 s550 [s554,s557,s567] (by decide +kernel) (raw_local_cons h554 (raw_local_cons h557 (raw_local_cons h567 raw_local_nil)))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h577 : (s577).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s577 [] (by decide +kernel) raw_local_nil
+private theorem h577 : RJ 13 19 s577 :=
+  CS 4 9 19 s577 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h578 : (s578).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s578 [] (by decide +kernel) raw_local_nil
+private theorem h578 : RJ 13 19 s578 :=
+  CS 4 9 19 s578 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h587 : (s587).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s587 [] (by decide +kernel) raw_local_nil
+private theorem h587 : RJ 13 19 s587 :=
+  CS 4 9 19 s587 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h589 : (s589).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s589 [] (by decide +kernel) raw_local_nil
+private theorem h589 : RJ 13 19 s589 :=
+  CS 4 9 19 s589 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h593 : (s593).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s593 [s599,s605] (by decide +kernel) (raw_local_cons h599 (raw_local_cons h605 raw_local_nil))
+private theorem h593 : RJ 13 19 s593 :=
+  CS 4 9 19 s593 [s599,s605] (by decide +kernel) (raw_local_cons h599 (raw_local_cons h605 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h609 : (s609).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s609 [] (by decide +kernel) raw_local_nil
+private theorem h609 : RJ 13 19 s609 :=
+  CS 4 9 19 s609 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h620 : (s620).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s620 [s625,s628,s631,s636,s641] (by decide +kernel) (raw_local_cons h625 (raw_local_cons h628 (raw_local_cons h631 (raw_local_cons h636 (raw_local_cons h641 raw_local_nil)))))
+private theorem h620 : RJ 13 19 s620 :=
+  CS 4 9 19 s620 [s625,s628,s631,s636,s641] (by decide +kernel) (raw_local_cons h625 (raw_local_cons h628 (raw_local_cons h631 (raw_local_cons h636 (raw_local_cons h641 raw_local_nil)))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h655 : (s655).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s655 [] (by decide +kernel) raw_local_nil
+private theorem h655 : RJ 13 19 s655 :=
+  CS 4 9 19 s655 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h656 : (s656).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s656 [] (by decide +kernel) raw_local_nil
+private theorem h656 : RJ 13 19 s656 :=
+  CS 4 9 19 s656 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h657 : (s657).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s657 [] (by decide +kernel) raw_local_nil
+private theorem h657 : RJ 13 19 s657 :=
+  CS 4 9 19 s657 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h663 : (s663).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s663 [] (by decide +kernel) raw_local_nil
+private theorem h663 : RJ 13 19 s663 :=
+  CS 4 9 19 s663 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h669 : (s669).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s669 [] (by decide +kernel) raw_local_nil
+private theorem h669 : RJ 13 19 s669 :=
+  CS 4 9 19 s669 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h671 : (s671).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s671 [] (by decide +kernel) raw_local_nil
+private theorem h671 : RJ 13 19 s671 :=
+  CS 4 9 19 s671 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h673 : (s673).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s673 [] (by decide +kernel) raw_local_nil
+private theorem h673 : RJ 13 19 s673 :=
+  CS 4 9 19 s673 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h676 : (s676).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s676 [s683] (by decide +kernel) (raw_local_cons h683 raw_local_nil)
+private theorem h676 : RJ 13 19 s676 :=
+  CS 4 9 19 s676 [s683] (by decide +kernel) (raw_local_cons h683 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h686 : (s686).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s686 [] (by decide +kernel) raw_local_nil
+private theorem h686 : RJ 13 19 s686 :=
+  CS 4 9 19 s686 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h692 : (s692).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s692 [] (by decide +kernel) raw_local_nil
+private theorem h692 : RJ 13 19 s692 :=
+  CS 4 9 19 s692 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h694 : (s694).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s694 [] (by decide +kernel) raw_local_nil
+private theorem h694 : RJ 13 19 s694 :=
+  CS 4 9 19 s694 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h702 : (s702).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s702 [] (by decide +kernel) raw_local_nil
+private theorem h702 : RJ 13 19 s702 :=
+  CS 4 9 19 s702 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h709 : (s709).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s709 [] (by decide +kernel) raw_local_nil
+private theorem h709 : RJ 13 19 s709 :=
+  CS 4 9 19 s709 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h724 : (s724).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s724 [s729,s733,s737] (by decide +kernel) (raw_local_cons h729 (raw_local_cons h733 (raw_local_cons h737 raw_local_nil)))
+private theorem h724 : RJ 13 19 s724 :=
+  CS 4 9 19 s724 [s729,s733,s737] (by decide +kernel) (raw_local_cons h729 (raw_local_cons h733 (raw_local_cons h737 raw_local_nil)))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h748 : (s748).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s748 [s755,s757,s761,s764,s769,s785,s791,s800,s802,s807] (by decide +kernel) (raw_local_cons h755 (raw_local_cons h757 (raw_local_cons h761 (raw_local_cons h764 (raw_local_cons h769 (raw_local_cons h785 (raw_local_cons h791 (raw_local_cons h800 (raw_local_cons h802 (raw_local_cons h807 raw_local_nil))))))))))
+private theorem h748 : RJ 13 19 s748 :=
+  CS 4 9 19 s748 [s755,s757,s761,s764,s769,s785,s791,s800,s802,s807] (by decide +kernel) (raw_local_cons h755 (raw_local_cons h757 (raw_local_cons h761 (raw_local_cons h764 (raw_local_cons h769 (raw_local_cons h785 (raw_local_cons h791 (raw_local_cons h800 (raw_local_cons h802 (raw_local_cons h807 raw_local_nil))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h825 : (s825).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s825 [] (by decide +kernel) raw_local_nil
+private theorem h825 : RJ 13 19 s825 :=
+  CS 4 9 19 s825 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h830 : (s830).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s830 [] (by decide +kernel) raw_local_nil
+private theorem h830 : RJ 13 19 s830 :=
+  CS 4 9 19 s830 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h833 : (s833).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s833 [] (by decide +kernel) raw_local_nil
+private theorem h833 : RJ 13 19 s833 :=
+  CS 4 9 19 s833 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h848 : (s848).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s848 [] (by decide +kernel) raw_local_nil
+private theorem h848 : RJ 13 19 s848 :=
+  CS 4 9 19 s848 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h872 : (s872).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s872 [] (by decide +kernel) raw_local_nil
+private theorem h872 : RJ 13 19 s872 :=
+  CS 4 9 19 s872 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h876 : (s876).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s876 [] (by decide +kernel) raw_local_nil
+private theorem h876 : RJ 13 19 s876 :=
+  CS 4 9 19 s876 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h902 : (s902).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s902 [] (by decide +kernel) raw_local_nil
+private theorem h902 : RJ 13 19 s902 :=
+  CS 4 9 19 s902 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h906 : (s906).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s906 [] (by decide +kernel) raw_local_nil
+private theorem h906 : RJ 13 19 s906 :=
+  CS 4 9 19 s906 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h910 : (s910).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s910 [] (by decide +kernel) raw_local_nil
+private theorem h910 : RJ 13 19 s910 :=
+  CS 4 9 19 s910 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h915 : (s915).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s915 [s919,s921,s924,s926,s932,s936,s945] (by decide +kernel) (raw_local_cons h919 (raw_local_cons h921 (raw_local_cons h924 (raw_local_cons h926 (raw_local_cons h932 (raw_local_cons h936 (raw_local_cons h945 raw_local_nil)))))))
+private theorem h915 : RJ 13 19 s915 :=
+  CS 4 9 19 s915 [s919,s921,s924,s926,s932,s936,s945] (by decide +kernel) (raw_local_cons h919 (raw_local_cons h921 (raw_local_cons h924 (raw_local_cons h926 (raw_local_cons h932 (raw_local_cons h936 (raw_local_cons h945 raw_local_nil)))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h956 : (s956).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s956 [] (by decide +kernel) raw_local_nil
+private theorem h956 : RJ 13 19 s956 :=
+  CS 4 9 19 s956 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h970 : (s970).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s970 [] (by decide +kernel) raw_local_nil
+private theorem h970 : RJ 13 19 s970 :=
+  CS 4 9 19 s970 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h979 : (s979).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s979 [s1014,s1016] (by decide +kernel) (raw_local_cons h1014 (raw_local_cons h1016 raw_local_nil))
+private theorem h979 : RJ 13 19 s979 :=
+  CS 4 9 19 s979 [s1014,s1016] (by decide +kernel) (raw_local_cons h1014 (raw_local_cons h1016 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1035 : (s1035).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1035 [] (by decide +kernel) raw_local_nil
+private theorem h1035 : RJ 13 19 s1035 :=
+  CS 4 9 19 s1035 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1063 : (s1063).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1063 [s1075,s1078,s1083,s1093] (by decide +kernel) (raw_local_cons h1075 (raw_local_cons h1078 (raw_local_cons h1083 (raw_local_cons h1093 raw_local_nil))))
+private theorem h1063 : RJ 13 19 s1063 :=
+  CS 4 9 19 s1063 [s1075,s1078,s1083,s1093] (by decide +kernel) (raw_local_cons h1075 (raw_local_cons h1078 (raw_local_cons h1083 (raw_local_cons h1093 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1097 : (s1097).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1097 [s1101,s1103,s1105,s1108,s1114,s1120,s1128,s1145,s1149] (by decide +kernel) (raw_local_cons h1101 (raw_local_cons h1103 (raw_local_cons h1105 (raw_local_cons h1108 (raw_local_cons h1114 (raw_local_cons h1120 (raw_local_cons h1128 (raw_local_cons h1145 (raw_local_cons h1149 raw_local_nil)))))))))
+private theorem h1097 : RJ 13 19 s1097 :=
+  CS 4 9 19 s1097 [s1101,s1103,s1105,s1108,s1114,s1120,s1128,s1145,s1149] (by decide +kernel) (raw_local_cons h1101 (raw_local_cons h1103 (raw_local_cons h1105 (raw_local_cons h1108 (raw_local_cons h1114 (raw_local_cons h1120 (raw_local_cons h1128 (raw_local_cons h1145 (raw_local_cons h1149 raw_local_nil)))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1181 : (s1181).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1181 [] (by decide +kernel) raw_local_nil
+private theorem h1181 : RJ 13 19 s1181 :=
+  CS 4 9 19 s1181 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1183 : (s1183).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1183 [] (by decide +kernel) raw_local_nil
+private theorem h1183 : RJ 13 19 s1183 :=
+  CS 4 9 19 s1183 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1184 : (s1184).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1184 [] (by decide +kernel) raw_local_nil
+private theorem h1184 : RJ 13 19 s1184 :=
+  CS 4 9 19 s1184 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1185 : (s1185).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1185 [] (by decide +kernel) raw_local_nil
+private theorem h1185 : RJ 13 19 s1185 :=
+  CS 4 9 19 s1185 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1194 : (s1194).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1194 [] (by decide +kernel) raw_local_nil
+private theorem h1194 : RJ 13 19 s1194 :=
+  CS 4 9 19 s1194 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1196 : (s1196).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1196 [] (by decide +kernel) raw_local_nil
+private theorem h1196 : RJ 13 19 s1196 :=
+  CS 4 9 19 s1196 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1198 : (s1198).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1198 [] (by decide +kernel) raw_local_nil
+private theorem h1198 : RJ 13 19 s1198 :=
+  CS 4 9 19 s1198 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1206 : (s1206).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1206 [] (by decide +kernel) raw_local_nil
+private theorem h1206 : RJ 13 19 s1206 :=
+  CS 4 9 19 s1206 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1217 : (s1217).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1217 [] (by decide +kernel) raw_local_nil
+private theorem h1217 : RJ 13 19 s1217 :=
+  CS 4 9 19 s1217 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1220 : (s1220).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1220 [] (by decide +kernel) raw_local_nil
+private theorem h1220 : RJ 13 19 s1220 :=
+  CS 4 9 19 s1220 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1232 : (s1232).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1232 [] (by decide +kernel) raw_local_nil
+private theorem h1232 : RJ 13 19 s1232 :=
+  CS 4 9 19 s1232 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1235 : (s1235).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1235 [] (by decide +kernel) raw_local_nil
+private theorem h1235 : RJ 13 19 s1235 :=
+  CS 4 9 19 s1235 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1237 : (s1237).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1237 [] (by decide +kernel) raw_local_nil
+private theorem h1237 : RJ 13 19 s1237 :=
+  CS 4 9 19 s1237 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1240 : (s1240).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1240 [s1244] (by decide +kernel) (raw_local_cons h1244 raw_local_nil)
+private theorem h1240 : RJ 13 19 s1240 :=
+  CS 4 9 19 s1240 [s1244] (by decide +kernel) (raw_local_cons h1244 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1247 : (s1247).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1247 [] (by decide +kernel) raw_local_nil
+private theorem h1247 : RJ 13 19 s1247 :=
+  CS 4 9 19 s1247 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1254 : (s1254).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1254 [] (by decide +kernel) raw_local_nil
+private theorem h1254 : RJ 13 19 s1254 :=
+  CS 4 9 19 s1254 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1258 : (s1258).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1258 [] (by decide +kernel) raw_local_nil
+private theorem h1258 : RJ 13 19 s1258 :=
+  CS 4 9 19 s1258 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1271 : (s1271).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1271 [] (by decide +kernel) raw_local_nil
+private theorem h1271 : RJ 13 19 s1271 :=
+  CS 4 9 19 s1271 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1282 : (s1282).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1282 [s1296,s1297,s1300,s1302] (by decide +kernel) (raw_local_cons h1296 (raw_local_cons h1297 (raw_local_cons h1300 (raw_local_cons h1302 raw_local_nil))))
+private theorem h1282 : RJ 13 19 s1282 :=
+  CS 4 9 19 s1282 [s1296,s1297,s1300,s1302] (by decide +kernel) (raw_local_cons h1296 (raw_local_cons h1297 (raw_local_cons h1300 (raw_local_cons h1302 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1310 : (s1310).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1310 [s1314,s1317] (by decide +kernel) (raw_local_cons h1314 (raw_local_cons h1317 raw_local_nil))
+private theorem h1310 : RJ 13 19 s1310 :=
+  CS 4 9 19 s1310 [s1314,s1317] (by decide +kernel) (raw_local_cons h1314 (raw_local_cons h1317 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1322 : (s1322).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1322 [s1328,s1330,s1334,s1344,s1350,s1354,s1365,s1385,s1386,s1387,s1389,s1391,s1394,s1397,s1402,s1407,s1410,s1415,s1426,s1433,s1447,s1501,s1502,s1503,s1505,s1508,s1510] (by decide +kernel) (raw_local_cons h1328 (raw_local_cons h1330 (raw_local_cons h1334 (raw_local_cons h1344 (raw_local_cons h1350 (raw_local_cons h1354 (raw_local_cons h1365 (raw_local_cons h1385 (raw_local_cons h1386 (raw_local_cons h1387 (raw_local_cons h1389 (raw_local_cons h1391 (raw_local_cons h1394 (raw_local_cons h1397 (raw_local_cons h1402 (raw_local_cons h1407 (raw_local_cons h1410 (raw_local_cons h1415 (raw_local_cons h1426 (raw_local_cons h1433 (raw_local_cons h1447 (raw_local_cons h1501 (raw_local_cons h1502 (raw_local_cons h1503 (raw_local_cons h1505 (raw_local_cons h1508 (raw_local_cons h1510 raw_local_nil)))))))))))))))))))))))))))
+private theorem h1322 : RJ 13 19 s1322 :=
+  CS 4 9 19 s1322 [s1328,s1330,s1334,s1344,s1350,s1354,s1365,s1385,s1386,s1387,s1389,s1391,s1394,s1397,s1402,s1407,s1410,s1415,s1426,s1433,s1447,s1501,s1502,s1503,s1505,s1508,s1510] (by decide +kernel) (raw_local_cons h1328 (raw_local_cons h1330 (raw_local_cons h1334 (raw_local_cons h1344 (raw_local_cons h1350 (raw_local_cons h1354 (raw_local_cons h1365 (raw_local_cons h1385 (raw_local_cons h1386 (raw_local_cons h1387 (raw_local_cons h1389 (raw_local_cons h1391 (raw_local_cons h1394 (raw_local_cons h1397 (raw_local_cons h1402 (raw_local_cons h1407 (raw_local_cons h1410 (raw_local_cons h1415 (raw_local_cons h1426 (raw_local_cons h1433 (raw_local_cons h1447 (raw_local_cons h1501 (raw_local_cons h1502 (raw_local_cons h1503 (raw_local_cons h1505 (raw_local_cons h1508 (raw_local_cons h1510 raw_local_nil)))))))))))))))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1544 : (s1544).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1544 [] (by decide +kernel) raw_local_nil
+private theorem h1544 : RJ 13 19 s1544 :=
+  CS 4 9 19 s1544 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1546 : (s1546).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1546 [] (by decide +kernel) raw_local_nil
+private theorem h1546 : RJ 13 19 s1546 :=
+  CS 4 9 19 s1546 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1547 : (s1547).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1547 [] (by decide +kernel) raw_local_nil
+private theorem h1547 : RJ 13 19 s1547 :=
+  CS 4 9 19 s1547 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1549 : (s1549).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1549 [] (by decide +kernel) raw_local_nil
+private theorem h1549 : RJ 13 19 s1549 :=
+  CS 4 9 19 s1549 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1552 : (s1552).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1552 [] (by decide +kernel) raw_local_nil
+private theorem h1552 : RJ 13 19 s1552 :=
+  CS 4 9 19 s1552 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1553 : (s1553).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1553 [] (by decide +kernel) raw_local_nil
+private theorem h1553 : RJ 13 19 s1553 :=
+  CS 4 9 19 s1553 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1555 : (s1555).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1555 [] (by decide +kernel) raw_local_nil
+private theorem h1555 : RJ 13 19 s1555 :=
+  CS 4 9 19 s1555 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1556 : (s1556).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1556 [] (by decide +kernel) raw_local_nil
+private theorem h1556 : RJ 13 19 s1556 :=
+  CS 4 9 19 s1556 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1560 : (s1560).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1560 [] (by decide +kernel) raw_local_nil
+private theorem h1560 : RJ 13 19 s1560 :=
+  CS 4 9 19 s1560 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1562 : (s1562).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1562 [] (by decide +kernel) raw_local_nil
+private theorem h1562 : RJ 13 19 s1562 :=
+  CS 4 9 19 s1562 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1568 : (s1568).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1568 [] (by decide +kernel) raw_local_nil
+private theorem h1568 : RJ 13 19 s1568 :=
+  CS 4 9 19 s1568 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1569 : (s1569).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1569 [] (by decide +kernel) raw_local_nil
+private theorem h1569 : RJ 13 19 s1569 :=
+  CS 4 9 19 s1569 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1575 : (s1575).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1575 [] (by decide +kernel) raw_local_nil
+private theorem h1575 : RJ 13 19 s1575 :=
+  CS 4 9 19 s1575 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1723 : (s1723).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1723 [] (by decide +kernel) raw_local_nil
+private theorem h1723 : RJ 13 19 s1723 :=
+  CS 4 9 19 s1723 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1724 : (s1724).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1724 [] (by decide +kernel) raw_local_nil
+private theorem h1724 : RJ 13 19 s1724 :=
+  CS 4 9 19 s1724 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1727 : (s1727).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1727 [] (by decide +kernel) raw_local_nil
+private theorem h1727 : RJ 13 19 s1727 :=
+  CS 4 9 19 s1727 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1728 : (s1728).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1728 [] (by decide +kernel) raw_local_nil
+private theorem h1728 : RJ 13 19 s1728 :=
+  CS 4 9 19 s1728 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1730 : (s1730).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1730 [] (by decide +kernel) raw_local_nil
+private theorem h1730 : RJ 13 19 s1730 :=
+  CS 4 9 19 s1730 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1731 : (s1731).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1731 [] (by decide +kernel) raw_local_nil
+private theorem h1731 : RJ 13 19 s1731 :=
+  CS 4 9 19 s1731 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1732 : (s1732).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1732 [] (by decide +kernel) raw_local_nil
+private theorem h1732 : RJ 13 19 s1732 :=
+  CS 4 9 19 s1732 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1735 : (s1735).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1735 [] (by decide +kernel) raw_local_nil
+private theorem h1735 : RJ 13 19 s1735 :=
+  CS 4 9 19 s1735 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1745 : (s1745).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1745 [] (by decide +kernel) raw_local_nil
+private theorem h1745 : RJ 13 19 s1745 :=
+  CS 4 9 19 s1745 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1747 : (s1747).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1747 [] (by decide +kernel) raw_local_nil
+private theorem h1747 : RJ 13 19 s1747 :=
+  CS 4 9 19 s1747 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1748 : (s1748).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1748 [] (by decide +kernel) raw_local_nil
+private theorem h1748 : RJ 13 19 s1748 :=
+  CS 4 9 19 s1748 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1752 : (s1752).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1752 [] (by decide +kernel) raw_local_nil
+private theorem h1752 : RJ 13 19 s1752 :=
+  CS 4 9 19 s1752 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1753 : (s1753).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1753 [] (by decide +kernel) raw_local_nil
+private theorem h1753 : RJ 13 19 s1753 :=
+  CS 4 9 19 s1753 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1758 : (s1758).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1758 [] (by decide +kernel) raw_local_nil
+private theorem h1758 : RJ 13 19 s1758 :=
+  CS 4 9 19 s1758 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1761 : (s1761).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1761 [s1769,s1771] (by decide +kernel) (raw_local_cons h1769 (raw_local_cons h1771 raw_local_nil))
+private theorem h1761 : RJ 13 19 s1761 :=
+  CS 4 9 19 s1761 [s1769,s1771] (by decide +kernel) (raw_local_cons h1769 (raw_local_cons h1771 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1855 : (s1855).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1855 [] (by decide +kernel) raw_local_nil
+private theorem h1855 : RJ 13 19 s1855 :=
+  CS 4 9 19 s1855 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1856 : (s1856).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1856 [] (by decide +kernel) raw_local_nil
+private theorem h1856 : RJ 13 19 s1856 :=
+  CS 4 9 19 s1856 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1858 : (s1858).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1858 [] (by decide +kernel) raw_local_nil
+private theorem h1858 : RJ 13 19 s1858 :=
+  CS 4 9 19 s1858 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1859 : (s1859).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1859 [] (by decide +kernel) raw_local_nil
+private theorem h1859 : RJ 13 19 s1859 :=
+  CS 4 9 19 s1859 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1860 : (s1860).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1860 [] (by decide +kernel) raw_local_nil
+private theorem h1860 : RJ 13 19 s1860 :=
+  CS 4 9 19 s1860 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1861 : (s1861).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1861 [] (by decide +kernel) raw_local_nil
+private theorem h1861 : RJ 13 19 s1861 :=
+  CS 4 9 19 s1861 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1863 : (s1863).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1863 [] (by decide +kernel) raw_local_nil
+private theorem h1863 : RJ 13 19 s1863 :=
+  CS 4 9 19 s1863 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1864 : (s1864).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1864 [] (by decide +kernel) raw_local_nil
+private theorem h1864 : RJ 13 19 s1864 :=
+  CS 4 9 19 s1864 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1865 : (s1865).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1865 [] (by decide +kernel) raw_local_nil
+private theorem h1865 : RJ 13 19 s1865 :=
+  CS 4 9 19 s1865 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1866 : (s1866).rejects banned target 13 19 :=
-  RawNode.cover_stride banned target 4 9 19 s1866 [] (by decide +kernel) raw_local_nil
+private theorem h1866 : RJ 13 19 s1866 :=
+  CS 4 9 19 s1866 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h62 : (s62).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s62 [] (by decide +kernel) raw_local_nil
+private theorem h62 : RJ 17 15 s62 :=
+  CS 4 13 15 s62 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h66 : (s66).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s66 [] (by decide +kernel) raw_local_nil
+private theorem h66 : RJ 17 15 s66 :=
+  CS 4 13 15 s66 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h68 : (s68).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s68 [] (by decide +kernel) raw_local_nil
+private theorem h68 : RJ 17 15 s68 :=
+  CS 4 13 15 s68 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h73 : (s73).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s73 [s77,s78,s80,s82,s83,s84,s85,s87,s88,s89,s90,s91,s92,s93,s96,s97,s103,s105,s107,s112,s117,s123,s157,s166,s167,s168,s182,s189,s190,s196,s198,s200,s207,s211,s213,s217,s222,s235,s245,s248,s253] (by decide +kernel) (raw_local_cons h77 (raw_local_cons h78 (raw_local_cons h80 (raw_local_cons h82 (raw_local_cons h83 (raw_local_cons h84 (raw_local_cons h85 (raw_local_cons h87 (raw_local_cons h88 (raw_local_cons h89 (raw_local_cons h90 (raw_local_cons h91 (raw_local_cons h92 (raw_local_cons h93 (raw_local_cons h96 (raw_local_cons h97 (raw_local_cons h103 (raw_local_cons h105 (raw_local_cons h107 (raw_local_cons h112 (raw_local_cons h117 (raw_local_cons h123 (raw_local_cons h157 (raw_local_cons h166 (raw_local_cons h167 (raw_local_cons h168 (raw_local_cons h182 (raw_local_cons h189 (raw_local_cons h190 (raw_local_cons h196 (raw_local_cons h198 (raw_local_cons h200 (raw_local_cons h207 (raw_local_cons h211 (raw_local_cons h213 (raw_local_cons h217 (raw_local_cons h222 (raw_local_cons h235 (raw_local_cons h245 (raw_local_cons h248 (raw_local_cons h253 raw_local_nil)))))))))))))))))))))))))))))))))))))))))
+private theorem h73 : RJ 17 15 s73 :=
+  CS 4 13 15 s73 [s77,s78,s80,s82,s83,s84,s85,s87,s88,s89,s90,s91,s92,s93,s96,s97,s103,s105,s107,s112,s117,s123,s157,s166,s167,s168,s182,s189,s190,s196,s198,s200,s207,s211,s213,s217,s222,s235,s245,s248,s253] (by decide +kernel) (raw_local_cons h77 (raw_local_cons h78 (raw_local_cons h80 (raw_local_cons h82 (raw_local_cons h83 (raw_local_cons h84 (raw_local_cons h85 (raw_local_cons h87 (raw_local_cons h88 (raw_local_cons h89 (raw_local_cons h90 (raw_local_cons h91 (raw_local_cons h92 (raw_local_cons h93 (raw_local_cons h96 (raw_local_cons h97 (raw_local_cons h103 (raw_local_cons h105 (raw_local_cons h107 (raw_local_cons h112 (raw_local_cons h117 (raw_local_cons h123 (raw_local_cons h157 (raw_local_cons h166 (raw_local_cons h167 (raw_local_cons h168 (raw_local_cons h182 (raw_local_cons h189 (raw_local_cons h190 (raw_local_cons h196 (raw_local_cons h198 (raw_local_cons h200 (raw_local_cons h207 (raw_local_cons h211 (raw_local_cons h213 (raw_local_cons h217 (raw_local_cons h222 (raw_local_cons h235 (raw_local_cons h245 (raw_local_cons h248 (raw_local_cons h253 raw_local_nil)))))))))))))))))))))))))))))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h332 : (s332).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s332 [] (by decide +kernel) raw_local_nil
+private theorem h332 : RJ 17 15 s332 :=
+  CS 4 13 15 s332 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h381 : (s381).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s381 [] (by decide +kernel) raw_local_nil
+private theorem h381 : RJ 17 15 s381 :=
+  CS 4 13 15 s381 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h382 : (s382).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s382 [] (by decide +kernel) raw_local_nil
+private theorem h382 : RJ 17 15 s382 :=
+  CS 4 13 15 s382 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h384 : (s384).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s384 [] (by decide +kernel) raw_local_nil
+private theorem h384 : RJ 17 15 s384 :=
+  CS 4 13 15 s384 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h385 : (s385).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s385 [] (by decide +kernel) raw_local_nil
+private theorem h385 : RJ 17 15 s385 :=
+  CS 4 13 15 s385 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h401 : (s401).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s401 [] (by decide +kernel) raw_local_nil
+private theorem h401 : RJ 17 15 s401 :=
+  CS 4 13 15 s401 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h402 : (s402).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s402 [] (by decide +kernel) raw_local_nil
+private theorem h402 : RJ 17 15 s402 :=
+  CS 4 13 15 s402 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h405 : (s405).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s405 [] (by decide +kernel) raw_local_nil
+private theorem h405 : RJ 17 15 s405 :=
+  CS 4 13 15 s405 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h408 : (s408).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s408 [] (by decide +kernel) raw_local_nil
+private theorem h408 : RJ 17 15 s408 :=
+  CS 4 13 15 s408 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h416 : (s416).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s416 [s424] (by decide +kernel) (raw_local_cons h424 raw_local_nil)
+private theorem h416 : RJ 17 15 s416 :=
+  CS 4 13 15 s416 [s424] (by decide +kernel) (raw_local_cons h424 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h431 : (s431).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s431 [] (by decide +kernel) raw_local_nil
+private theorem h431 : RJ 17 15 s431 :=
+  CS 4 13 15 s431 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h432 : (s432).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s432 [] (by decide +kernel) raw_local_nil
+private theorem h432 : RJ 17 15 s432 :=
+  CS 4 13 15 s432 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h437 : (s437).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s437 [] (by decide +kernel) raw_local_nil
+private theorem h437 : RJ 17 15 s437 :=
+  CS 4 13 15 s437 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h442 : (s442).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s442 [s446,s451] (by decide +kernel) (raw_local_cons h446 (raw_local_cons h451 raw_local_nil))
+private theorem h442 : RJ 17 15 s442 :=
+  CS 4 13 15 s442 [s446,s451] (by decide +kernel) (raw_local_cons h446 (raw_local_cons h451 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h477 : (s477).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s477 [s481,s482,s483,s484,s486,s487,s490,s491,s492,s493,s496,s499,s500,s505,s510,s514,s536,s541,s550,s577,s578,s587,s589,s593,s609,s620,s655,s656,s657,s663,s669,s671,s673,s676,s686,s692,s694,s702,s709,s724,s748,s825,s830,s833,s848,s872,s876,s902,s906,s910,s915,s956,s970,s979,s1035,s1063,s1097] (by decide +kernel) (raw_local_cons h481 (raw_local_cons h482 (raw_local_cons h483 (raw_local_cons h484 (raw_local_cons h486 (raw_local_cons h487 (raw_local_cons h490 (raw_local_cons h491 (raw_local_cons h492 (raw_local_cons h493 (raw_local_cons h496 (raw_local_cons h499 (raw_local_cons h500 (raw_local_cons h505 (raw_local_cons h510 (raw_local_cons h514 (raw_local_cons h536 (raw_local_cons h541 (raw_local_cons h550 (raw_local_cons h577 (raw_local_cons h578 (raw_local_cons h587 (raw_local_cons h589 (raw_local_cons h593 (raw_local_cons h609 (raw_local_cons h620 (raw_local_cons h655 (raw_local_cons h656 (raw_local_cons h657 (raw_local_cons h663 (raw_local_cons h669 (raw_local_cons h671 (raw_local_cons h673 (raw_local_cons h676 (raw_local_cons h686 (raw_local_cons h692 (raw_local_cons h694 (raw_local_cons h702 (raw_local_cons h709 (raw_local_cons h724 (raw_local_cons h748 (raw_local_cons h825 (raw_local_cons h830 (raw_local_cons h833 (raw_local_cons h848 (raw_local_cons h872 (raw_local_cons h876 (raw_local_cons h902 (raw_local_cons h906 (raw_local_cons h910 (raw_local_cons h915 (raw_local_cons h956 (raw_local_cons h970 (raw_local_cons h979 (raw_local_cons h1035 (raw_local_cons h1063 (raw_local_cons h1097 raw_local_nil)))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private theorem h477 : RJ 17 15 s477 :=
+  CS 4 13 15 s477 [s481,s482,s483,s484,s486,s487,s490,s491,s492,s493,s496,s499,s500,s505,s510,s514,s536,s541,s550,s577,s578,s587,s589,s593,s609,s620,s655,s656,s657,s663,s669,s671,s673,s676,s686,s692,s694,s702,s709,s724,s748,s825,s830,s833,s848,s872,s876,s902,s906,s910,s915,s956,s970,s979,s1035,s1063,s1097] (by decide +kernel) (raw_local_cons h481 (raw_local_cons h482 (raw_local_cons h483 (raw_local_cons h484 (raw_local_cons h486 (raw_local_cons h487 (raw_local_cons h490 (raw_local_cons h491 (raw_local_cons h492 (raw_local_cons h493 (raw_local_cons h496 (raw_local_cons h499 (raw_local_cons h500 (raw_local_cons h505 (raw_local_cons h510 (raw_local_cons h514 (raw_local_cons h536 (raw_local_cons h541 (raw_local_cons h550 (raw_local_cons h577 (raw_local_cons h578 (raw_local_cons h587 (raw_local_cons h589 (raw_local_cons h593 (raw_local_cons h609 (raw_local_cons h620 (raw_local_cons h655 (raw_local_cons h656 (raw_local_cons h657 (raw_local_cons h663 (raw_local_cons h669 (raw_local_cons h671 (raw_local_cons h673 (raw_local_cons h676 (raw_local_cons h686 (raw_local_cons h692 (raw_local_cons h694 (raw_local_cons h702 (raw_local_cons h709 (raw_local_cons h724 (raw_local_cons h748 (raw_local_cons h825 (raw_local_cons h830 (raw_local_cons h833 (raw_local_cons h848 (raw_local_cons h872 (raw_local_cons h876 (raw_local_cons h902 (raw_local_cons h906 (raw_local_cons h910 (raw_local_cons h915 (raw_local_cons h956 (raw_local_cons h970 (raw_local_cons h979 (raw_local_cons h1035 (raw_local_cons h1063 (raw_local_cons h1097 raw_local_nil)))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1158 : (s1158).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1158 [] (by decide +kernel) raw_local_nil
+private theorem h1158 : RJ 17 15 s1158 :=
+  CS 4 13 15 s1158 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1159 : (s1159).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1159 [] (by decide +kernel) raw_local_nil
+private theorem h1159 : RJ 17 15 s1159 :=
+  CS 4 13 15 s1159 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1162 : (s1162).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1162 [] (by decide +kernel) raw_local_nil
+private theorem h1162 : RJ 17 15 s1162 :=
+  CS 4 13 15 s1162 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1170 : (s1170).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1170 [] (by decide +kernel) raw_local_nil
+private theorem h1170 : RJ 17 15 s1170 :=
+  CS 4 13 15 s1170 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1171 : (s1171).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1171 [] (by decide +kernel) raw_local_nil
+private theorem h1171 : RJ 17 15 s1171 :=
+  CS 4 13 15 s1171 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1174 : (s1174).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1174 [s1181,s1183,s1184,s1185] (by decide +kernel) (raw_local_cons h1181 (raw_local_cons h1183 (raw_local_cons h1184 (raw_local_cons h1185 raw_local_nil))))
+private theorem h1174 : RJ 17 15 s1174 :=
+  CS 4 13 15 s1174 [s1181,s1183,s1184,s1185] (by decide +kernel) (raw_local_cons h1181 (raw_local_cons h1183 (raw_local_cons h1184 (raw_local_cons h1185 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1190 : (s1190).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1190 [s1194,s1196,s1198,s1206,s1217,s1220,s1232,s1235,s1237,s1240,s1247,s1254,s1258,s1271,s1282,s1310,s1322] (by decide +kernel) (raw_local_cons h1194 (raw_local_cons h1196 (raw_local_cons h1198 (raw_local_cons h1206 (raw_local_cons h1217 (raw_local_cons h1220 (raw_local_cons h1232 (raw_local_cons h1235 (raw_local_cons h1237 (raw_local_cons h1240 (raw_local_cons h1247 (raw_local_cons h1254 (raw_local_cons h1258 (raw_local_cons h1271 (raw_local_cons h1282 (raw_local_cons h1310 (raw_local_cons h1322 raw_local_nil)))))))))))))))))
+private theorem h1190 : RJ 17 15 s1190 :=
+  CS 4 13 15 s1190 [s1194,s1196,s1198,s1206,s1217,s1220,s1232,s1235,s1237,s1240,s1247,s1254,s1258,s1271,s1282,s1310,s1322] (by decide +kernel) (raw_local_cons h1194 (raw_local_cons h1196 (raw_local_cons h1198 (raw_local_cons h1206 (raw_local_cons h1217 (raw_local_cons h1220 (raw_local_cons h1232 (raw_local_cons h1235 (raw_local_cons h1237 (raw_local_cons h1240 (raw_local_cons h1247 (raw_local_cons h1254 (raw_local_cons h1258 (raw_local_cons h1271 (raw_local_cons h1282 (raw_local_cons h1310 (raw_local_cons h1322 raw_local_nil)))))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1514 : (s1514).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1514 [] (by decide +kernel) raw_local_nil
+private theorem h1514 : RJ 17 15 s1514 :=
+  CS 4 13 15 s1514 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1516 : (s1516).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1516 [] (by decide +kernel) raw_local_nil
+private theorem h1516 : RJ 17 15 s1516 :=
+  CS 4 13 15 s1516 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1518 : (s1518).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1518 [] (by decide +kernel) raw_local_nil
+private theorem h1518 : RJ 17 15 s1518 :=
+  CS 4 13 15 s1518 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1520 : (s1520).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1520 [] (by decide +kernel) raw_local_nil
+private theorem h1520 : RJ 17 15 s1520 :=
+  CS 4 13 15 s1520 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1521 : (s1521).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1521 [] (by decide +kernel) raw_local_nil
+private theorem h1521 : RJ 17 15 s1521 :=
+  CS 4 13 15 s1521 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1523 : (s1523).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1523 [] (by decide +kernel) raw_local_nil
+private theorem h1523 : RJ 17 15 s1523 :=
+  CS 4 13 15 s1523 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1526 : (s1526).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1526 [] (by decide +kernel) raw_local_nil
+private theorem h1526 : RJ 17 15 s1526 :=
+  CS 4 13 15 s1526 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1537 : (s1537).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1537 [s1544,s1546,s1547,s1549,s1552,s1553,s1555,s1556,s1560,s1562,s1568,s1569,s1575] (by decide +kernel) (raw_local_cons h1544 (raw_local_cons h1546 (raw_local_cons h1547 (raw_local_cons h1549 (raw_local_cons h1552 (raw_local_cons h1553 (raw_local_cons h1555 (raw_local_cons h1556 (raw_local_cons h1560 (raw_local_cons h1562 (raw_local_cons h1568 (raw_local_cons h1569 (raw_local_cons h1575 raw_local_nil)))))))))))))
+private theorem h1537 : RJ 17 15 s1537 :=
+  CS 4 13 15 s1537 [s1544,s1546,s1547,s1549,s1552,s1553,s1555,s1556,s1560,s1562,s1568,s1569,s1575] (by decide +kernel) (raw_local_cons h1544 (raw_local_cons h1546 (raw_local_cons h1547 (raw_local_cons h1549 (raw_local_cons h1552 (raw_local_cons h1553 (raw_local_cons h1555 (raw_local_cons h1556 (raw_local_cons h1560 (raw_local_cons h1562 (raw_local_cons h1568 (raw_local_cons h1569 (raw_local_cons h1575 raw_local_nil)))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1576 : (s1576).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1576 [] (by decide +kernel) raw_local_nil
+private theorem h1576 : RJ 17 15 s1576 :=
+  CS 4 13 15 s1576 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1580 : (s1580).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1580 [] (by decide +kernel) raw_local_nil
+private theorem h1580 : RJ 17 15 s1580 :=
+  CS 4 13 15 s1580 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1591 : (s1591).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1591 [] (by decide +kernel) raw_local_nil
+private theorem h1591 : RJ 17 15 s1591 :=
+  CS 4 13 15 s1591 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1592 : (s1592).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1592 [] (by decide +kernel) raw_local_nil
+private theorem h1592 : RJ 17 15 s1592 :=
+  CS 4 13 15 s1592 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1594 : (s1594).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1594 [] (by decide +kernel) raw_local_nil
+private theorem h1594 : RJ 17 15 s1594 :=
+  CS 4 13 15 s1594 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1596 : (s1596).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1596 [] (by decide +kernel) raw_local_nil
+private theorem h1596 : RJ 17 15 s1596 :=
+  CS 4 13 15 s1596 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1607 : (s1607).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1607 [] (by decide +kernel) raw_local_nil
+private theorem h1607 : RJ 17 15 s1607 :=
+  CS 4 13 15 s1607 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1627 : (s1627).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1627 [] (by decide +kernel) raw_local_nil
+private theorem h1627 : RJ 17 15 s1627 :=
+  CS 4 13 15 s1627 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1628 : (s1628).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1628 [] (by decide +kernel) raw_local_nil
+private theorem h1628 : RJ 17 15 s1628 :=
+  CS 4 13 15 s1628 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1630 : (s1630).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1630 [] (by decide +kernel) raw_local_nil
+private theorem h1630 : RJ 17 15 s1630 :=
+  CS 4 13 15 s1630 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1631 : (s1631).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1631 [] (by decide +kernel) raw_local_nil
+private theorem h1631 : RJ 17 15 s1631 :=
+  CS 4 13 15 s1631 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1699 : (s1699).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1699 [] (by decide +kernel) raw_local_nil
+private theorem h1699 : RJ 17 15 s1699 :=
+  CS 4 13 15 s1699 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1700 : (s1700).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1700 [] (by decide +kernel) raw_local_nil
+private theorem h1700 : RJ 17 15 s1700 :=
+  CS 4 13 15 s1700 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1703 : (s1703).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1703 [] (by decide +kernel) raw_local_nil
+private theorem h1703 : RJ 17 15 s1703 :=
+  CS 4 13 15 s1703 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1705 : (s1705).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1705 [] (by decide +kernel) raw_local_nil
+private theorem h1705 : RJ 17 15 s1705 :=
+  CS 4 13 15 s1705 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1711 : (s1711).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1711 [s1723,s1724,s1727,s1728,s1730,s1731,s1732,s1735] (by decide +kernel) (raw_local_cons h1723 (raw_local_cons h1724 (raw_local_cons h1727 (raw_local_cons h1728 (raw_local_cons h1730 (raw_local_cons h1731 (raw_local_cons h1732 (raw_local_cons h1735 raw_local_nil))))))))
+private theorem h1711 : RJ 17 15 s1711 :=
+  CS 4 13 15 s1711 [s1723,s1724,s1727,s1728,s1730,s1731,s1732,s1735] (by decide +kernel) (raw_local_cons h1723 (raw_local_cons h1724 (raw_local_cons h1727 (raw_local_cons h1728 (raw_local_cons h1730 (raw_local_cons h1731 (raw_local_cons h1732 (raw_local_cons h1735 raw_local_nil))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1738 : (s1738).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1738 [s1745,s1747,s1748,s1752,s1753,s1758,s1761] (by decide +kernel) (raw_local_cons h1745 (raw_local_cons h1747 (raw_local_cons h1748 (raw_local_cons h1752 (raw_local_cons h1753 (raw_local_cons h1758 (raw_local_cons h1761 raw_local_nil)))))))
+private theorem h1738 : RJ 17 15 s1738 :=
+  CS 4 13 15 s1738 [s1745,s1747,s1748,s1752,s1753,s1758,s1761] (by decide +kernel) (raw_local_cons h1745 (raw_local_cons h1747 (raw_local_cons h1748 (raw_local_cons h1752 (raw_local_cons h1753 (raw_local_cons h1758 (raw_local_cons h1761 raw_local_nil)))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1774 : (s1774).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1774 [] (by decide +kernel) raw_local_nil
+private theorem h1774 : RJ 17 15 s1774 :=
+  CS 4 13 15 s1774 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1788 : (s1788).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1788 [] (by decide +kernel) raw_local_nil
+private theorem h1788 : RJ 17 15 s1788 :=
+  CS 4 13 15 s1788 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1791 : (s1791).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1791 [] (by decide +kernel) raw_local_nil
+private theorem h1791 : RJ 17 15 s1791 :=
+  CS 4 13 15 s1791 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1793 : (s1793).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1793 [] (by decide +kernel) raw_local_nil
+private theorem h1793 : RJ 17 15 s1793 :=
+  CS 4 13 15 s1793 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1794 : (s1794).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1794 [] (by decide +kernel) raw_local_nil
+private theorem h1794 : RJ 17 15 s1794 :=
+  CS 4 13 15 s1794 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1797 : (s1797).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1797 [] (by decide +kernel) raw_local_nil
+private theorem h1797 : RJ 17 15 s1797 :=
+  CS 4 13 15 s1797 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1801 : (s1801).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1801 [] (by decide +kernel) raw_local_nil
+private theorem h1801 : RJ 17 15 s1801 :=
+  CS 4 13 15 s1801 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1807 : (s1807).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1807 [] (by decide +kernel) raw_local_nil
+private theorem h1807 : RJ 17 15 s1807 :=
+  CS 4 13 15 s1807 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1816 : (s1816).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1816 [] (by decide +kernel) raw_local_nil
+private theorem h1816 : RJ 17 15 s1816 :=
+  CS 4 13 15 s1816 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1817 : (s1817).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1817 [] (by decide +kernel) raw_local_nil
+private theorem h1817 : RJ 17 15 s1817 :=
+  CS 4 13 15 s1817 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1818 : (s1818).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1818 [] (by decide +kernel) raw_local_nil
+private theorem h1818 : RJ 17 15 s1818 :=
+  CS 4 13 15 s1818 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1820 : (s1820).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1820 [] (by decide +kernel) raw_local_nil
+private theorem h1820 : RJ 17 15 s1820 :=
+  CS 4 13 15 s1820 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1821 : (s1821).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1821 [] (by decide +kernel) raw_local_nil
+private theorem h1821 : RJ 17 15 s1821 :=
+  CS 4 13 15 s1821 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1822 : (s1822).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1822 [] (by decide +kernel) raw_local_nil
+private theorem h1822 : RJ 17 15 s1822 :=
+  CS 4 13 15 s1822 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1823 : (s1823).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1823 [] (by decide +kernel) raw_local_nil
+private theorem h1823 : RJ 17 15 s1823 :=
+  CS 4 13 15 s1823 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1838 : (s1838).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1838 [] (by decide +kernel) raw_local_nil
+private theorem h1838 : RJ 17 15 s1838 :=
+  CS 4 13 15 s1838 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1840 : (s1840).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1840 [] (by decide +kernel) raw_local_nil
+private theorem h1840 : RJ 17 15 s1840 :=
+  CS 4 13 15 s1840 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1845 : (s1845).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1845 [] (by decide +kernel) raw_local_nil
+private theorem h1845 : RJ 17 15 s1845 :=
+  CS 4 13 15 s1845 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1848 : (s1848).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1848 [s1855,s1856,s1858,s1859,s1860,s1861,s1863,s1864,s1865,s1866] (by decide +kernel) (raw_local_cons h1855 (raw_local_cons h1856 (raw_local_cons h1858 (raw_local_cons h1859 (raw_local_cons h1860 (raw_local_cons h1861 (raw_local_cons h1863 (raw_local_cons h1864 (raw_local_cons h1865 (raw_local_cons h1866 raw_local_nil))))))))))
+private theorem h1848 : RJ 17 15 s1848 :=
+  CS 4 13 15 s1848 [s1855,s1856,s1858,s1859,s1860,s1861,s1863,s1864,s1865,s1866] (by decide +kernel) (raw_local_cons h1855 (raw_local_cons h1856 (raw_local_cons h1858 (raw_local_cons h1859 (raw_local_cons h1860 (raw_local_cons h1861 (raw_local_cons h1863 (raw_local_cons h1864 (raw_local_cons h1865 (raw_local_cons h1866 raw_local_nil))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1894 : (s1894).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1894 [] (by decide +kernel) raw_local_nil
+private theorem h1894 : RJ 17 15 s1894 :=
+  CS 4 13 15 s1894 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1895 : (s1895).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1895 [] (by decide +kernel) raw_local_nil
+private theorem h1895 : RJ 17 15 s1895 :=
+  CS 4 13 15 s1895 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1898 : (s1898).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1898 [] (by decide +kernel) raw_local_nil
+private theorem h1898 : RJ 17 15 s1898 :=
+  CS 4 13 15 s1898 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1900 : (s1900).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1900 [] (by decide +kernel) raw_local_nil
+private theorem h1900 : RJ 17 15 s1900 :=
+  CS 4 13 15 s1900 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1903 : (s1903).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1903 [] (by decide +kernel) raw_local_nil
+private theorem h1903 : RJ 17 15 s1903 :=
+  CS 4 13 15 s1903 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1908 : (s1908).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1908 [] (by decide +kernel) raw_local_nil
+private theorem h1908 : RJ 17 15 s1908 :=
+  CS 4 13 15 s1908 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1917 : (s1917).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1917 [] (by decide +kernel) raw_local_nil
+private theorem h1917 : RJ 17 15 s1917 :=
+  CS 4 13 15 s1917 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1926 : (s1926).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1926 [] (by decide +kernel) raw_local_nil
+private theorem h1926 : RJ 17 15 s1926 :=
+  CS 4 13 15 s1926 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1931 : (s1931).rejects banned target 17 15 :=
-  RawNode.cover_stride banned target 4 13 15 s1931 [] (by decide +kernel) raw_local_nil
+private theorem h1931 : RJ 17 15 s1931 :=
+  CS 4 13 15 s1931 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h35 : (s35).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s35 [] (by decide +kernel) raw_local_nil
+private theorem h35 : RJ 21 11 s35 :=
+  CS 4 17 11 s35 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h36 : (s36).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s36 [] (by decide +kernel) raw_local_nil
+private theorem h36 : RJ 21 11 s36 :=
+  CS 4 17 11 s36 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h52 : (s52).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s52 [] (by decide +kernel) raw_local_nil
+private theorem h52 : RJ 21 11 s52 :=
+  CS 4 17 11 s52 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h55 : (s55).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s55 [s62,s66,s68,s73] (by decide +kernel) (raw_local_cons h62 (raw_local_cons h66 (raw_local_cons h68 (raw_local_cons h73 raw_local_nil))))
+private theorem h55 : RJ 21 11 s55 :=
+  CS 4 17 11 s55 [s62,s66,s68,s73] (by decide +kernel) (raw_local_cons h62 (raw_local_cons h66 (raw_local_cons h68 (raw_local_cons h73 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h260 : (s260).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s260 [] (by decide +kernel) raw_local_nil
+private theorem h260 : RJ 21 11 s260 :=
+  CS 4 17 11 s260 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h321 : (s321).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s321 [] (by decide +kernel) raw_local_nil
+private theorem h321 : RJ 21 11 s321 :=
+  CS 4 17 11 s321 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h324 : (s324).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s324 [s332] (by decide +kernel) (raw_local_cons h332 raw_local_nil)
+private theorem h324 : RJ 21 11 s324 :=
+  CS 4 17 11 s324 [s332] (by decide +kernel) (raw_local_cons h332 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h361 : (s361).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s361 [] (by decide +kernel) raw_local_nil
+private theorem h361 : RJ 21 11 s361 :=
+  CS 4 17 11 s361 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h363 : (s363).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s363 [] (by decide +kernel) raw_local_nil
+private theorem h363 : RJ 21 11 s363 :=
+  CS 4 17 11 s363 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h374 : (s374).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s374 [s381,s382,s384,s385] (by decide +kernel) (raw_local_cons h381 (raw_local_cons h382 (raw_local_cons h384 (raw_local_cons h385 raw_local_nil))))
+private theorem h374 : RJ 21 11 s374 :=
+  CS 4 17 11 s374 [s381,s382,s384,s385] (by decide +kernel) (raw_local_cons h381 (raw_local_cons h382 (raw_local_cons h384 (raw_local_cons h385 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h390 : (s390).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s390 [] (by decide +kernel) raw_local_nil
+private theorem h390 : RJ 21 11 s390 :=
+  CS 4 17 11 s390 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h393 : (s393).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s393 [] (by decide +kernel) raw_local_nil
+private theorem h393 : RJ 21 11 s393 :=
+  CS 4 17 11 s393 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h397 : (s397).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s397 [s401,s402,s405,s408,s416,s431,s432,s437,s442,s477,s1158,s1159,s1162,s1170,s1171,s1174,s1190,s1514,s1516,s1518,s1520,s1521,s1523,s1526,s1537,s1576,s1580] (by decide +kernel) (raw_local_cons h401 (raw_local_cons h402 (raw_local_cons h405 (raw_local_cons h408 (raw_local_cons h416 (raw_local_cons h431 (raw_local_cons h432 (raw_local_cons h437 (raw_local_cons h442 (raw_local_cons h477 (raw_local_cons h1158 (raw_local_cons h1159 (raw_local_cons h1162 (raw_local_cons h1170 (raw_local_cons h1171 (raw_local_cons h1174 (raw_local_cons h1190 (raw_local_cons h1514 (raw_local_cons h1516 (raw_local_cons h1518 (raw_local_cons h1520 (raw_local_cons h1521 (raw_local_cons h1523 (raw_local_cons h1526 (raw_local_cons h1537 (raw_local_cons h1576 (raw_local_cons h1580 raw_local_nil)))))))))))))))))))))))))))
+private theorem h397 : RJ 21 11 s397 :=
+  CS 4 17 11 s397 [s401,s402,s405,s408,s416,s431,s432,s437,s442,s477,s1158,s1159,s1162,s1170,s1171,s1174,s1190,s1514,s1516,s1518,s1520,s1521,s1523,s1526,s1537,s1576,s1580] (by decide +kernel) (raw_local_cons h401 (raw_local_cons h402 (raw_local_cons h405 (raw_local_cons h408 (raw_local_cons h416 (raw_local_cons h431 (raw_local_cons h432 (raw_local_cons h437 (raw_local_cons h442 (raw_local_cons h477 (raw_local_cons h1158 (raw_local_cons h1159 (raw_local_cons h1162 (raw_local_cons h1170 (raw_local_cons h1171 (raw_local_cons h1174 (raw_local_cons h1190 (raw_local_cons h1514 (raw_local_cons h1516 (raw_local_cons h1518 (raw_local_cons h1520 (raw_local_cons h1521 (raw_local_cons h1523 (raw_local_cons h1526 (raw_local_cons h1537 (raw_local_cons h1576 (raw_local_cons h1580 raw_local_nil)))))))))))))))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1584 : (s1584).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1584 [s1591,s1592,s1594,s1596,s1607] (by decide +kernel) (raw_local_cons h1591 (raw_local_cons h1592 (raw_local_cons h1594 (raw_local_cons h1596 (raw_local_cons h1607 raw_local_nil)))))
+private theorem h1584 : RJ 21 11 s1584 :=
+  CS 4 17 11 s1584 [s1591,s1592,s1594,s1596,s1607] (by decide +kernel) (raw_local_cons h1591 (raw_local_cons h1592 (raw_local_cons h1594 (raw_local_cons h1596 (raw_local_cons h1607 raw_local_nil)))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1609 : (s1609).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1609 [] (by decide +kernel) raw_local_nil
+private theorem h1609 : RJ 21 11 s1609 :=
+  CS 4 17 11 s1609 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1613 : (s1613).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1613 [s1627,s1628,s1630,s1631] (by decide +kernel) (raw_local_cons h1627 (raw_local_cons h1628 (raw_local_cons h1630 (raw_local_cons h1631 raw_local_nil))))
+private theorem h1613 : RJ 21 11 s1613 :=
+  CS 4 17 11 s1613 [s1627,s1628,s1630,s1631] (by decide +kernel) (raw_local_cons h1627 (raw_local_cons h1628 (raw_local_cons h1630 (raw_local_cons h1631 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1656 : (s1656).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1656 [] (by decide +kernel) raw_local_nil
+private theorem h1656 : RJ 21 11 s1656 :=
+  CS 4 17 11 s1656 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1677 : (s1677).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1677 [] (by decide +kernel) raw_local_nil
+private theorem h1677 : RJ 21 11 s1677 :=
+  CS 4 17 11 s1677 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1678 : (s1678).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1678 [] (by decide +kernel) raw_local_nil
+private theorem h1678 : RJ 21 11 s1678 :=
+  CS 4 17 11 s1678 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1680 : (s1680).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1680 [] (by decide +kernel) raw_local_nil
+private theorem h1680 : RJ 21 11 s1680 :=
+  CS 4 17 11 s1680 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1684 : (s1684).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1684 [] (by decide +kernel) raw_local_nil
+private theorem h1684 : RJ 21 11 s1684 :=
+  CS 4 17 11 s1684 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1685 : (s1685).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1685 [] (by decide +kernel) raw_local_nil
+private theorem h1685 : RJ 21 11 s1685 :=
+  CS 4 17 11 s1685 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1688 : (s1688).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1688 [] (by decide +kernel) raw_local_nil
+private theorem h1688 : RJ 21 11 s1688 :=
+  CS 4 17 11 s1688 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1690 : (s1690).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1690 [] (by decide +kernel) raw_local_nil
+private theorem h1690 : RJ 21 11 s1690 :=
+  CS 4 17 11 s1690 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1694 : (s1694).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1694 [s1699,s1700,s1703,s1705,s1711,s1738,s1774] (by decide +kernel) (raw_local_cons h1699 (raw_local_cons h1700 (raw_local_cons h1703 (raw_local_cons h1705 (raw_local_cons h1711 (raw_local_cons h1738 (raw_local_cons h1774 raw_local_nil)))))))
+private theorem h1694 : RJ 21 11 s1694 :=
+  CS 4 17 11 s1694 [s1699,s1700,s1703,s1705,s1711,s1738,s1774] (by decide +kernel) (raw_local_cons h1699 (raw_local_cons h1700 (raw_local_cons h1703 (raw_local_cons h1705 (raw_local_cons h1711 (raw_local_cons h1738 (raw_local_cons h1774 raw_local_nil)))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1777 : (s1777).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1777 [s1788,s1791,s1793,s1794,s1797,s1801,s1807,s1816,s1817,s1818,s1820,s1821,s1822,s1823] (by decide +kernel) (raw_local_cons h1788 (raw_local_cons h1791 (raw_local_cons h1793 (raw_local_cons h1794 (raw_local_cons h1797 (raw_local_cons h1801 (raw_local_cons h1807 (raw_local_cons h1816 (raw_local_cons h1817 (raw_local_cons h1818 (raw_local_cons h1820 (raw_local_cons h1821 (raw_local_cons h1822 (raw_local_cons h1823 raw_local_nil))))))))))))))
+private theorem h1777 : RJ 21 11 s1777 :=
+  CS 4 17 11 s1777 [s1788,s1791,s1793,s1794,s1797,s1801,s1807,s1816,s1817,s1818,s1820,s1821,s1822,s1823] (by decide +kernel) (raw_local_cons h1788 (raw_local_cons h1791 (raw_local_cons h1793 (raw_local_cons h1794 (raw_local_cons h1797 (raw_local_cons h1801 (raw_local_cons h1807 (raw_local_cons h1816 (raw_local_cons h1817 (raw_local_cons h1818 (raw_local_cons h1820 (raw_local_cons h1821 (raw_local_cons h1822 (raw_local_cons h1823 raw_local_nil))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1831 : (s1831).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1831 [s1838,s1840,s1845,s1848] (by decide +kernel) (raw_local_cons h1838 (raw_local_cons h1840 (raw_local_cons h1845 (raw_local_cons h1848 raw_local_nil))))
+private theorem h1831 : RJ 21 11 s1831 :=
+  CS 4 17 11 s1831 [s1838,s1840,s1845,s1848] (by decide +kernel) (raw_local_cons h1838 (raw_local_cons h1840 (raw_local_cons h1845 (raw_local_cons h1848 raw_local_nil))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1873 : (s1873).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1873 [] (by decide +kernel) raw_local_nil
+private theorem h1873 : RJ 21 11 s1873 :=
+  CS 4 17 11 s1873 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1876 : (s1876).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1876 [] (by decide +kernel) raw_local_nil
+private theorem h1876 : RJ 21 11 s1876 :=
+  CS 4 17 11 s1876 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1877 : (s1877).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1877 [] (by decide +kernel) raw_local_nil
+private theorem h1877 : RJ 21 11 s1877 :=
+  CS 4 17 11 s1877 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1880 : (s1880).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1880 [] (by decide +kernel) raw_local_nil
+private theorem h1880 : RJ 21 11 s1880 :=
+  CS 4 17 11 s1880 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1883 : (s1883).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1883 [s1894,s1895,s1898,s1900,s1903,s1908,s1917,s1926,s1931] (by decide +kernel) (raw_local_cons h1894 (raw_local_cons h1895 (raw_local_cons h1898 (raw_local_cons h1900 (raw_local_cons h1903 (raw_local_cons h1908 (raw_local_cons h1917 (raw_local_cons h1926 (raw_local_cons h1931 raw_local_nil)))))))))
+private theorem h1883 : RJ 21 11 s1883 :=
+  CS 4 17 11 s1883 [s1894,s1895,s1898,s1900,s1903,s1908,s1917,s1926,s1931] (by decide +kernel) (raw_local_cons h1894 (raw_local_cons h1895 (raw_local_cons h1898 (raw_local_cons h1900 (raw_local_cons h1903 (raw_local_cons h1908 (raw_local_cons h1917 (raw_local_cons h1926 (raw_local_cons h1931 raw_local_nil)))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1934 : (s1934).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1934 [] (by decide +kernel) raw_local_nil
+private theorem h1934 : RJ 21 11 s1934 :=
+  CS 4 17 11 s1934 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1935 : (s1935).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1935 [] (by decide +kernel) raw_local_nil
+private theorem h1935 : RJ 21 11 s1935 :=
+  CS 4 17 11 s1935 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1937 : (s1937).rejects banned target 21 11 :=
-  RawNode.cover_stride banned target 4 17 11 s1937 [] (by decide +kernel) raw_local_nil
+private theorem h1937 : RJ 21 11 s1937 :=
+  CS 4 17 11 s1937 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h4 : (s4).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s4 [] (by decide +kernel) raw_local_nil
+private theorem h4 : RJ 25 7 s4 :=
+  CS 4 21 7 s4 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h5 : (s5).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s5 [] (by decide +kernel) raw_local_nil
+private theorem h5 : RJ 25 7 s5 :=
+  CS 4 21 7 s5 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h6 : (s6).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s6 [] (by decide +kernel) raw_local_nil
+private theorem h6 : RJ 25 7 s6 :=
+  CS 4 21 7 s6 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h19 : (s19).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s19 [s35,s36,s52,s55,s260] (by decide +kernel) (raw_local_cons h35 (raw_local_cons h36 (raw_local_cons h52 (raw_local_cons h55 (raw_local_cons h260 raw_local_nil)))))
+private theorem h19 : RJ 25 7 s19 :=
+  CS 4 21 7 s19 [s35,s36,s52,s55,s260] (by decide +kernel) (raw_local_cons h35 (raw_local_cons h36 (raw_local_cons h52 (raw_local_cons h55 (raw_local_cons h260 raw_local_nil)))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h265 : (s265).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s265 [] (by decide +kernel) raw_local_nil
+private theorem h265 : RJ 25 7 s265 :=
+  CS 4 21 7 s265 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h269 : (s269).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s269 [] (by decide +kernel) raw_local_nil
+private theorem h269 : RJ 25 7 s269 :=
+  CS 4 21 7 s269 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h273 : (s273).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s273 [] (by decide +kernel) raw_local_nil
+private theorem h273 : RJ 25 7 s273 :=
+  CS 4 21 7 s273 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h274 : (s274).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s274 [] (by decide +kernel) raw_local_nil
+private theorem h274 : RJ 25 7 s274 :=
+  CS 4 21 7 s274 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h278 : (s278).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s278 [] (by decide +kernel) raw_local_nil
+private theorem h278 : RJ 25 7 s278 :=
+  CS 4 21 7 s278 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h289 : (s289).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s289 [] (by decide +kernel) raw_local_nil
+private theorem h289 : RJ 25 7 s289 :=
+  CS 4 21 7 s289 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h290 : (s290).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s290 [] (by decide +kernel) raw_local_nil
+private theorem h290 : RJ 25 7 s290 :=
+  CS 4 21 7 s290 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h292 : (s292).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s292 [] (by decide +kernel) raw_local_nil
+private theorem h292 : RJ 25 7 s292 :=
+  CS 4 21 7 s292 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h293 : (s293).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s293 [] (by decide +kernel) raw_local_nil
+private theorem h293 : RJ 25 7 s293 :=
+  CS 4 21 7 s293 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h294 : (s294).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s294 [] (by decide +kernel) raw_local_nil
+private theorem h294 : RJ 25 7 s294 :=
+  CS 4 21 7 s294 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h299 : (s299).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s299 [] (by decide +kernel) raw_local_nil
+private theorem h299 : RJ 25 7 s299 :=
+  CS 4 21 7 s299 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h300 : (s300).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s300 [] (by decide +kernel) raw_local_nil
+private theorem h300 : RJ 25 7 s300 :=
+  CS 4 21 7 s300 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h310 : (s310).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s310 [s321,s324] (by decide +kernel) (raw_local_cons h321 (raw_local_cons h324 raw_local_nil))
+private theorem h310 : RJ 25 7 s310 :=
+  CS 4 21 7 s310 [s321,s324] (by decide +kernel) (raw_local_cons h321 (raw_local_cons h324 raw_local_nil))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h341 : (s341).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s341 [] (by decide +kernel) raw_local_nil
+private theorem h341 : RJ 25 7 s341 :=
+  CS 4 21 7 s341 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h345 : (s345).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s345 [] (by decide +kernel) raw_local_nil
+private theorem h345 : RJ 25 7 s345 :=
+  CS 4 21 7 s345 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h346 : (s346).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s346 [] (by decide +kernel) raw_local_nil
+private theorem h346 : RJ 25 7 s346 :=
+  CS 4 21 7 s346 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h348 : (s348).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s348 [] (by decide +kernel) raw_local_nil
+private theorem h348 : RJ 25 7 s348 :=
+  CS 4 21 7 s348 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h352 : (s352).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s352 [] (by decide +kernel) raw_local_nil
+private theorem h352 : RJ 25 7 s352 :=
+  CS 4 21 7 s352 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h357 : (s357).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s357 [s361,s363,s374,s390,s393,s397,s1584,s1609,s1613] (by decide +kernel) (raw_local_cons h361 (raw_local_cons h363 (raw_local_cons h374 (raw_local_cons h390 (raw_local_cons h393 (raw_local_cons h397 (raw_local_cons h1584 (raw_local_cons h1609 (raw_local_cons h1613 raw_local_nil)))))))))
+private theorem h357 : RJ 25 7 s357 :=
+  CS 4 21 7 s357 [s361,s363,s374,s390,s393,s397,s1584,s1609,s1613] (by decide +kernel) (raw_local_cons h361 (raw_local_cons h363 (raw_local_cons h374 (raw_local_cons h390 (raw_local_cons h393 (raw_local_cons h397 (raw_local_cons h1584 (raw_local_cons h1609 (raw_local_cons h1613 raw_local_nil)))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1637 : (s1637).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s1637 [] (by decide +kernel) raw_local_nil
+private theorem h1637 : RJ 25 7 s1637 :=
+  CS 4 21 7 s1637 [] (by decide +kernel) raw_local_nil
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1650 : (s1650).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s1650 [s1656] (by decide +kernel) (raw_local_cons h1656 raw_local_nil)
+private theorem h1650 : RJ 25 7 s1650 :=
+  CS 4 21 7 s1650 [s1656] (by decide +kernel) (raw_local_cons h1656 raw_local_nil)
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h1659 : (s1659).rejects banned target 25 7 :=
-  RawNode.cover_stride banned target 4 21 7 s1659 [s1677,s1678,s1680,s1684,s1685,s1688,s1690,s1694,s1777,s1831,s1873,s1876,s1877,s1880,s1883,s1934,s1935,s1937] (by decide +kernel) (raw_local_cons h1677 (raw_local_cons h1678 (raw_local_cons h1680 (raw_local_cons h1684 (raw_local_cons h1685 (raw_local_cons h1688 (raw_local_cons h1690 (raw_local_cons h1694 (raw_local_cons h1777 (raw_local_cons h1831 (raw_local_cons h1873 (raw_local_cons h1876 (raw_local_cons h1877 (raw_local_cons h1880 (raw_local_cons h1883 (raw_local_cons h1934 (raw_local_cons h1935 (raw_local_cons h1937 raw_local_nil))))))))))))))))))
+private theorem h1659 : RJ 25 7 s1659 :=
+  CS 4 21 7 s1659 [s1677,s1678,s1680,s1684,s1685,s1688,s1690,s1694,s1777,s1831,s1873,s1876,s1877,s1880,s1883,s1934,s1935,s1937] (by decide +kernel) (raw_local_cons h1677 (raw_local_cons h1678 (raw_local_cons h1680 (raw_local_cons h1684 (raw_local_cons h1685 (raw_local_cons h1688 (raw_local_cons h1690 (raw_local_cons h1694 (raw_local_cons h1777 (raw_local_cons h1831 (raw_local_cons h1873 (raw_local_cons h1876 (raw_local_cons h1877 (raw_local_cons h1880 (raw_local_cons h1883 (raw_local_cons h1934 (raw_local_cons h1935 (raw_local_cons h1937 raw_local_nil))))))))))))))))))
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 5000000 in
-private theorem h0 : (s0).rejects banned target 29 3 :=
-  RawNode.cover_stride banned target 4 25 3 s0 [s4,s5,s6,s19,s265,s269,s273,s274,s278,s289,s290,s292,s293,s294,s299,s300,s310,s341,s345,s346,s348,s352,s357,s1637,s1650,s1659] (by decide +kernel) (raw_local_cons h4 (raw_local_cons h5 (raw_local_cons h6 (raw_local_cons h19 (raw_local_cons h265 (raw_local_cons h269 (raw_local_cons h273 (raw_local_cons h274 (raw_local_cons h278 (raw_local_cons h289 (raw_local_cons h290 (raw_local_cons h292 (raw_local_cons h293 (raw_local_cons h294 (raw_local_cons h299 (raw_local_cons h300 (raw_local_cons h310 (raw_local_cons h341 (raw_local_cons h345 (raw_local_cons h346 (raw_local_cons h348 (raw_local_cons h352 (raw_local_cons h357 (raw_local_cons h1637 (raw_local_cons h1650 (raw_local_cons h1659 raw_local_nil))))))))))))))))))))))))))
+private theorem h0 : RJ 29 3 s0 :=
+  CS 4 25 3 s0 [s4,s5,s6,s19,s265,s269,s273,s274,s278,s289,s290,s292,s293,s294,s299,s300,s310,s341,s345,s346,s348,s352,s357,s1637,s1650,s1659] (by decide +kernel) (raw_local_cons h4 (raw_local_cons h5 (raw_local_cons h6 (raw_local_cons h19 (raw_local_cons h265 (raw_local_cons h269 (raw_local_cons h273 (raw_local_cons h274 (raw_local_cons h278 (raw_local_cons h289 (raw_local_cons h290 (raw_local_cons h292 (raw_local_cons h293 (raw_local_cons h294 (raw_local_cons h299 (raw_local_cons h300 (raw_local_cons h310 (raw_local_cons h341 (raw_local_cons h345 (raw_local_cons h346 (raw_local_cons h348 (raw_local_cons h352 (raw_local_cons h357 (raw_local_cons h1637 (raw_local_cons h1650 (raw_local_cons h1659 raw_local_nil))))))))))))))))))))))))))
 theorem closed : replayListAvoid trialPass [23,31,47] (window 81 64) 29 3 [5] 3 6 5 = false := h0
 end Complement
 
