@@ -8,6 +8,39 @@ namespace MolloyReed.DenseColoring
 
 open MeasureTheory
 
+/-- Larger pools allow a slightly larger balanced forbidden degree
+while keeping the same bound on joint survival. -/
+def denseRoundPaddingAdmissible (n t : ℕ) : Prop :=
+  (1000 ≤ n ∧ 40 * t ≤ n) ∨ (10000 ≤ n ∧ 32 * t ≤ n)
+
+theorem denseRoundPaddingAdmissible.card_lower {n t : ℕ} (h : denseRoundPaddingAdmissible n t) :
+    1000 ≤ n := by
+  rcases h with ⟨h, _⟩ | ⟨h, _⟩ <;> omega
+
+theorem denseRoundPaddingAdmissible.room {n t : ℕ} (h : denseRoundPaddingAdmissible n t) :
+    9 * t ≤ n := by
+  rcases h with ⟨_, h⟩ | ⟨_, h⟩ <;> omega
+
+private theorem forbiddenPairDecay_numeric (n r s minimum divisor loss : ℝ)
+    (hn : minimum ≤ n) (hMin : 1 < minimum) (hDiv : 0 < divisor)
+    (hr : divisor * r ≤ n) (hs : divisor * s ≤ n) (hs0 : 0 ≤ s)
+    (hSlope : n / divisor ^ 2 ≤ (n - 1) * loss)
+    (hSum : 1 / minimum + loss + 1 / 100 ≤ 1 / 70) :
+    1 / n + r * s / (n * (n - 1)) + 1 / 100 ≤ 1 / 70 := by
+  have hnPos : 0 < n := by linarith
+  have hnShift : 0 < n - 1 := by linarith
+  have hSingle : 1 / n ≤ 1 / minimum := one_div_le_one_div_of_le (by linarith) hn
+  have hDouble : r * s / (n * (n - 1)) ≤ loss := by
+    apply (div_le_iff₀ (mul_pos hnPos hnShift)).mpr
+    have hr' : r ≤ n / divisor := (le_div_iff₀ hDiv).mpr (by linarith)
+    have hs' : s ≤ n / divisor := (le_div_iff₀ hDiv).mpr (by linarith)
+    calc
+      r * s ≤ (n / divisor) * (n / divisor) := mul_le_mul hr' hs' hs0 (by positivity)
+      _ = n * (n / divisor ^ 2) := by ring
+      _ ≤ n * ((n - 1) * loss) := mul_le_mul_of_nonneg_left hSlope hnPos.le
+      _ = _ := by ring
+  linarith
+
 private theorem measureReal_allowed_loss_le {D I : Type*} [Finite D]
     [MeasurableSpace D] [MeasurableSingletonClass D] (μ : Measure D) [IsFiniteMeasure μ]
     (coord : D → I) (allowed : Finset I) (retained : Set D) (n : ℕ) (hn : 0 < n)
@@ -224,6 +257,110 @@ theorem measureReal_round_pair_survives_le (w : W) (c : U) (hSize : 2 ≤ U.card
       have hBoth := add_le_add hBad (add_le_add hSlots hColors)
       simpa only [show (1 / 200 : ℝ) + 1 / 200 = 1 / 100 by norm_num] using hBoth
 
+/-- At the balanced forbidden degree used for large rounds, an active
+pair survives with probability at most one in seventy. -/
+theorem measureReal_round_pair_survives_le_one_div_seventy (w : W) (c : U)
+    (hDensity : (1000 ≤ U.card ∧ 20 * (roundForbiddenColors (U := U) forbidden w).card ≤ U.card ∧
+      20 * (roundForbiddenSlots (W := W) forbidden c).card ≤ U.card) ∨
+      (10000 ≤ U.card ∧ 16 * (roundForbiddenColors (U := U) forbidden w).card ≤ U.card ∧
+        16 * (roundForbiddenSlots (W := W) forbidden c).card ≤ U.card))
+    (keptPair : ∀ (s : W) (b : U), b.val ∉ forbidden s.val →
+      (roundLaw reference p).real {out | out.1 s = b ∧
+        s ∈ roundKeptSlots arcs source target label priorRejects threshold forbidden out} =
+        (199 / 200 : ℝ) / U.card) :
+    let kept := roundKeptSlots (W := W) (U := U) arcs source target label priorRejects threshold forbidden
+    (roundLaw reference p).real {out | w.val ∈ W \ usedSlots (kept out) ∧
+      c.val ∈ U \ usedColors out.1 (kept out)} ≤ (1 / 70 : ℝ) := by
+  let n : ℝ := U.card
+  let r : ℝ := (roundForbiddenColors (U := U) forbidden w).card
+  let s : ℝ := (roundForbiddenSlots (W := W) forbidden c).card
+  have hs0 : 0 ≤ s := Nat.cast_nonneg _
+  have hSize : 2 ≤ U.card := by rcases hDensity with ⟨h, _⟩ | ⟨h, _⟩ <;> omega
+  refine (measureReal_round_pair_survives_le reference p forbidden arcs source target label
+    priorRejects threshold w c hSize keptPair).trans ?_
+  change 1 / n + r * s / (n * (n - 1)) + 1 / 100 ≤ (1 / 70 : ℝ)
+  rcases hDensity with ⟨hN, hRow, hCol⟩ | ⟨hN, hRow, hCol⟩
+  · have hn : (1000 : ℝ) ≤ n := by
+      change (1000 : ℝ) ≤ (U.card : ℝ)
+      exact_mod_cast hN
+    have hr : (20 : ℝ) * r ≤ n := by
+      change (20 : ℝ) * ((roundForbiddenColors (U := U) forbidden w).card : ℝ) ≤ (U.card : ℝ)
+      exact_mod_cast hRow
+    have hs : (20 : ℝ) * s ≤ n := by
+      change (20 : ℝ) * ((roundForbiddenSlots (W := W) forbidden c).card : ℝ) ≤ (U.card : ℝ)
+      exact_mod_cast hCol
+    exact forbiddenPairDecay_numeric n r s 1000 20 (1 / 399) hn (by norm_num) (by norm_num)
+      hr hs hs0 (by norm_num; linarith) (by norm_num)
+  · have hn : (10000 : ℝ) ≤ n := by
+      change (10000 : ℝ) ≤ (U.card : ℝ)
+      exact_mod_cast hN
+    have hr : (16 : ℝ) * r ≤ n := by
+      change (16 : ℝ) * ((roundForbiddenColors (U := U) forbidden w).card : ℝ) ≤ (U.card : ℝ)
+      exact_mod_cast hRow
+    have hs : (16 : ℝ) * s ≤ n := by
+      change (16 : ℝ) * ((roundForbiddenSlots (W := W) forbidden c).card : ℝ) ≤ (U.card : ℝ)
+      exact_mod_cast hCol
+    exact forbiddenPairDecay_numeric n r s 10000 16 (1 / 255) hn (by norm_num) (by norm_num)
+      hr hs hs0 (by norm_num; linarith) (by norm_num)
+
 end Pair
+
+section PotentialRejects
+
+variable (reference : W ≃ U) (p : W → U → unitInterval) (arcs : Finset E)
+variable (source : E → A) (target : E → V) (label : E → C)
+variable (priorRejects : Finset E) (threshold : ℕ) (forbidden : A → Finset C)
+
+/-- The expected number of remaining potential rejects at a target is
+at most one seventieth of the current count. No independence between
+the remaining arcs is needed for this expectation. -/
+theorem integral_card_remaining_potentialRoundArcs_le (v : V)
+    (hDensity : ∀ (w : W) (c : U),
+      (1000 ≤ U.card ∧ 20 * (roundForbiddenColors (U := U) forbidden w).card ≤ U.card ∧
+        20 * (roundForbiddenSlots (W := W) forbidden c).card ≤ U.card) ∨
+      (10000 ≤ U.card ∧ 16 * (roundForbiddenColors (U := U) forbidden w).card ≤ U.card ∧
+        16 * (roundForbiddenSlots (W := W) forbidden c).card ≤ U.card))
+    (keptPair : ∀ (s : W) (b : U), b.val ∉ forbidden s.val →
+      (roundLaw reference p).real {out | out.1 s = b ∧
+        s ∈ roundKeptSlots arcs source target label priorRejects threshold forbidden out} =
+        (199 / 200 : ℝ) / U.card) :
+    let kept := roundKeptSlots (W := W) (U := U) arcs source target label priorRejects threshold forbidden
+    (∫ out, (((potentialRoundArcs (W \ usedSlots (kept out))
+      (U \ usedColors out.1 (kept out)) arcs source label).filter fun e => target e = v).card : ℝ)
+      ∂(roundLaw reference p)) ≤
+      (((potentialRoundArcs W U arcs source label).filter fun e => target e = v).card : ℝ) / 70 := by
+  let kept := roundKeptSlots (W := W) (U := U) arcs source target label priorRejects threshold forbidden
+  let remainingSlots (out : RoundOutcome W U) := W \ usedSlots (kept out)
+  let remainingColors (out : RoundOutcome W U) := U \ usedColors out.1 (kept out)
+  let active := (potentialRoundArcs W U arcs source label).filter fun e => target e = v
+  let survives (out : RoundOutcome W U) (e : E) :=
+    source e ∈ remainingSlots out ∧ label e ∈ remainingColors out
+  let μ := roundLaw reference p
+  have hFilter (out : RoundOutcome W U) :
+      ((potentialRoundArcs (remainingSlots out) (remainingColors out) arcs source label).filter
+        fun e => target e = v) = active.filter (survives out) := by
+    ext e
+    simp only [active, survives, potentialRoundArcs, Finset.mem_filter]
+    constructor
+    · rintro ⟨⟨ha, hw, hc⟩, hv⟩
+      exact ⟨⟨⟨ha, (Finset.mem_sdiff.mp hw).1, (Finset.mem_sdiff.mp hc).1⟩, hv⟩, hw, hc⟩
+    · rintro ⟨⟨⟨ha, _, _⟩, hv⟩, hw, hc⟩
+      exact ⟨⟨ha, hw, hc⟩, hv⟩
+  change (∫ out, (((potentialRoundArcs (remainingSlots out) (remainingColors out)
+    arcs source label).filter fun e => target e = v).card : ℝ) ∂μ) ≤ (active.card : ℝ) / 70
+  simp_rw [hFilter]
+  rw [integral_card_filter_eq_sum_measureReal]
+  calc
+    _ ≤ ∑ _ ∈ active, (1 / 70 : ℝ) := by
+      apply Finset.sum_le_sum
+      intro e he
+      obtain ⟨_, heW, heU⟩ := Finset.mem_filter.mp (Finset.mem_filter.mp he).1
+      let w : W := ⟨source e, heW⟩
+      let c : U := ⟨label e, heU⟩
+      exact measureReal_round_pair_survives_le_one_div_seventy reference p forbidden arcs source target
+        label priorRejects threshold w c (hDensity w c) keptPair
+    _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul, mul_one_div]
+
+end PotentialRejects
 
 end MolloyReed.DenseColoring

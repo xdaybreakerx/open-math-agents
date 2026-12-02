@@ -25,7 +25,7 @@ theorem proposedRejects_subset_potentialRoundArcs (matching : W ≃ U)
   exact Finset.mem_filter.mpr ⟨heArc, hw, Option.some.inj heColor ▸ (matching ⟨_, hw⟩).property⟩
 
 open Classical in
-private theorem card_potentialRoundArcs_row_col_le (arcs : Finset E) (source : E → A) (label : E → C)
+theorem card_potentialRoundArcs_row_col_le (arcs : Finset E) (source : E → A) (label : E → C)
     (pairCap : ∀ (w : W) (c : U), (arcs.filter fun e => source e = w.val ∧ label e = c.val).card ≤ 2) :
     (∀ w : W, ((potentialRoundArcs W U arcs source label).filter fun e => source e = w.val).card ≤
       U.card * 2) ∧
@@ -191,6 +191,32 @@ theorem rejectTargetShadow_shrink_union_subset [DecidableEq E] [DecidableEq I]
     obtain ⟨heRem, heFresh⟩ := Finset.mem_filter.mp he
     exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨e, Finset.mem_filter.mpr ⟨hSub heRem, heFresh⟩, rfl⟩)
 
+theorem integral_card_newForbiddenArcs_le (tracked : Finset E)
+    (potentialCap : ℕ)
+    (hCap : ∀ v, ((potentialRoundArcs W U arcs source label).filter fun e => target e = v).card ≤ potentialCap)
+    (keptPair : ∀ (w : W) (c : U), c.val ∉ forbidden w.val →
+      (roundLaw reference p).real {out | out.1 w = c ∧
+        w ∈ roundKeptSlots arcs source target label priorRejects threshold forbidden out} =
+        (199 / 200 : ℝ) / U.card) :
+    (∫ out, ((tracked.filter fun e => target e ∈
+      (roundAcceptedRejects arcs source target label priorRejects threshold forbidden out).image target).card : ℝ)
+        ∂(roundLaw reference p)) ≤
+      (tracked.card : ℝ) * ((potentialCap : ℝ) * ((199 / 200 : ℝ) / U.card)) := by
+  let μ := roundLaw reference p
+  let fresh : RoundOutcome W U → Finset E :=
+    roundAcceptedRejects arcs source target label priorRejects threshold forbidden
+  let marked (out : RoundOutcome W U) (e : E) := target e ∈ (fresh out).image target
+  calc
+    _ = ∑ e ∈ tracked, μ.real {out | marked out e} := integral_card_filter_eq_sum_measureReal _ _ _
+    _ ≤ ∑ _e ∈ tracked, (potentialCap : ℝ) * ((199 / 200 : ℝ) / U.card) := by
+      apply Finset.sum_le_sum
+      intro e _
+      refine (measureReal_new_reject_target_le reference p arcs source target label priorRejects
+        threshold forbidden (target e) keptPair).trans ?_
+      apply mul_le_mul_of_nonneg_right _ (by positivity)
+      exact_mod_cast hCap (target e)
+    _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul]
+
 theorem integral_card_rejectTargetShadow_le [DecidableEq I] (tracked : Finset E) (partner : E → I)
     (potentialCap : ℕ)
     (hCap : ∀ v, ((potentialRoundArcs W U arcs source label).filter fun e => target e = v).card ≤ potentialCap)
@@ -202,26 +228,14 @@ theorem integral_card_rejectTargetShadow_le [DecidableEq I] (tracked : Finset E)
       (roundAcceptedRejects arcs source target label priorRejects threshold forbidden out)).card : ℝ)
         ∂(roundLaw reference p)) ≤
       (tracked.card : ℝ) * ((potentialCap : ℝ) * ((199 / 200 : ℝ) / U.card)) := by
-  let μ := roundLaw reference p
-  let fresh : RoundOutcome W U → Finset E :=
-    roundAcceptedRejects arcs source target label priorRejects threshold forbidden
-  let marked (out : RoundOutcome W U) (e : E) := target e ∈ (fresh out).image target
-  calc
-    _ ≤ ∫ out, ((tracked.filter (marked out)).card : ℝ) ∂μ := by
-      apply integral_mono Integrable.of_finite Integrable.of_finite
-      intro out
-      change ((Finset.image partner (tracked.filter (marked out))).card : ℝ) ≤
-        ((tracked.filter (marked out)).card : ℝ)
-      exact_mod_cast (Finset.card_image_le (s := tracked.filter (marked out)) (f := partner))
-    _ = ∑ e ∈ tracked, μ.real {out | marked out e} := integral_card_filter_eq_sum_measureReal _ _ _
-    _ ≤ ∑ _e ∈ tracked, (potentialCap : ℝ) * ((199 / 200 : ℝ) / U.card) := by
-      apply Finset.sum_le_sum
-      intro e _
-      refine (measureReal_new_reject_target_le reference p arcs source target label priorRejects
-        threshold forbidden (target e) keptPair).trans ?_
-      apply mul_le_mul_of_nonneg_right _ (by positivity)
-      exact_mod_cast hCap (target e)
-    _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul]
+  refine le_trans ?_ (integral_card_newForbiddenArcs_le reference p arcs source target label priorRejects
+    threshold forbidden tracked potentialCap hCap keptPair)
+  apply integral_mono Integrable.of_finite Integrable.of_finite
+  intro out
+  let active := tracked.filter (fun e => target e ∈
+    (roundAcceptedRejects arcs source target label priorRejects threshold forbidden out).image target)
+  change ((active.image partner).card : ℝ) ≤ (active.card : ℝ)
+  exact_mod_cast (Finset.card_image_le (s := active) (f := partner))
 
 /-- At most two arcs per class–color pair suffice to bound the expected
 new row and column degrees by `(199 / 100) * potentialCap`. The count
@@ -261,6 +275,30 @@ theorem integral_new_forbidden_degrees_le (potentialCap : ℕ) (hSize : 0 < U.ca
 
 end Probabilities
 
+omit [DecidableEq A] [DecidableEq C] in
+/-- The next forbidden degree is bounded by the number of old partners
+still present and the number of partners at newly activated targets. -/
+theorem card_rejectTargetShadow_transition_le {J D : Type*} [DecidableEq J] [DecidableEq E]
+    (tracked remaining : Finset E) (target : E → V) (partner : E → J)
+    (prior fresh : Finset E) (survivors : Finset J) (encode : D → J) (oldPartners : Finset D)
+    (hSub : remaining ⊆ tracked)
+    (hSurvives : ∀ e ∈ remaining, partner e ∈ survivors)
+    (hOld : Set.SurjOn encode (oldPartners : Set D)
+      (rejectTargetShadow tracked target partner prior : Set J)) :
+    (rejectTargetShadow remaining target partner (prior ∪ fresh)).card ≤
+      (oldPartners.filter fun x => encode x ∈ survivors).card +
+        (rejectTargetShadow tracked target partner fresh).card := by
+  let survivingShadow := (rejectTargetShadow tracked target partner prior).filter fun x => x ∈ survivors
+  have hOldCount : survivingShadow.card ≤ (oldPartners.filter fun x => encode x ∈ survivors).card := by
+    apply Finset.card_le_card_of_surjOn encode
+    intro x hx
+    obtain ⟨hxOld, hxRemain⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hx)
+    obtain ⟨z, hz, he⟩ := hOld (Finset.mem_coe.mpr hxOld)
+    exact ⟨z, Finset.mem_coe.mpr (Finset.mem_filter.mpr ⟨Finset.mem_coe.mp hz, he.symm ▸ hxRemain⟩), he⟩
+  have hBound := Finset.card_le_card (rejectTargetShadow_shrink_union_subset target partner prior
+    fresh (fun x => x ∈ survivors) hSub hSurvives)
+  exact (hBound.trans (Finset.card_union_le _ _)).trans (Nat.add_le_add_right hOldCount _)
+
 section Transition
 
 variable [DecidableEq E]
@@ -290,24 +328,11 @@ private theorem integral_card_shadow_transition_le {J : Type*} [DecidableEq J]
   rw [← integral_add Integrable.of_finite Integrable.of_finite]
   apply integral_mono Integrable.of_finite Integrable.of_finite
   intro out
-  let survivingShadow := (rejectTargetShadow tracked target partner priorRejects).filter
-    fun x => x ∈ survivors out
-  have hOldCount : survivingShadow.card ≤ (oldPartners.filter fun x => encode x ∈ survivors out).card := by
-    apply Finset.card_le_card_of_surjOn encode
-    intro x hx
-    obtain ⟨hxOld, hxRemain⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hx)
-    obtain ⟨z, hz, he⟩ := hOld (Finset.mem_coe.mpr hxOld)
-    exact ⟨z, Finset.mem_coe.mpr (Finset.mem_filter.mpr ⟨Finset.mem_coe.mp hz, he.symm ▸ hxRemain⟩), he⟩
-  have hBound := Finset.card_le_card (rejectTargetShadow_shrink_union_subset target partner priorRejects
-    (fresh out) (fun x => x ∈ survivors out) (hSub out) (hSurvives out))
-  have hCard : (rejectTargetShadow (remaining out) target partner (priorRejects ∪ fresh out)).card ≤
-      (oldPartners.filter fun x => encode x ∈ survivors out).card +
-        (rejectTargetShadow tracked target partner (fresh out)).card := by
-    exact (hBound.trans (Finset.card_union_le _ _)).trans (Nat.add_le_add_right hOldCount _)
   change ((rejectTargetShadow (remaining out) target partner (priorRejects ∪ fresh out)).card : ℝ) ≤
     ((oldPartners.filter fun x => encode x ∈ survivors out).card : ℝ) +
       ((rejectTargetShadow tracked target partner (fresh out)).card : ℝ)
-  exact_mod_cast hCard
+  exact_mod_cast card_rejectTargetShadow_transition_le tracked (remaining out) target partner priorRejects
+    (fresh out) (survivors out) encode oldPartners (hSub out) (hSurvives out) hOld
 
 /-- A row or column of the next forbidden relation consists of surviving
 old exclusions and exclusions coming from this round's accepted rejects.

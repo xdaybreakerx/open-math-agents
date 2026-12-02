@@ -1,6 +1,6 @@
 import DenseRoundSensitivity
 import FiniteExposureMartingale
-import Mathlib.Probability.Moments.SubGaussian
+import BooleanProductConcentration
 
 /-! For a fixed matching, the retained count is a sum of independent
 indicators. The mean of this sum is stable under swaps of the matching. -/
@@ -116,6 +116,73 @@ theorem measureReal_uniformMatching_low_le {S T : Type*} [Fintype S] [Fintype T]
 variable {A C E V : Type*} [DecidableEq A] [DecidableEq C] [DecidableEq V]
 variable {W : Finset A} {U : Finset C}
 
+omit [DecidableEq A] [DecidableEq C] [DecidableEq V] in
+/-- Fixing the matching leaves one independent thinning coin per slot,
+with the parameter for that slot's proposed color. -/
+theorem measurePreserving_selected_roundCoins (p : W → U → unitInterval) (matching : W ≃ U) :
+    MeasurePreserving (fun (table : W × U → Bool) (w : W) => table (w, matching w))
+      (roundCoinLaw p) (Measure.pi fun w : W => bernoulliMeasure true false (p w (matching w))) := by
+  let μ (q : W × U) : Measure Bool := bernoulliMeasure true false (p q.1 q.2)
+  let entry (w : W) : W × U := (w, matching w)
+  have hEntry : Function.Injective entry := fun _ _ h => congrArg Prod.fst h
+  let eval (w : W) (table : W × U → Bool) := table (entry w)
+  have hMeas (w : W) : Measurable (eval w) := measurable_pi_apply (entry w)
+  have hIndependent : iIndepFun (fun (q : W × U) (table : W × U → Bool) => table q) (roundCoinLaw p) :=
+    iIndepFun_pi (μ := μ) (X := fun _ => id) (fun _ => aemeasurable_id)
+  refine ⟨measurable_pi_lambda _ hMeas, ?_⟩
+  change (roundCoinLaw p).map (fun table w => eval w table) = _
+  rw [(iIndepFun_iff_map_fun_eq_pi_map (fun w => (hMeas w).aemeasurable)).mp
+    (hIndependent.precomp hEntry)]
+  congr 1
+  funext w
+  exact (measurePreserving_eval μ (entry w)).map_eq
+
+/-- The selected coins determine the retained slots once the matching
+has been fixed. -/
+theorem roundKeptSlots_eq_of_selectedCoins_eq (arcs : Finset E)
+    (source : E → A) (target : E → V) (label : E → C) (priorRejects : Finset E)
+    (threshold : ℕ) (forbidden : A → Finset C) (f : W ≃ U)
+    (first second : W × U → Bool)
+    (h : ∀ w : W, first (w, f w) = second (w, f w)) :
+    roundKeptSlots arcs source target label priorRejects threshold forbidden (f, first) =
+      roundKeptSlots arcs source target label priorRejects threshold forbidden (f, second) := by
+  ext w
+  simp only [mem_roundKeptSlots, h w]
+
+omit [DecidableEq A] [DecidableEq C] [DecidableEq V] in
+/-- With the matching fixed, a statistic controlled by the selected
+coins concentrates at the scale of the number of slots. -/
+theorem hasSubgaussianMGF_roundCoin_score (p : W → U → unitInterval) (f : W ≃ U)
+    (score : (W × U → Bool) → ℝ) (cost : NNReal)
+    (hDepends : ∀ x y, (∀ w : W, x (w, f w) = y (w, f w)) → score x = score y)
+    (hDiff : ∀ (w : W) x y, (∀ z : W, z ≠ w → x (z, f z) = y (z, f z)) →
+      |score x - score y| ≤ (cost : ℝ)) :
+    HasSubgaussianMGF (fun x => score x - ∫ y, score y ∂(roundCoinLaw p))
+      ((W.card : NNReal) * (cost / 2) ^ 2) (roundCoinLaw p) := by
+  let selected (table : W × U → Bool) (w : W) := table (w, f w)
+  let extend (coins : W → Bool) (q : W × U) := coins q.1
+  let law (w : W) := bernoulliMeasure true false (p w (f w))
+  let smallScore (coins : W → Bool) := score (extend coins)
+  have hSel : MeasurePreserving selected (roundCoinLaw p) (Measure.pi law) :=
+    measurePreserving_selected_roundCoins p f
+  have hEval (table : W × U → Bool) : smallScore (selected table) = score table :=
+    hDepends _ _ fun _ => rfl
+  have hMean : (∫ x, smallScore x ∂(Measure.pi law)) = ∫ table, score table ∂(roundCoinLaw p) := by
+    rw [← hSel.map_eq, integral_map hSel.measurable.aemeasurable
+      (measurable_of_countable smallScore).aestronglyMeasurable]
+    exact integral_congr_ae (ae_of_all _ hEval)
+  have hSmall := hasSubgaussianMGF_centered_pi_bool law smallScore cost
+    (fun w x y h => hDiff w (extend x) (extend y) h)
+  have hMapped : HasSubgaussianMGF (fun x => smallScore x - ∫ y, smallScore y ∂(Measure.pi law))
+      ((W.card : NNReal) * (cost / 2) ^ 2) ((roundCoinLaw p).map selected) := by
+    rw [hSel.map_eq]
+    simpa only [Fintype.card_coe] using hSmall
+  apply (HasSubgaussianMGF.of_map hSel.measurable.aemeasurable hMapped).congr
+  apply ae_of_all
+  intro x
+  change smallScore (selected x) - (∫ y, smallScore y ∂(Measure.pi law)) = _
+  rw [hEval, hMean]
+
 noncomputable def roundKeptMean (p : W → U → unitInterval) (arcs : Finset E)
     (source : E → A) (target : E → V) (label : E → C) (priorRejects : Finset E)
     (threshold : ℕ) (forbidden : A → Finset C) (matching : W ≃ U) : ℝ :=
@@ -215,39 +282,39 @@ theorem measureReal_roundKeptSlots_below_coinMean_le (p : W → U → unitInterv
   simp only [hSum, Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul] at hTail
   exact hTail
 
-/-- Split a lower-tail deviation into a deviation of the matching's coin
-mean and a deviation of the retained count from that conditional mean. -/
-theorem measureReal_roundKeptSlots_below_mean_le (reference : W ≃ U) (p : W → U → unitInterval)
-    (arcs : Finset E) (source : E → A) (target : E → V) (label : E → C)
-    (priorRejects : Finset E) (threshold : ℕ) (forbidden : A → Finset C)
-    (hCapacity : ∀ (w : W) (c : U),
-      (arcs.filter fun e => source e = w.val ∧ label e = c.val).card ≤ 2)
-    (matchingDev coinDev : ℝ) (hMatching : 0 ≤ matchingDev) (hCoin : 0 ≤ coinDev) :
+omit [DecidableEq C] [DecidableEq V] in
+/-- A matching swap bound and a uniform conditional tail for the coins
+give a lower tail under the joint round law. -/
+theorem measureReal_round_score_below_mean_le (reference : W ≃ U) (p : W → U → unitInterval)
+    (score : RoundOutcome W U → ℝ) (cost matchingDev coinDev coinBound : ℝ)
+    (hMatching : 0 ≤ matchingDev)
+    (hSwap : ∀ (f : W ≃ U) (a b : W) bits,
+      |score (f, bits) - score ((Equiv.swap a b).trans f, bits)| ≤ cost)
+    (hCoinTail : ∀ f : W ≃ U, (roundCoinLaw p).real
+      {bits | coinDev ≤ (∫ other, score (f, other) ∂(roundCoinLaw p)) - score (f, bits)} ≤ coinBound) :
     let μ := roundLaw reference p
-    let score (out : RoundOutcome W U) : ℝ :=
-      (roundKeptSlots arcs source target label priorRejects threshold forbidden out).card
-    let cost : ℝ := (2 + 4 * (threshold - 1) : ℕ)
     μ.real {out | matchingDev + coinDev ≤ (∫ o, score o ∂μ) - score out} ≤
-      Real.exp (-(matchingDev ^ 2) / (2 * (W.card : ℝ) * cost ^ 2)) +
-      Real.exp (-(coinDev ^ 2) / (2 * ((W.card : ℝ) * (1 / 4)))) := by
+      Real.exp (-(matchingDev ^ 2) / (2 * (W.card : ℝ) * cost ^ 2)) + coinBound := by
   classical
   let μ := uniformMatching reference
   let ν := roundCoinLaw p
-  let score (out : RoundOutcome W U) : ℝ :=
-    (roundKeptSlots arcs source target label priorRejects threshold forbidden out).card
-  let mean := roundKeptMean p arcs source target label priorRejects threshold forbidden
+  let mean (f : W ≃ U) := ∫ bits, score (f, bits) ∂ν
   let expectation := ∫ out, score out ∂(μ.prod ν)
-  let cost : ℝ := (2 + 4 * (threshold - 1) : ℕ)
   let matchingBound := Real.exp (-(matchingDev ^ 2) / (2 * (W.card : ℝ) * cost ^ 2))
-  let coinBound := Real.exp (-(coinDev ^ 2) / (2 * ((W.card : ℝ) * (1 / 4))))
   let matchingBad : Set (W ≃ U) := {f | matchingDev ≤ expectation - mean f}
   let coinBad : Set (RoundOutcome W U) := {out | coinDev ≤ mean out.1 - score out}
   let bad : Set (RoundOutcome W U) := {out | matchingDev + coinDev ≤ expectation - score out}
   have hExp : expectation = ∫ f, mean f ∂μ := integral_prod score Integrable.of_finite
+  have hMeanSwap (f : W ≃ U) (a b : W) : |mean f - mean ((Equiv.swap a b).trans f)| ≤ cost := by
+    dsimp only [mean]
+    rw [← integral_sub Integrable.of_finite Integrable.of_finite]
+    apply abs_integral_le_integral_abs.trans
+    calc
+      _ ≤ ∫ _ : W × U → Bool, cost ∂ν :=
+        integral_mono Integrable.of_finite (integrable_const _) (hSwap f a b)
+      _ = cost := by simp [ν]
   have hMatchingBad : μ.real matchingBad ≤ matchingBound := by
-    have hBound := measureReal_uniformMatching_low_le reference mean cost matchingDev hMatching
-      (fun f a b => abs_roundKeptMean_sub_swap_le p f a b arcs source target label
-        priorRejects threshold forbidden hCapacity)
+    have hBound := measureReal_uniformMatching_low_le reference mean cost matchingDev hMatching hMeanSwap
     simpa only [matchingBad, hExp, matchingBound, Fintype.card_coe] using hBound
   have hFiber (f : W ≃ U) :
       (∫ bits, coinBad.indicator (1 : RoundOutcome W U → ℝ) (f, bits) ∂ν) =
@@ -263,9 +330,7 @@ theorem measureReal_roundKeptSlots_below_mean_le (reference : W ≃ U) (p : W �
     calc
       _ ≤ ∫ _ : W ≃ U, coinBound ∂μ := by
         apply integral_mono Integrable.of_finite (integrable_const coinBound)
-        intro f
-        exact measureReal_roundKeptSlots_below_coinMean_le p f arcs source target label
-          priorRejects threshold forbidden coinDev hCoin
+        exact hCoinTail
       _ = coinBound := by simp [μ]
   have hSubset : bad ⊆ (matchingBad ×ˢ Set.univ) ∪ coinBad := by
     intro out hOut
@@ -286,5 +351,124 @@ theorem measureReal_roundKeptSlots_below_mean_le (reference : W ≃ U) (p : W �
     _ ≤ matchingBound + coinBound := by
       rw [measureReal_prod_prod]
       simpa [ν] using add_le_add hMatchingBad hCoinBad
+
+omit [DecidableEq C] [DecidableEq V] in
+/-- A matching swap bound and a uniform conditional upper tail for the
+coins also give an upper tail under the joint round law. -/
+theorem measureReal_round_score_above_mean_le (reference : W ≃ U) (p : W → U → unitInterval)
+    (score : RoundOutcome W U → ℝ) (cost matchingDev coinDev coinBound : ℝ)
+    (hMatching : 0 ≤ matchingDev)
+    (hSwap : ∀ (f : W ≃ U) (a b : W) bits,
+      |score (f, bits) - score ((Equiv.swap a b).trans f, bits)| ≤ cost)
+    (hCoinTail : ∀ f : W ≃ U, (roundCoinLaw p).real
+      {bits | coinDev ≤ score (f, bits) - (∫ other, score (f, other) ∂(roundCoinLaw p))} ≤ coinBound) :
+    let μ := roundLaw reference p
+    μ.real {out | matchingDev + coinDev ≤ score out - (∫ o, score o ∂μ)} ≤
+      Real.exp (-(matchingDev ^ 2) / (2 * (W.card : ℝ) * cost ^ 2)) + coinBound := by
+  have hSwapNeg (f : W ≃ U) (a b : W) (bits : W × U → Bool) :
+      |(-score (f, bits)) - (-score ((Equiv.swap a b).trans f, bits))| ≤ cost := by
+    simpa only [neg_sub_neg, abs_sub_comm] using hSwap f a b bits
+  have hCoinNeg (f : W ≃ U) : (roundCoinLaw p).real
+      {bits | coinDev ≤ (∫ other, -score (f, other) ∂(roundCoinLaw p)) - (-score (f, bits))} ≤ coinBound := by
+    simp only [integral_neg, neg_sub_neg]
+    exact hCoinTail f
+  have h := measureReal_round_score_below_mean_le reference p (fun out => -score out)
+    cost matchingDev coinDev coinBound hMatching hSwapNeg hCoinNeg
+  simpa only [integral_neg, neg_sub_neg] using h
+
+/-- The swap bound and the thinning coin tail control the total
+deviation of the number of retained classes. -/
+theorem measureReal_roundKeptSlots_below_mean_le (reference : W ≃ U) (p : W → U → unitInterval)
+    (arcs : Finset E) (source : E → A) (target : E → V) (label : E → C)
+    (priorRejects : Finset E) (threshold : ℕ) (forbidden : A → Finset C)
+    (hCapacity : ∀ (w : W) (c : U),
+      (arcs.filter fun e => source e = w.val ∧ label e = c.val).card ≤ 2)
+    (matchingDev coinDev : ℝ) (hMatching : 0 ≤ matchingDev) (hCoin : 0 ≤ coinDev) :
+    let μ := roundLaw reference p
+    let score (out : RoundOutcome W U) : ℝ :=
+      (roundKeptSlots arcs source target label priorRejects threshold forbidden out).card
+    let cost : ℝ := (2 + 4 * (threshold - 1) : ℕ)
+    μ.real {out | matchingDev + coinDev ≤ (∫ o, score o ∂μ) - score out} ≤
+      Real.exp (-(matchingDev ^ 2) / (2 * (W.card : ℝ) * cost ^ 2)) +
+      Real.exp (-(coinDev ^ 2) / (2 * ((W.card : ℝ) * (1 / 4)))) := by
+  dsimp only
+  exact measureReal_round_score_below_mean_le reference p
+    (fun out => ((roundKeptSlots arcs source target label priorRejects threshold forbidden out).card : ℝ))
+    (2 + 4 * (threshold - 1) : ℕ) matchingDev coinDev _ hMatching
+    (fun f a b bits => abs_card_roundKeptSlots_sub_swap_le f a b arcs source target label
+      priorRejects threshold forbidden bits hCapacity)
+    (fun f => measureReal_roundKeptSlots_below_coinMean_le p f arcs source target label
+      priorRejects threshold forbidden coinDev hCoin)
+
+/-- Changing one selected coin changes the number of retained slots by
+at most one. -/
+theorem abs_card_roundKeptSlots_sub_coin_le (arcs : Finset E)
+    (source : E → A) (target : E → V) (label : E → C) (priorRejects : Finset E)
+    (threshold : ℕ) (forbidden : A → Finset C) (f : W ≃ U) (w : W)
+    (first second : W × U → Bool)
+    (h : ∀ z : W, z ≠ w → first (z, f z) = second (z, f z)) :
+    let kept := roundKeptSlots (W := W) (U := U) arcs source target label priorRejects threshold forbidden
+    |((kept (f, first)).card : ℝ) - ((kept (f, second)).card : ℝ)| ≤ 1 := by
+  classical
+  let kept := roundKeptSlots (W := W) (U := U) arcs source target label priorRejects threshold forbidden
+  let s := kept (f, first)
+  let t := kept (f, second)
+  have hErase : s.erase w = t.erase w := by
+    ext z
+    simp only [Finset.mem_erase]
+    by_cases hz : z = w
+    · subst z
+      simp
+    · apply and_congr Iff.rfl
+      simp only [s, t, kept, mem_roundKeptSlots, h z hz]
+  have hBound (p : Finset W) : (p.erase w).card ≤ p.card ∧ p.card ≤ (p.erase w).card + 1 := by
+    refine ⟨Finset.card_le_card (Finset.erase_subset _ _), ?_⟩
+    by_cases hp : w ∈ p
+    · exact (Finset.card_erase_add_one hp).ge
+    · rw [Finset.erase_eq_of_notMem hp]
+      exact Nat.le_succ _
+  obtain ⟨hslo, hshi⟩ := hBound s
+  obtain ⟨htlo, hthi⟩ := hBound t
+  rw [hErase] at hslo hshi
+  have hFirst : s.card ≤ 1 + t.card := by omega
+  have hSecond : t.card ≤ 1 + s.card := by omega
+  change |(s.card : ℝ) - t.card| ≤ (1 : ℝ)
+  rw [abs_sub_le_iff, sub_le_iff_le_add, sub_le_iff_le_add]
+  exact ⟨by exact_mod_cast hFirst, by exact_mod_cast hSecond⟩
+
+/-- This upper tail for the retained count supplies the lower tail for
+the number of uncolored classes carried into the next round. -/
+theorem measureReal_roundKeptSlots_above_mean_le (reference : W ≃ U) (p : W → U → unitInterval)
+    (arcs : Finset E) (source : E → A) (target : E → V) (label : E → C)
+    (priorRejects : Finset E) (threshold : ℕ) (forbidden : A → Finset C)
+    (hCapacity : ∀ (w : W) (c : U),
+      (arcs.filter fun e => source e = w.val ∧ label e = c.val).card ≤ 2)
+    (matchingDev coinDev : ℝ) (hMatching : 0 ≤ matchingDev) (hCoin : 0 ≤ coinDev) :
+    let μ := roundLaw reference p
+    let score (out : RoundOutcome W U) : ℝ :=
+      (roundKeptSlots arcs source target label priorRejects threshold forbidden out).card
+    let cost : ℝ := (2 + 4 * (threshold - 1) : ℕ)
+    μ.real {out | matchingDev + coinDev ≤ score out - (∫ o, score o ∂μ)} ≤
+      Real.exp (-(matchingDev ^ 2) / (2 * (W.card : ℝ) * cost ^ 2)) +
+      Real.exp (-(coinDev ^ 2) / (2 * ((W.card : ℝ) * (1 / 4)))) := by
+  dsimp only
+  let kept := roundKeptSlots (W := W) (U := U) arcs source target label priorRejects threshold forbidden
+  refine measureReal_round_score_above_mean_le reference p (fun out => (kept out).card)
+    (2 + 4 * (threshold - 1) : ℕ) matchingDev coinDev _ hMatching
+    (fun f a b bits => abs_card_roundKeptSlots_sub_swap_le f a b arcs source target label
+      priorRejects threshold forbidden bits hCapacity) ?_
+  intro f
+  have hDepends (first second : W × U → Bool)
+      (h : ∀ w : W, first (w, f w) = second (w, f w)) :
+      ((kept (f, first)).card : ℝ) = (kept (f, second)).card := by
+    have hKept : kept (f, first) = kept (f, second) :=
+      roundKeptSlots_eq_of_selectedCoins_eq arcs source target label priorRejects threshold forbidden f first second h
+    rw [hKept]
+  have hMGF := hasSubgaussianMGF_roundCoin_score p f (fun bits => ((kept (f, bits)).card : ℝ))
+    1 hDepends (fun w first second h =>
+      abs_card_roundKeptSlots_sub_coin_le arcs source target label priorRejects threshold forbidden f w first second h)
+  have hTail := hMGF.measure_ge_le hCoin
+  simpa only [NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat,
+    NNReal.coe_natCast, show ((1 : ℝ) / 2) ^ 2 = 1 / 4 by norm_num] using hTail
 
 end MolloyReed.DenseColoring

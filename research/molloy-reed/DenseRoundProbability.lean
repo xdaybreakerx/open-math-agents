@@ -111,6 +111,68 @@ theorem measureReal_two_matches_le (witness : S ≃ T) {w z : S} (hSlots : w ≠
     positivity
   · exact (measureReal_two_matches_eq witness hSlots h).le
 
+omit [Fintype S] [Fintype T] in
+noncomputable def matchingHits (pairs : Finset (S × T)) (f : S ≃ T) : Finset (S × T) :=
+  open Classical in
+  pairs.filter fun q => f q.1 = q.2
+
+omit [Fintype S] [Fintype T] in
+theorem mem_matchingHits (pairs : Finset (S × T)) (f : S ≃ T) (q : S × T) :
+    q ∈ matchingHits pairs f ↔ q ∈ pairs ∧ f q.1 = q.2 := by
+  classical
+  simp only [matchingHits, Finset.mem_filter]
+
+/-- A uniform matching has a binomial union bound for the number of
+specified pairs it realizes, using sampling without replacement. -/
+theorem measureReal_many_matching_hits_le (witness : S ≃ T) (pairs : Finset (S × T)) (k : ℕ) :
+    (uniformMatching witness).real {f | k ≤ (matchingHits pairs f).card} ≤
+      (pairs.card.choose k : ℝ) * (1 / ((Fintype.card T).descFactorial k : ℝ)) := by
+  classical
+  let μ := uniformMatching witness
+  let event (B : Finset (S × T)) : Set (S ≃ T) := {f | ∀ q ∈ B, f q.1 = q.2}
+  let candidates := pairs.powersetCard k
+  have hSub : {f : S ≃ T | k ≤ (matchingHits pairs f).card} ⊆
+      ⋃ B ∈ candidates, event B := by
+    intro f hf
+    obtain ⟨B, hB, hCard⟩ := Finset.exists_subset_card_eq hf
+    have hHit (q : S × T) (hq : q ∈ B) := (mem_matchingHits pairs f q).mp (hB hq)
+    exact Set.mem_iUnion.mpr ⟨B, Set.mem_iUnion.mpr
+      ⟨Finset.mem_powersetCard.mpr ⟨fun q hq => (hHit q hq).1, hCard⟩,
+        fun q hq => (hHit q hq).2⟩⟩
+  have hOne (B : Finset (S × T)) (hB : B ∈ candidates) :
+      μ.real (event B) ≤ 1 / ((Fintype.card T).descFactorial k : ℝ) := by
+    have hCard := (Finset.mem_powersetCard.mp hB).2
+    by_cases hInject : Set.InjOn Prod.fst (B : Set (S × T)) ∧ Set.InjOn Prod.snd (B : Set (S × T))
+    · let sites : B ↪ S := ⟨fun q => q.val.1, fun a b h => Subtype.ext (hInject.1 a.property b.property h)⟩
+      let colors : B ↪ T := ⟨fun q => q.val.2, fun a b h => Subtype.ext (hInject.2 a.property b.property h)⟩
+      let nonempty : Nonempty (S ↪ T) := ⟨witness.toEmbedding⟩
+      let prescribed : Set (S ↪ T) := {g | ∀ q : B, g (sites q) = colors q}
+      have hEvent : event B = (fun f : S ≃ T => f.toEmbedding) ⁻¹' prescribed := by
+        ext f
+        exact ⟨fun h q => h q.val q.property, fun h q hq => h ⟨q, hq⟩⟩
+      rw [hEvent, show μ = uniformMatching witness from rfl, Measure.real,
+        ← Measure.map_apply (measurable_of_countable _) (Set.to_countable prescribed).measurableSet]
+      change ((uniformMatching witness).map (fun f => f.toEmbedding)).real prescribed ≤ _
+      rw [map_uniformMatching_toEmbedding, ← hCard, ← Fintype.card_coe B]
+      exact (measureReal_prescribed_injection sites colors).le
+    · have hEmpty : event B = ∅ := by
+        apply Set.eq_empty_iff_forall_notMem.mpr
+        intro f hf
+        apply hInject
+        constructor
+        · intro q hq r hr he
+          exact Prod.ext he ((hf q hq).symm.trans ((congrArg f he).trans (hf r hr)))
+        · intro q hq r hr he
+          exact Prod.ext (f.injective ((hf q hq).trans (he.trans (hf r hr).symm))) he
+      rw [hEmpty, measureReal_empty]
+      positivity
+  refine ((measureReal_mono (μ := μ) hSub (measure_ne_top μ _)).trans
+    (measureReal_biUnion_finset_le candidates event)).trans ?_
+  calc
+    ∑ B ∈ candidates, μ.real (event B) ≤ ∑ _ ∈ candidates, 1 / ((Fintype.card T).descFactorial k : ℝ) :=
+      Finset.sum_le_sum hOne
+    _ = _ := by simp [candidates, Finset.card_powersetCard, nsmul_eq_mul]
+
 end MatchingLaw
 
 section Overload
