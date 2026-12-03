@@ -40,20 +40,23 @@ theorem integral_conflictDensity_on_good_round_le (good : Set Ω) (pool pairs : 
       mul_le_mul_of_nonneg_left hPairs (by positivity)
     _ = _ := by ring
 
-/-- If the internal round succeeds with probability at least three
-quarters, some successful draw pays for its new temporary vertices
-and its remaining conflict-pair density from twice the old density. -/
-theorem exists_good_round_conflictCost_le (good : Set Ω) (pool pairs : ℕ)
-    (newPool newPairs : Ω → ℕ) (hits : Ω → ℝ) (hPool : 0 < pool)
+/-- Some successful draw pays for the weighted temporary vertices and
+remaining density across all the external conflict tests. -/
+theorem exists_good_round_weightedConflictCost_le {ι : Type*} (tests : Finset ι) (weight : ι → ℝ)
+    (hWeight : ∀ i ∈ tests, 0 ≤ weight i) (good : Set Ω) (pool : ℕ) (pairs : ι → ℕ)
+    (newPool : Ω → ℕ) (newPairs : ι → Ω → ℕ) (hits : ι → Ω → ℝ) (hPool : 0 < pool)
     (hGood : (3 / 4 : ℝ) ≤ μ.real good)
     (hLower : ∀ out ∈ good, (pool : ℝ) / 16 ≤ (newPool out : ℝ))
-    (hHits_nonneg : ∀ out, 0 ≤ hits out)
-    (hHits : (∫ out, hits out ∂μ) ≤ (199 / 200 : ℝ) * ((pairs : ℝ) / pool))
-    (hPairs : (∫ out, (newPairs out : ℝ) ∂μ) ≤ (pairs : ℝ) / 70) :
-    ∃ out ∈ good, hits out + 2 * ((newPairs out : ℝ) / newPool out) ≤ 2 * ((pairs : ℝ) / pool) := by
-  let base : ℝ := (pairs : ℝ) / pool
-  let density (out : Ω) : ℝ := (newPairs out : ℝ) / newPool out
-  let cost (out : Ω) : ℝ := hits out + 2 * density out
+    (hHits_nonneg : ∀ i ∈ tests, ∀ out, 0 ≤ hits i out)
+    (hHits : ∀ i ∈ tests, (∫ out, hits i out ∂μ) ≤ (199 / 200 : ℝ) * ((pairs i : ℝ) / pool))
+    (hPairs : ∀ i ∈ tests, (∫ out, (newPairs i out : ℝ) ∂μ) ≤ (pairs i : ℝ) / 70) :
+    ∃ out ∈ good, (∑ i ∈ tests, weight i * (hits i out + 2 * ((newPairs i out : ℝ) / newPool out))) ≤
+      2 * ∑ i ∈ tests, weight i * ((pairs i : ℝ) / pool) := by
+  let base (i : ι) : ℝ := (pairs i : ℝ) / pool
+  let density (i : ι) (out : Ω) : ℝ := (newPairs i out : ℝ) / newPool out
+  let cost (out : Ω) : ℝ := ∑ i ∈ tests, weight i * (hits i out + 2 * density i out)
+  let bound : ℝ := ∑ i ∈ tests, weight i * base i
+  let score (i : ι) (out : Ω) : ℝ := hits i out + 2 * good.indicator (density i) out
   have hGoodPos : 0 < μ.real good := by linarith
   have hNonempty : good.Nonempty := by
     by_contra! h
@@ -61,20 +64,37 @@ theorem exists_good_round_conflictCost_le (good : Set Ω) (pool pairs : ℕ)
     exact (lt_irrefl _ hGoodPos)
   obtain ⟨best, hBest, hMin⟩ := good.exists_min_image cost (Set.toFinite _) hNonempty
   have hPoint (out : Ω) : good.indicator (fun _ => cost best) out ≤
-      hits out + 2 * good.indicator density out := by
+      ∑ i ∈ tests, weight i * score i out := by
     by_cases h : out ∈ good
-    · simpa only [Set.indicator_of_mem h] using hMin out h
-    · simp only [Set.indicator_of_notMem h, mul_zero, add_zero]
-      exact hHits_nonneg out
+    · simpa only [score, cost, Set.indicator_of_mem h] using hMin out h
+    · simp only [score, Set.indicator_of_notMem h, mul_zero, add_zero]
+      exact Finset.sum_nonneg fun i hi => mul_nonneg (hWeight i hi) (hHits_nonneg i hi out)
   have hInt := integral_mono (μ := μ) Integrable.of_finite Integrable.of_finite hPoint
   rw [integral_indicator_const _ (Set.to_countable good).measurableSet, smul_eq_mul,
-    integral_add Integrable.of_finite Integrable.of_finite, integral_const_mul] at hInt
-  have hDensity := integral_conflictDensity_on_good_round_le μ good pool pairs newPool newPairs hPool hLower hPairs
-  have hBase : 0 ≤ base := by dsimp [base]; positivity
-  have hBound : μ.real good * cost best ≤ (3 / 4 : ℝ) * (2 * base) := by
-    change (∫ out, good.indicator density out ∂μ) ≤ (8 / 35 : ℝ) * base at hDensity
-    change (∫ out, hits out ∂μ) ≤ (199 / 200 : ℝ) * base at hHits
-    linarith only [hInt, hDensity, hHits, hBase]
+    integral_finsetSum _ (fun _ _ => Integrable.of_finite)] at hInt
+  have hScore (i : ι) (hi : i ∈ tests) :
+      (∫ out, weight i * score i out ∂μ) ≤ (3 / 2 : ℝ) * (weight i * base i) := by
+    have hDensity := integral_conflictDensity_on_good_round_le μ good pool (pairs i) newPool
+      (newPairs i) hPool hLower (hPairs i hi)
+    have hHit := hHits i hi
+    have hBase : 0 ≤ base i := by dsimp [base]; positivity
+    change (∫ out, good.indicator (density i) out ∂μ) ≤ (8 / 35 : ℝ) * base i at hDensity
+    change (∫ out, hits i out ∂μ) ≤ (199 / 200 : ℝ) * base i at hHit
+    rw [integral_const_mul, show (∫ out, score i out ∂μ) =
+      (∫ out, hits i out ∂μ) + 2 * ∫ out, good.indicator (density i) out ∂μ by
+        unfold score
+        rw [integral_add Integrable.of_finite Integrable.of_finite, integral_const_mul]]
+    calc
+      _ ≤ weight i * ((3 / 2 : ℝ) * base i) :=
+        mul_le_mul_of_nonneg_left (by linarith only [hDensity, hHit, hBase]) (hWeight i hi)
+      _ = _ := by ring
+  have hBound : μ.real good * cost best ≤ (3 / 4 : ℝ) * (2 * bound) := by
+    refine (hInt.trans (Finset.sum_le_sum hScore)).trans_eq ?_
+    rw [← Finset.mul_sum]
+    dsimp only [bound]
+    ring
+  have hBoundNonneg : 0 ≤ bound := by
+    exact Finset.sum_nonneg fun i hi => mul_nonneg (hWeight i hi) (by dsimp [base]; positivity)
   exact ⟨best, hBest, le_of_mul_le_mul_left
     (hBound.trans (mul_le_mul_of_nonneg_right hGood (by positivity))) hGoodPos⟩
 
@@ -156,13 +176,14 @@ open MeasureTheory MolloyReed.DenseColoring
 variable {V : Type*} [Fintype V] [DecidableEq V]
 variable {G : SimpleGraph V} [DecidableRel G.Adj] {d : ℕ}
 
-/-- A dense round can control the cumulative cost for a fixed degree
-cutoff while satisfying a further set of internal requirements. -/
-theorem exists_good_round_externalConflictCost_le (P : InitialClassPartition G d)
+/-- A dense round controls the weighted costs of the tested degree
+cutoffs while satisfying the same internal requirements. -/
+theorem exists_good_round_weightedExternalConflictCost_le (P : InitialClassPartition G d)
     (label : V → V → Fin (d + 1)) (j : P.Group)
     {W : Finset (P.Slot j)} {U : Finset (Fin (d + 1))} (reference : W ≃ U) (p : W → U → unitInterval)
     (priorRejects : Finset (P.InternalArc j)) (threshold : ℕ) (forbidden : P.Slot j → Finset (Fin (d + 1)))
-    (paint : V → Option (Fin (d + 1))) (cutoff : ℕ) (good : Set (RoundOutcome W U))
+    (paint : V → Option (Fin (d + 1))) (cutoffs : Finset ℕ) (weight : ℕ → ℝ)
+    (hWeight : ∀ a ∈ cutoffs, 0 ≤ weight a) (good : Set (RoundOutcome W U))
     (hSize : 10000 ≤ U.card)
     (hRows : ∀ w : W, 16 * (roundForbiddenColors (U := U) forbidden w).card ≤ U.card)
     (hCols : ∀ c : U, 16 * (roundForbiddenSlots (W := W) forbidden c).card ≤ U.card)
@@ -170,17 +191,17 @@ theorem exists_good_round_externalConflictCost_le (P : InitialClassPartition G d
     let arcs := (Finset.univ : Finset (P.InternalArc j))
     let kept := roundKeptSlots (W := W) (U := U) arcs
       (P.internalArcSource j) (fun e => e.val.2) (fun e => label e.val.2 e.val.1) priorRejects threshold forbidden
-    let marks := P.roundExternalConflictPairs label paint j W U cutoff
-    let hits := roundListHitCount arcs (P.internalArcSource j) (fun e => e.val.2)
-      (fun e => label e.val.2 e.val.1) priorRejects threshold forbidden marks Sigma.fst
+    let marks (a : ℕ) := P.roundExternalConflictPairs label paint j W U a
+    let hits (a : ℕ) := roundListHitCount arcs (P.internalArcSource j) (fun e => e.val.2)
+      (fun e => label e.val.2 e.val.1) priorRejects threshold forbidden (marks a) Sigma.fst
     let newPool (out : RoundOutcome W U) := U \ usedColors out.1 (kept out)
-    let newMarks (out : RoundOutcome W U) :=
-      P.roundExternalConflictPairs label paint j (W \ usedSlots (kept out)) (newPool out) cutoff
+    let newMarks (a : ℕ) (out : RoundOutcome W U) :=
+      P.roundExternalConflictPairs label paint j (W \ usedSlots (kept out)) (newPool out) a
     (∀ out ∈ good, (U.card : ℝ) / 16 ≤ ((newPool out).card : ℝ)) →
     (∀ (w : W) (c : U), c.val ∉ forbidden w.val →
       (roundLaw reference p).real {out | out.1 w = c ∧ w ∈ kept out} = (199 / 200 : ℝ) / U.card) →
-    ∃ out ∈ good, hits out + 2 * (((newMarks out).card : ℝ) / (newPool out).card) ≤
-      2 * ((marks.card : ℝ) / U.card) := by
+    ∃ out ∈ good, (∑ a ∈ cutoffs, weight a * (hits a out + 2 * (((newMarks a out).card : ℝ) /
+      (newPool out).card))) ≤ 2 * ∑ a ∈ cutoffs, weight a * (((marks a).card : ℝ) / U.card) := by
   dsimp only
   intro hLower keptPair
   let arcs := (Finset.univ : Finset (P.InternalArc j))
@@ -188,21 +209,24 @@ theorem exists_good_round_externalConflictCost_le (P : InitialClassPartition G d
   let target (e : P.InternalArc j) := e.val.2
   let arcColor (e : P.InternalArc j) := label e.val.2 e.val.1
   let kept := roundKeptSlots (W := W) (U := U) arcs source target arcColor priorRejects threshold forbidden
-  let marks := P.roundExternalConflictPairs label paint j W U cutoff
-  let hits := roundListHitCount arcs source target arcColor priorRejects threshold forbidden marks Sigma.fst
+  let marks (a : ℕ) := P.roundExternalConflictPairs label paint j W U a
+  let hits (a : ℕ) :=
+    roundListHitCount arcs source target arcColor priorRejects threshold forbidden (marks a) Sigma.fst
   let newPool (out : RoundOutcome W U) := U \ usedColors out.1 (kept out)
-  let newMarks (out : RoundOutcome W U) :=
-    P.roundExternalConflictPairs label paint j (W \ usedSlots (kept out)) (newPool out) cutoff
-  refine exists_good_round_conflictCost_le (roundLaw reference p) good U.card marks.card
-    (fun out => (newPool out).card) (fun out => (newMarks out).card) hits (by omega) hGood hLower
-    (by intro out; unfold hits roundListHitCount; positivity) ?_ ?_
-  · calc
-      _ ≤ (marks.card : ℝ) * ((199 / 200 : ℝ) / U.card) :=
+  let newMarks (a : ℕ) (out : RoundOutcome W U) :=
+    P.roundExternalConflictPairs label paint j (W \ usedSlots (kept out)) (newPool out) a
+  refine exists_good_round_weightedConflictCost_le (roundLaw reference p) cutoffs weight hWeight good U.card
+    (fun a => (marks a).card) (fun out => (newPool out).card) (fun a out => (newMarks a out).card)
+    hits (by omega) hGood hLower (by intro a _ out; unfold hits roundListHitCount; positivity) ?_ ?_
+  · intro a _
+    calc
+      _ ≤ ((marks a).card : ℝ) * ((199 / 200 : ℝ) / U.card) :=
         integral_roundListHitCount_le reference p arcs source target arcColor priorRejects threshold forbidden
-          keptPair marks Sigma.fst
+          keptPair (marks a) Sigma.fst
       _ = _ := by ring
-  · exact P.integral_card_roundExternalConflictPairs_after_round_le label j reference p priorRejects threshold
-      forbidden paint cutoff hSize hRows hCols keptPair
+  · intro a _
+    exact P.integral_card_roundExternalConflictPairs_after_round_le label j reference p priorRejects threshold
+      forbidden paint a hSize hRows hCols keptPair
 
 /-- The number of active external conflict pairs per unused color. -/
 noncomputable def denseStateExternalConflictDensity (P : InitialClassPartition G d)
@@ -221,9 +245,10 @@ noncomputable def denseStateRoundExternalConflicts (P : InitialClassPartition G 
 
 /-- The internal reject bounds and the external conflict-cost bound
 can be met by the same outcome of a dense-state advance. -/
-theorem exists_denseState_advance_good_external (P : InitialClassPartition G d)
+theorem exists_denseState_advance_good_weightedExternal (P : InitialClassPartition G d)
     (label : V → V → Fin (d + 1)) (paint : V → Option (Fin (d + 1))) (j : P.Group) (s : P.DenseState j)
-    (baseline : Finset (P.InternalArc j)) (cutoff threshold potentialCap : ℕ)
+    (baseline : Finset (P.InternalArc j)) (cutoffs : Finset ℕ) (weight : ℕ → ℝ)
+    (hWeight : ∀ a ∈ cutoffs, 0 ≤ weight a) (threshold potentialCap : ℕ)
     (proper : ∀ v u w, G.Adj v u → G.Adj v w → u ≠ w → label v u ≠ label v w)
     (symmetric : ∀ v u, G.Adj v u → label v u = label u v)
     (valid : s.Valid Finset.univ baseline (P.internalArcSource j) (fun e => e.val.2)
@@ -242,9 +267,9 @@ theorem exists_denseState_advance_good_external (P : InitialClassPartition G d)
       let next := s.advance (Finset.univ : Finset (P.InternalArc j)) (P.internalArcSource j)
         (fun e => e.val.2) (fun e => label e.val.2 e.val.1) threshold adjusted out
       P.DenseStateGoodAdvance label j s baseline threshold (s.colors.card / 32) potentialCap x y adjusted out ∧
-      P.denseStateRoundExternalConflicts label paint j s cutoff threshold adjusted out +
-        2 * P.denseStateExternalConflictDensity label paint j next cutoff ≤
-          2 * P.denseStateExternalConflictDensity label paint j s cutoff := by
+      (∑ a ∈ cutoffs, weight a * (P.denseStateRoundExternalConflicts label paint j s a threshold adjusted out +
+        2 * P.denseStateExternalConflictDensity label paint j next a)) ≤
+          2 * ∑ a ∈ cutoffs, weight a * P.denseStateExternalConflictDensity label paint j s a := by
   let n := s.colors.card
   let t := n / 32
   have hPadding : denseRoundPaddingAdmissible n t := Or.inr ⟨hSize, by omega⟩
@@ -268,8 +293,8 @@ theorem exists_denseState_advance_good_external (P : InitialClassPartition G d)
     change (roundForbiddenSlots (W := s.slots) adjusted c).card + (n - 2 * t) = n at h
     omega
   have hProb : (3 / 4 : ℝ) ≤ (roundLaw ref p).real good := by linarith
-  have hChoose := P.exists_good_round_externalConflictCost_le label j ref p s.recorded threshold adjusted
-    paint cutoff good hSize hRows' hCols' hProb
+  have hChoose := P.exists_good_round_weightedExternalConflictCost_le label j ref p s.recorded threshold adjusted
+    paint cutoffs weight hWeight good hSize hRows' hCols' hProb
   dsimp only at hChoose
   obtain ⟨out, hout, hCost⟩ := hChoose (by
     intro out hout
@@ -279,11 +304,12 @@ theorem exists_denseState_advance_good_external (P : InitialClassPartition G d)
     exact hMargin.trans hLower.le) hPair
   exact ⟨adjusted, out, hGood out hout, hCost⟩
 
-/-- For a fixed external coloring and degree cutoff, the dense-round
+/-- For a fixed external coloring and weighted degree cutoffs, the dense-round
 envelope and the external conflict budget advance together. -/
-theorem exists_denseState_advance_with_external_envelope (P : InitialClassPartition G d)
+theorem exists_denseState_advance_with_weighted_external_envelope (P : InitialClassPartition G d)
     (label : V → V → Fin (d + 1)) (paint : V → Option (Fin (d + 1))) (j : P.Group) (s : P.DenseState j)
-    (baseline : Finset (P.InternalArc j)) (cutoff threshold : ℕ) (κ : ℝ)
+    (baseline : Finset (P.InternalArc j)) (cutoffs : Finset ℕ) (weight : ℕ → ℝ)
+    (hWeight : ∀ a ∈ cutoffs, 0 ≤ weight a) (threshold : ℕ) (κ : ℝ)
     (proper : ∀ v u w, G.Adj v u → G.Adj v w → u ≠ w → label v u ≠ label v w)
     (symmetric : ∀ v u, G.Adj v u → label v u = label u v)
     (valid : s.Valid Finset.univ baseline (P.internalArcSource j) (fun e => e.val.2)
@@ -302,9 +328,9 @@ theorem exists_denseState_advance_with_external_envelope (P : InitialClassPartit
       ((s.colors.card : ℝ) / 16 ≤ (next.colors.card : ℝ)) ∧
       ((next.colors.card : ℝ) ≤ (s.colors.card : ℝ) / 8) ∧
       P.DenseStateEnvelope label j next κ ∧
-      P.denseStateRoundExternalConflicts label paint j s cutoff threshold adjusted out +
-        2 * P.denseStateExternalConflictDensity label paint j next cutoff ≤
-          2 * P.denseStateExternalConflictDensity label paint j s cutoff := by
+      (∑ a ∈ cutoffs, weight a * (P.denseStateRoundExternalConflicts label paint j s a threshold adjusted out +
+        2 * P.denseStateExternalConflictDensity label paint j next a)) ≤
+          2 * ∑ a ∈ cutoffs, weight a * P.denseStateExternalConflictDensity label paint j s a := by
   let n := s.colors.card
   let f := P.denseStateForbiddenCap label j s
   let p := P.denseStatePotentialCap label j s
@@ -335,8 +361,8 @@ theorem exists_denseState_advance_with_external_envelope (P : InitialClassPartit
     rw [← densePoolSurvival_mul_card n hn]
     dsimp only [deviation]
     linarith only [hLow, hError, hn0]
-  obtain ⟨adjusted, out, hGood, hCost⟩ := P.exists_denseState_advance_good_external label paint j s baseline
-    cutoff threshold p proper symmetric valid hThreshold hSize hRows hCols hPot deviation deviation
+  obtain ⟨adjusted, out, hGood, hCost⟩ := P.exists_denseState_advance_good_weightedExternal label paint j s baseline
+    cutoffs weight hWeight threshold p proper symmetric valid hThreshold hSize hRows hCols hPot deviation deviation
     hDev hDev hBudget hMargin
   obtain ⟨hValid, hPaint, hLow, hHigh, hNext⟩ := P.denseState_goodAdvance_preserves_envelope label j s
     baseline threshold κ valid hSize hκ hScale hInvariant adjusted out hGood

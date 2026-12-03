@@ -19,7 +19,8 @@ theorem exists_matching_kernel {S : Finset V} {M : Finset (V × V)}
     (hM : IsComplementMatching G S M)
     (hMax : ∀ M' : Finset (V × V), IsComplementMatching G S M' → M'.card ≤ M.card) :
     ∃ A X : Finset V, A ⊆ S ∧ X ⊆ S ∧ Disjoint A X ∧ X.card = M.card ∧
-      (S \ A).card ≤ 3 * M.card ∧ ∀ a ∈ A, ∀ b ∈ S \ X, a ≠ b → G.Adj a b := by
+      (S \ A).card ≤ 3 * M.card ∧ (∀ a ∈ A, ∀ b ∈ S \ X, a ≠ b → G.Adj a b) ∧
+      A ⊆ S \ matchingVertices M := by
   classical
   let U := S \ matchingVertices M
   let weak (p : V × V) := if ∃ u ∈ U, ¬G.Adj p.1 u then p.1 else p.2
@@ -76,7 +77,7 @@ theorem exists_matching_kernel {S : Finset V} {M : Finset (V × V)}
   have hDisj : Disjoint A X := Finset.disjoint_left.mpr fun v hv hvX =>
     (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hv).1).2 (hXSub hvX)
   have hCount := Finset.card_sdiff_add_card_eq_card hASub
-  refine ⟨A, X, hASub, hXSub.trans hM.vertices_subset, hDisj, hXCard, by omega, ?_⟩
+  refine ⟨A, X, hASub, hXSub.trans hM.vertices_subset, hDisj, hXCard, by omega, ?_, Finset.sdiff_subset⟩
   intro a ha b hb hne
   obtain ⟨haU, haBad⟩ := Finset.mem_sdiff.mp ha
   obtain ⟨hbS, hbX⟩ := Finset.mem_sdiff.mp hb
@@ -141,8 +142,8 @@ theorem near_full_palette_kernel_bounds {S : Finset V} {M : Finset (V × V)}
       (∀ a ∈ A, outsideDegree G S a ≤ k ∧
         (matchingClasses S M).card + outsideDegree G S a ≤ d + 1) ∧
       M.card ≤ 4 * k ∧ S.card ≤ d + 1 + 4 * k ∧
-      (S \ A).card ≤ 12 * k ∧ cutSize G S ≤ 14 * k * d := by
-  obtain ⟨A, X, hASub, hXSub, hAX, hX, hFew, hAdj⟩ := exists_matching_kernel G hM hMax
+      (S \ A).card ≤ 12 * k ∧ cutSize G S ≤ 14 * k * d ∧ A ⊆ S \ matchingVertices M := by
+  obtain ⟨A, X, hASub, hXSub, hAX, hX, hFew, hAdj, hUnmatched⟩ := exists_matching_kernel G hM hMax
   have hSX : (S \ X).card = (matchingClasses S M).card := by
     rw [Finset.card_sdiff_of_subset hXSub, hX, hM.card_classes]
   have hc (a : V) (ha : a ∈ A) : insideDegree G (S \ X) a + 1 = (matchingClasses S M).card := by
@@ -187,7 +188,7 @@ theorem near_full_palette_kernel_bounds {S : Finset V} {M : Finset (V × V)}
     have hClass := hM.card_classes
     have hCount := hM.card_unmatched
     omega
-  refine ⟨A, hASub, hAOut, hPairs, hSize, hRemainder, ?_⟩
+  refine ⟨A, hASub, hAOut, hPairs, hSize, hRemainder, ?_, hUnmatched⟩
   have hOther (v : V) : outsideDegree G S v ≤ d := by
     have hTotal := insideDegree_add_outsideDegree G S v
     rw [reg.degree_eq] at hTotal
@@ -208,7 +209,7 @@ theorem near_full_palette_kernel_bounds {S : Finset V} {M : Finset (V × V)}
 /-- The cap cannot bind when the dense cluster's classes leave very few
 spare colors. Consequently the selected matching gives the kernel and cut
 bounds in this case. -/
-theorem denseCluster_near_full_kernel {S : Finset V} {M : Finset (V × V)} {center : V}
+theorem denseCluster_near_full_unmatched_kernel {S : Finset V} {M : Finset (V × V)} {center : V}
     (d k : ℕ) (hd : 0 < d) (reg : G.IsRegularOfDegree d)
     (hCenter : IsDenseCenter G d 2000000 center) (hCluster : DenseCluster G d center S)
     (hM : IsComplementMatching G S M) (cap : M.card ≤ d / 100000)
@@ -220,7 +221,7 @@ theorem denseCluster_near_full_kernel {S : Finset V} {M : Finset (V × V)} {cent
       (∀ a ∈ A, outsideDegree G S a ≤ k ∧
         (matchingClasses S M).card + outsideDegree G S a ≤ d + 1) ∧
       M.card ≤ 4 * k ∧ S.card ≤ d + 1 + 4 * k ∧
-      (S \ A).card ≤ 12 * k ∧ cutSize G S ≤ 14 * k * d := by
+      (S \ A).card ≤ 12 * k ∧ cutSize G S ≤ 14 * k * d ∧ A ⊆ S \ matchingVertices M := by
   let N := G.neighborFinset center
   have hN : N.card = d := reg.degree_eq center
   have hGain : 1000000 * (S \ N).card ≤ 9 * d := by
@@ -248,6 +249,24 @@ theorem denseCluster_near_full_kernel {S : Finset V} {M : Finset (V × V)} {cent
     · exact hMax
   exact near_full_palette_kernel_bounds G d k hd reg hCluster.inside (by omega)
     hM hMax (by omega) palette full
+
+/-- The degree and cut bounds of the near-full kernel. -/
+theorem denseCluster_near_full_kernel {S : Finset V} {M : Finset (V × V)} {center : V}
+    (d k : ℕ) (hd : 0 < d) (reg : G.IsRegularOfDegree d)
+    (hCenter : IsDenseCenter G d 2000000 center) (hCluster : DenseCluster G d center S)
+    (hM : IsComplementMatching G S M) (cap : M.card ≤ d / 100000)
+    (cappedOrMax : M.card = d / 100000 ∨
+      ∀ M' : Finset (V × V), IsComplementMatching G S M' → M'.card ≤ M.card)
+    (palette : (matchingClasses S M).card ≤ d + 1)
+    (full : d + 1 ≤ (matchingClasses S M).card + k) (smallGap : 2000000 * k ≤ d) :
+    ∃ A : Finset V, A ⊆ S ∧
+      (∀ a ∈ A, outsideDegree G S a ≤ k ∧
+        (matchingClasses S M).card + outsideDegree G S a ≤ d + 1) ∧
+      M.card ≤ 4 * k ∧ S.card ≤ d + 1 + 4 * k ∧
+      (S \ A).card ≤ 12 * k ∧ cutSize G S ≤ 14 * k * d := by
+  obtain ⟨A, hSub, hDegree, hPairs, hSize, hRest, hCut, _⟩ :=
+    denseCluster_near_full_unmatched_kernel G d k hd reg hCenter hCluster hM cap cappedOrMax palette full smallGap
+  exact ⟨A, hSub, hDegree, hPairs, hSize, hRest, hCut⟩
 
 /-- Colors of the edges from a vertex to the complement of its cluster. -/
 def externalColors {P : Type*} [DecidableEq P] (S : Finset V) (label : V → V → P) (v : V) :
@@ -277,6 +296,19 @@ private theorem sum_externalColor_incidence_le_cut {P : Type*} [Fintype P] [Deci
   rw [hFilter]
   exact Finset.card_image_le
 
+/-- The number of colors that reach a given crossing-edge frequency is
+bounded by the cut size divided by that frequency. -/
+theorem threshold_mul_card_overusedColors_le_cut {P : Type*} [Fintype P] [DecidableEq P]
+    (S : Finset V) (label : V → V → P) (threshold : ℕ) :
+    threshold * (overusedColors G S label threshold).card ≤ cutSize G S := by
+  let frequent := overusedColors G S label threshold
+  let usedAt (a : P) := S.filter fun v => a ∈ externalColors G S label v
+  calc
+    _ = ∑ _ ∈ frequent, threshold := by simp [frequent, Nat.mul_comm]
+    _ ≤ ∑ a ∈ frequent, (usedAt a).card := Finset.sum_le_sum fun _ ha => (Finset.mem_filter.mp ha).2
+    _ ≤ ∑ a : P, (usedAt a).card := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+    _ ≤ _ := sum_externalColor_incidence_le_cut G S label
+
 /-- Excluding the overused colors leaves room for every class. The
 arithmetic assumptions are satisfied by the polylogarithmic thresholds
 in the dense-cluster construction at sufficiently large degree. -/
@@ -298,12 +330,7 @@ theorem palette_after_excluding_overused {S : Finset V} {M : Finset (V × V)} {c
   let usedAt (a : Fin (d + 1)) := S.filter fun v => a ∈ externalColors G S label v
   have hMany (a : Fin (d + 1)) (ha : a ∈ overused) : d - limit ≤ (usedAt a).card :=
     (Finset.mem_filter.mp ha).2
-  have hBudget : (d - limit) * overused.card ≤ cutSize G S := calc
-    _ = ∑ _ ∈ overused, (d - limit) := by simp [Nat.mul_comm]
-    _ ≤ ∑ a ∈ overused, (usedAt a).card := Finset.sum_le_sum hMany
-    _ ≤ ∑ a : Fin (d + 1), (usedAt a).card :=
-      Finset.sum_le_sum_of_subset (Finset.subset_univ _)
-    _ ≤ _ := sum_externalColor_incidence_le_cut G S label
+  have hBudget := threshold_mul_card_overusedColors_le_cut G S label (d - limit)
   have hOverused : overused.card ≤ 28 * k := by
     apply Nat.le_of_mul_le_mul_left _ hd
     calc

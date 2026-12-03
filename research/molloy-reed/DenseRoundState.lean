@@ -104,6 +104,10 @@ namespace RoundState
 
 variable [DecidableEq E]
 
+/-- The colors assigned to slots or still available for an unfilled slot. -/
+def rawPalette (s : RoundState A C E) : Set C :=
+  {c | c ∈ s.colors ∨ ∃ w, s.paint w = some c}
+
 /-- The round records only new phase-two rejects. The phase-one rejects
 are tracked separately by a fixed set of arcs. -/
 structure Valid (s : RoundState A C E) (arcs baseline : Finset E) (source : E → A)
@@ -123,6 +127,32 @@ noncomputable def advance (s : RoundState A C E) (arcs : Finset E) (source : E �
     colors := s.colors \ usedColors out.1 kept
     paint := colorAfterRound out.1 kept s.paint
     recorded := s.recorded ∪ roundAcceptedRejects arcs source target label s.recorded threshold adjusted out }
+
+/-- A round moves colors from the pool to the slots and preserves their union. -/
+theorem rawPalette_advance (s : RoundState A C E) (arcs : Finset E) (source : E → A)
+    (target : E → V) (label : E → C) (threshold : ℕ) (adjusted : A → Finset C)
+    (out : RoundOutcome s.slots s.colors) (hUncolored : ∀ w ∈ s.slots, s.paint w = none) :
+    (s.advance arcs source target label threshold adjusted out).rawPalette = s.rawPalette := by
+  let kept := roundKeptSlots arcs source target label s.recorded threshold adjusted out
+  ext c
+  change (c ∈ s.colors \ usedColors out.1 kept ∨
+      ∃ w, colorAfterRound out.1 kept s.paint w = some c) ↔ _
+  constructor
+  · rintro (hPool | ⟨w, hw⟩)
+    · exact Or.inl (Finset.mem_sdiff.mp hPool).1
+    · by_cases hUsed : w ∈ usedSlots kept
+      · obtain ⟨z, hz, rfl⟩ := mem_usedSlots.mp hUsed
+        rw [colorAfterRound_of_pick out.1 kept s.paint z hz] at hw
+        exact Or.inl (Option.some.inj hw ▸ (out.1 z).property)
+      · rw [colorAfterRound, if_neg hUsed] at hw
+        exact Or.inr ⟨w, hw⟩
+  · rintro (hPool | ⟨w, hw⟩)
+    · by_cases hUsed : c ∈ usedColors out.1 kept
+      · obtain ⟨w, hw, hColor⟩ := Finset.mem_map.mp hUsed
+        exact Or.inr ⟨w.val, (colorAfterRound_of_pick out.1 kept s.paint w hw).trans
+          (congrArg some hColor)⟩
+      · exact Or.inl (Finset.mem_sdiff.mpr ⟨hPool, hUsed⟩)
+    · exact Or.inr ⟨w, colorAfterRound_extends out.1 kept s.paint hUncolored hw⟩
 
 theorem valid_advance (s : RoundState A C E) (arcs baseline : Finset E) (source : E → A)
     (target : E → V) (label : E → C) (threshold : ℕ) (adjusted : A → Finset C)

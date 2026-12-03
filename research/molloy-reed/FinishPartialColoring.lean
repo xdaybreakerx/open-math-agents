@@ -149,7 +149,9 @@ theorem complete_with_bounded_rejects [Inhabited P] (e : G.edgeSet → P)
   exact Nat.add_le_add_right (hIncoming u) 1
 
 omit [Fintype V] in
-private theorem choose_compatible [Inhabited P] (active : Finset V)
+/-- Select one available color at each active vertex when each neighboring
+choice forbids at most two colors and each list exceeds that total. -/
+theorem choose_compatible [Inhabited P] (active : Finset V)
     (available : V → Finset P) (near : V → Finset V) (blocked : V → V → P → Finset P)
     (hSymm : ∀ v w a b, a ∈ blocked v w b ↔ b ∈ blocked w v a)
     (hFar : ∀ v ∈ active, ∀ w ∈ active, v ≠ w → ∀ a, w ∉ near v → blocked v w a = ∅)

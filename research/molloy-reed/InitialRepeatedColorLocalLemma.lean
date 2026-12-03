@@ -11,37 +11,20 @@ open MeasureTheory ProbabilityTheory MolloyReed.Sparsification
 
 attribute [local instance] InitialClassPartition.groupFintype InitialClassPartition.groupDecidableEq
 
-private theorem indepSet_pi_of_dependsOn {I : Type*} [Fintype I] {T : I → Type*} [∀ i, Finite (T i)]
-    [∀ i, MeasurableSpace (T i)] [∀ i, MeasurableSingletonClass (T i)]
-    (ν : ∀ i, Measure (T i)) [∀ i, IsProbabilityMeasure (ν i)] (s t : Finset I) (sep : Disjoint s t)
-    (A B : Set (∀ i, T i)) (hA : DependsOn (fun x => x ∈ A) (s : Set I))
-    (hB : DependsOn (fun x => x ∈ B) (t : Set I)) : IndepSet A B (Measure.pi ν) := by
-  obtain ⟨a, ha⟩ := dependsOn_iff_exists_comp.mp hA
-  obtain ⟨b, hb⟩ := dependsOn_iff_exists_comp.mp hB
-  let read (i : I) (x : ∀ j, T j) := x i
-  have hRead : iIndepFun read (Measure.pi ν) :=
-    iIndepFun_pi (X := fun _ => id) (fun _ => aemeasurable_id)
-  have hMeas (u : Finset I) : Measurable (fun (x : ∀ i, T i) (j : u) => x j) :=
-    measurable_pi_lambda _ (fun j => measurable_pi_apply j.val)
-  have h := (indepFun_iff_indepSet_preimage (hMeas s) (hMeas t)).mp
-    (hRead.indepFun_finset s t sep (fun i => measurable_pi_apply i)) {x | a x} {x | b x}
-    (Set.to_countable _).measurableSet (Set.to_countable _).measurableSet
-  have hLeft : A = (fun (z : ∀ i, T i) (j : s) => z j) ⁻¹' {x | a x} := by
-    ext z
-    exact Iff.of_eq (congrFun ha z)
-  have hRight : B = (fun (z : ∀ i, T i) (j : t) => z j) ⁻¹' {x | b x} := by
-    ext z
-    exact Iff.of_eq (congrFun hb z)
-  rwa [← hLeft, ← hRight] at h
-
 variable {V : Type*} [Fintype V] [DecidableEq V]
 variable {G : SimpleGraph V} [DecidableRel G.Adj] {d : ℕ}
+
+/-- Sum of the Phase 1 bounds for the repeated-color, uncolored-class, and potential-reject events. -/
+noncomputable def initialPhaseFailureBound (d n t : ℕ) : ℝ :=
+  Real.exp (-(d : ℝ) / (512 * (144000000 : ℝ) ^ 2)) +
+    (Real.exp (-((t : ℝ) ^ 2) / (131144 * (d : ℝ))) + 2 * (3 / 4 : ℝ) ^ n) +
+    2 * (3 / 4 : ℝ) ^ n + Real.exp (-(d : ℝ) / 32000000000000)
 
 set_option maxHeartbeats 1200000 in
 open scoped Classical in
 /-- One Phase 1 sample meets the repeated-color, uncolored-class, and
-potential-reject bounds when their tails fit the local-lemma bound. -/
-theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G d)
+potential-reject bounds and avoids additional events with the same local supports. -/
+theorem exists_seed_and_sample_avoiding (P : InitialClassPartition G d)
     (label : V → V → Fin (d + 1)) (gap limit : ℕ) (reg : G.IsRegularOfDegree d)
     (large : 4000000 ≤ d) (hd : 0 < d)
     (smallGap : 2000000 * gap ≤ d) (smallLimit : 2 * limit ≤ d)
@@ -52,9 +35,14 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
     (target : 4 * (t : ℝ) ≤ ((d : ℝ) ^ 2 / 144000000) *
       (((d / 2 : ℕ) : ℝ) * (Real.exp (20 * Real.log (1 / 10000)) / ((d + 1 : ℕ) : ℝ) ^ 2)) / 2)
     (lossBudget : 3 * (n : ℝ) ≤ ((d / 5000 : ℕ) : ℝ) ^ 2 / (d : ℝ))
-    (smallProb : Real.exp (-(d : ℝ) / (512 * (144000000 : ℝ) ^ 2)) +
-      (Real.exp (-((t : ℝ) ^ 2) / (131144 * (d : ℝ))) + 2 * (3 / 4 : ℝ) ^ n) +
-      2 * (3 / 4 : ℝ) ^ n + Real.exp (-(d : ℝ) / 32000000000000) ≤
+    (extra : V → Set (∀ j, P.GroupSample label gap limit j))
+    (extraLocal : ∀ x, DependsOn (fun s => s ∈ extra x) (P.initialEventGroups x : Set P.Group))
+    (ε : ℝ)
+    (extraBound : ∀ x,
+      (Measure.pi (P.groupSampleLaw label gap limit
+        (fun j => (P.palette_bounds label gap limit hd reg smallGap smallLimit enough j).1))).real
+        (extra x) ≤ ε)
+    (smallProb : initialPhaseFailureBound d n t + ε ≤
         1 / (4 * ((((d + 1) ^ 12 : ℕ) : ℝ) + 1))) :
     ∃ seed : ∀ j, Finset (P.Slot j),
       (∀ j, (seed j).card = if P.dense j then d / 5000 else 0) ∧
@@ -64,9 +52,10 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
             (G.neighborFinset x) Finset.univ).card) ∧
         (∀ j, P.dense j →
           (P.uncoloredGroupClasses label gap limit F seed sample j).card < (seed j).card + n) ∧
-        ∀ x, P.dense (P.classOf x).1 →
+        (∀ x, P.dense (P.classOf x).1 →
           ((P.initialPotentialRejects label gap limit F seed sample (P.classOf x).1 x).card : ℝ) <
-            3 * ((d / 5000 : ℕ) : ℝ) ^ 2 / (d : ℝ) := by
+            3 * ((d / 5000 : ℕ) : ℝ) ^ 2 / (d : ℝ)) ∧
+        ∀ x, (P.groupSampleEquiv label gap limit).symm sample ∉ extra x := by
   classical
   let fit := fun j => (P.palette_bounds label gap limit hd reg smallGap smallLimit enough j).1
   let law := P.groupSampleLaw label gap limit fit
@@ -79,10 +68,12 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
   let Q (x : V) := let j := (P.classOf x).1
     {s | P.dense j ∧ 2 * ((seed j).card : ℝ) ^ 2 / (d : ℝ) ≤
       ((P.potentialRejectsFromOmission label gap limit seed (e s) j x).card : ℝ)}
-  let A (x : V) := (R x ∪ U x) ∪ Q x
+  let base (x : V) := (R x ∪ U x) ∪ Q x
+  let A (x : V) := base x ∪ extra x
   let near := closedBall G 12
   have hSize : 10000 ≤ d := by omega
-  have hLocal (x : V) : DependsOn (fun s => s ∈ A x) (P.initialEventGroups x : Set P.Group) := by
+  have hBaseLocal (x : V) :
+      DependsOn (fun s => s ∈ base x) (P.initialEventGroups x : Set P.Group) := by
     intro z z' agree
     change ((z ∈ R x ∨ z ∈ U x) ∨ z ∈ Q x) = ((z' ∈ R x ∨ z' ∈ U x) ∨ z' ∈ Q x)
     have hr : (z ∈ R x) = (z' ∈ R x) :=
@@ -102,24 +93,13 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
           ((P.potentialRejectsFromOmission label gap limit seed (e z') j x).card : ℝ))
       rw [hCount]
     exact congrArg₂ Or (congrArg₂ Or hr hu) hq
-  have hIndep (x : V) (s : Finset V) (_ : x ∉ s) (far : Disjoint s (near x)) :
-      IndepSet (A x) (avoidEvents A s) μ := by
-    let region := s.biUnion P.initialEventGroups
-    have sep : Disjoint (P.initialEventGroups x) region := by
-      refine Finset.disjoint_left.mpr ?_
-      intro j hj hj'
-      obtain ⟨y, hy, hjy⟩ := Finset.mem_biUnion.mp hj'
-      have hFar : 12 < G.edist x y := lt_of_not_ge (fun h =>
-        Finset.disjoint_left.mp far hy ((mem_closedBall G).mpr h))
-      exact Finset.disjoint_left.mp (P.initialEventGroups_disjoint (by omega) hFar) hj hjy
-    have hAvoid : DependsOn (fun z => z ∈ avoidEvents A s) (region : Set P.Group) := by
-      intro z z' agree
-      have hs y (hy : y ∈ s) : (z ∈ A y) = (z' ∈ A y) :=
-        hLocal y (fun j hj => agree j (Finset.mem_biUnion.mpr ⟨y, hy, hj⟩))
-      apply propext
-      exact ⟨fun h y hy => Eq.mp (congrArg Not (hs y hy)) (h y hy),
-        fun h y hy => Eq.mp (congrArg Not (hs y hy)).symm (h y hy)⟩
-    exact indepSet_pi_of_dependsOn law _ region sep _ _ (hLocal x) hAvoid
+  have hLocal (x : V) : DependsOn (fun s => s ∈ A x) (P.initialEventGroups x : Set P.Group) := by
+    intro z z' agree
+    exact congrArg₂ Or (hBaseLocal x agree) (extraLocal x agree)
+  have hSep (x y : V) (_ : x ≠ y) (hFar : y ∉ near x) :
+      Disjoint (P.initialEventGroups x) (P.initialEventGroups y) :=
+    P.initialEventGroups_disjoint (by omega)
+      (lt_of_not_ge fun h => hFar ((mem_closedBall G).mpr h))
   let D := (d + 1) ^ 12
   have hMap (E : Set (P.InitialSample label gap limit)) :
       μ.real (e ⁻¹' E) = (P.initialLaw label gap limit fit).real E := by
@@ -173,14 +153,16 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
     · have hEmpty : Q x = ∅ := Set.eq_empty_iff_forall_notMem.mpr (fun _ h => hx h.1)
       rw [hEmpty, measureReal_empty]
       positivity
-  have hSmall (x : V) : μ.real (A x) ≤ 1 / (4 * ((D : ℝ) + 1)) :=
-    ((measureReal_union_le (R x ∪ U x) (Q x)).trans
+  have hBaseBound (x : V) : μ.real (base x) ≤ initialPhaseFailureBound d n t :=
+    (measureReal_union_le (R x ∪ U x) (Q x)).trans
       (add_le_add ((measureReal_union_le (R x) (U x)).trans
-        (add_le_add (hRepeated x) (hUncolored x))) (hPotential x))).trans smallProb
-  obtain ⟨p, hp, hp₁, hParam⟩ := localLemma_parameter D
-  obtain ⟨s, hs⟩ := exists_avoid_of_local_lemma (μ := μ) A near (fun x => (Set.to_countable (A x)).measurableSet)
-    D (closedBall_card_le G d (fun v => (reg.degree_eq v).le) 12) p hp hp₁
-    (fun x => (hSmall x).trans hParam) hIndep
+        (add_le_add (hRepeated x) (hUncolored x))) (hPotential x))
+  have hSmall (x : V) : μ.real (A x) ≤ 1 / (4 * ((D : ℝ) + 1)) :=
+    ((measureReal_union_le (base x) (extra x)).trans
+      (add_le_add (hBaseBound x) (extraBound x))).trans smallProb
+  obtain ⟨s, _, hAvoid⟩ := exists_avoid_pi_of_local_lemma law A P.initialEventGroups near hLocal hSep D
+    (closedBall_card_le G d (fun v => (reg.degree_eq v).le) 12) hSmall (fun _ => True) (by simp)
+  have hs (x : V) : s ∉ base x := fun h => hAvoid x (Or.inl h)
   have hAllUncolored (j : P.Group) (hj : P.dense j) :
       (P.uncoloredGroupClasses label gap limit F seed (e s) j).card < (seed j).card + n := by
     obtain ⟨data, _⟩ := P.denseData j hj
@@ -197,7 +179,8 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
     rw [hGroup]
     exact ⟨hj, h⟩
   refine ⟨seed, hSeed, e s, fun x hx => Nat.le_of_not_gt (fun h => hs x (Or.inl (Or.inl ⟨hx, h⟩))),
-    hAllUncolored, ?_⟩
+    hAllUncolored, ?_, fun x => by
+      simpa only [e, Equiv.symm_apply_apply] using (fun h => hAvoid x (Or.inr h) : s ∉ extra x)⟩
   intro x hx
   let j := (P.classOf x).1
   have hj : P.dense j := hx
@@ -208,5 +191,37 @@ theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G 
   have hLoss : 3 * (n : ℝ) ≤ ((seed j).card : ℝ) ^ 2 / (d : ℝ) := by rwa [hCount]
   simpa only [hCount] using P.card_initialPotentialRejects_lt_of_bounds label gap limit F seed (e s) j x n
     proper (hAllUncolored j hx) hOmission hLoss
+
+open scoped Classical in
+/-- Phase 1 can meet the repeated-color, uncolored-class, and potential-reject bounds. -/
+theorem exists_seed_and_sample_with_repeatedColors (P : InitialClassPartition G d)
+    (label : V → V → Fin (d + 1)) (gap limit : ℕ) (reg : G.IsRegularOfDegree d)
+    (large : 4000000 ≤ d) (hd : 0 < d)
+    (smallGap : 2000000 * gap ≤ d) (smallLimit : 2 * limit ≤ d)
+    (enough : 28 * gap * (limit + 4 * gap + 1) + 13 * gap ≤ d)
+    (proper : ∀ v u w, G.Adj v u → G.Adj v w → u ≠ w → label v u ≠ label v w)
+    (symmetric : ∀ v u, G.Adj v u → label v u = label u v)
+    (F n t : ℕ) (hF : 0 < F) (fraction : d + 1 ≤ F * n)
+    (target : 4 * (t : ℝ) ≤ ((d : ℝ) ^ 2 / 144000000) *
+      (((d / 2 : ℕ) : ℝ) * (Real.exp (20 * Real.log (1 / 10000)) / ((d + 1 : ℕ) : ℝ) ^ 2)) / 2)
+    (lossBudget : 3 * (n : ℝ) ≤ ((d / 5000 : ℕ) : ℝ) ^ 2 / (d : ℝ))
+    (smallProb : initialPhaseFailureBound d n t ≤ 1 / (4 * ((((d + 1) ^ 12 : ℕ) : ℝ) + 1))) :
+    ∃ seed : ∀ j, Finset (P.Slot j),
+      (∀ j, (seed j).card = if P.dense j then d / 5000 else 0) ∧
+      ∃ sample : P.InitialSample label gap limit,
+        (∀ x, P.needsRepeatedColors x →
+          t - n ≤ (InitialRejects.repeatedColorsIn (P.initialTruePaint label gap limit F seed sample)
+            (G.neighborFinset x) Finset.univ).card) ∧
+        (∀ j, P.dense j →
+          (P.uncoloredGroupClasses label gap limit F seed sample j).card < (seed j).card + n) ∧
+        ∀ x, P.dense (P.classOf x).1 →
+          ((P.initialPotentialRejects label gap limit F seed sample (P.classOf x).1 x).card : ℝ) <
+            3 * ((d / 5000 : ℕ) : ℝ) ^ 2 / (d : ℝ) := by
+  obtain ⟨seed, hSeed, sample, hRepeat, hUncolored, hPotential, _⟩ :=
+    P.exists_seed_and_sample_avoiding label gap limit reg large hd smallGap smallLimit enough proper
+      symmetric F n t hF fraction target lossBudget (fun _ => ∅) (by
+        intro x left right agree
+        rfl) 0 (by simp) (by simpa only [add_zero] using smallProb)
+  exact ⟨seed, hSeed, sample, hRepeat, hUncolored, hPotential⟩
 
 end MolloyReed.RandomClassColors.InitialClassPartition
