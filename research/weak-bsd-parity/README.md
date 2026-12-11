@@ -18,6 +18,14 @@ This research snapshot contains the Lean work toward the R3.H2 parity input for 
 
 `BSDParityTarget` reproduces the reduction by @max-otc in PR #153447. `BSDModelParent` and `BSDModelChange` reproduce the pinned Formal Conjectures reductions for weakBSD.R1.H3.R4 and its H2.R2 child with the local parent import renamed. These files retain the upstream source notices.
 
+## Finite two-Selmer comparison
+
+For squarefree positive d split outside good odd primes, `BSDRamifiedSupport` proves that local conditions agree away from d and intersect trivially at primes dividing d. The original local dimensions over those prime divisors sum to an even number. `BSDGlobalDimensions.dimension_formula` relates the finite Selmer dimensions to the kernel and image of localization and the quotient of the relaxed group by the sum of the two Selmer groups. `BSDCrossPairing.finite_parity` gives a sufficient reciprocity and rank criterion. Constructing those maps in general remains open.
+
+When the reduced two-torsion cubic has no root at every prime dividing d, `BSDTwistHalving` proves surjectivity of doubling on the ramified twist and the original local curve. `BSDInertSelmer.comparison` proves that the finite two-Selmer groups are isomorphic without assuming global duality. `BSDInertCorank.corrected` shows equality of the sums of the classical corank and the reduced Sha correction. The two coranks agree modulo two exactly when the corrections do.
+
+`BSDTwistExample.example_dimension` checks equality of the finite two-Selmer dimensions for y² = x³ + 2 and its twist by 73. It does not compute either dimension.
+
 ## Rebuilding
 
 Use a Formal Conjectures checkout at commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` with the Mathlib cache and the imported Formal Conjectures modules built. From that checkout, run:
@@ -27,4 +35,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closure of `BSDSquarefreeComparison` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDInertCorank` and `BSDTwistExample` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.

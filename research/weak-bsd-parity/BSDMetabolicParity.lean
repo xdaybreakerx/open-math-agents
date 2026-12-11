@@ -62,7 +62,7 @@ private theorem even_finrank_of_alternating (C : LinearMap.BilinForm 𝔽₂ V) 
   rw [hcard] at hk
   exact ⟨k, (Nat.pow_right_injective (by decide : 2 ≤ (2 : ℕ)) hk).trans (two_mul k)⟩
 
-private theorem even_rank_alternating (C : LinearMap.BilinForm 𝔽₂ V) (ha : C.IsAlt) :
+theorem even_rank_alternating (C : LinearMap.BilinForm 𝔽₂ V) (ha : C.IsAlt) :
     Even (finrank 𝔽₂ V - finrank 𝔽₂ C.ker) := by
   obtain ⟨U, hU⟩ := C.ker.exists_isCompl
   have he := Submodule.finrank_add_eq_of_isCompl hU

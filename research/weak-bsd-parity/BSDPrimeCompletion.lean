@@ -26,7 +26,7 @@ theorem size_eq : size v = prime v := by
   let : Fact (prime v).Prime := ⟨prime_prime v⟩
   exact (Nat.card_congr (residueEquiv v).toEquiv).trans (by rw [Nat.card_eq_fintype_card, ZMod.card])
 
-private theorem padic_unit_zero {q : ℕ} [Fact q.Prime] (u : ℤ_[q]) (hu : IsUnit u) :
+theorem padic_unit_zero {q : ℕ} [Fact q.Prime] (u : ℤ_[q]) (hu : IsUnit u) :
     (u : ℚ_[q]).valuation = 0 := by
   have hn : ‖(u : ℚ_[q])‖ = 1 := PadicInt.isUnit_iff.mp hu
   have hne : (u : ℚ_[q]) ≠ 0 := by intro h; rw [h, norm_zero] at hn; exact zero_ne_one hn
