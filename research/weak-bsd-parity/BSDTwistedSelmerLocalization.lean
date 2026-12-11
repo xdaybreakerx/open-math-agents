@@ -136,7 +136,7 @@ omit [CharZero M] in
 theorem twistedLocalImage_eq_of_padic_models (hd : d ≠ 0) {p : ℕ} [Fact p.Prime] (e : M ≃+* ℚ_[p])
     (V₀ T₀ : Affine ℤ_[p]) (hV : (W.map f).map e.toRingHom = V₀.map (algebraMap ℤ_[p] ℚ_[p]))
     (hT : ((twist W d).map f).map e.toRingHom = T₀.map (algebraMap ℤ_[p] ℚ_[p]))
-    [(V₀.map PadicInt.toZMod).IsElliptic] [(T₀.map PadicInt.toZMod).IsElliptic] (hp : 64 ≤ p)
+    [(V₀.map PadicInt.toZMod).IsElliptic] [(T₀.map PadicInt.toZMod).IsElliptic] (hp : p ≠ 2)
     (u : ℤ_[p]) (hu : IsUnit u) (he : e (f d) = algebraMap ℤ_[p] ℚ_[p] u) :
     twistedLocalImage f W hr hs hd = localKummerImage f W := by
   let : CharZero M := charZero_of_injective_ringHom f.injective
@@ -194,7 +194,7 @@ open scoped Padic in
 omit [CharZero M] in
 theorem localNormIndex_eq_zero_of_padic_model {p : ℕ} [Fact p.Prime] (e : M ≃+* ℚ_[p])
     (V₀ : Affine ℤ_[p]) (hV : (W.map f).map e.toRingHom = V₀.map (algebraMap ℤ_[p] ℚ_[p]))
-    [(V₀.map PadicInt.toZMod).IsElliptic] (hp : 64 ≤ p)
+    [(V₀.map PadicInt.toZMod).IsElliptic] (hp : p ≠ 2)
     (u : ℤ_[p]) (hu : IsUnit u) (hd : e (f d) = algebraMap ℤ_[p] ℚ_[p] u) : localNormIndex f W hr hs = 0 := by
   let : CharZero M := charZero_of_injective_ringHom f.injective
   let V : Affine M := W.map f
@@ -328,3 +328,32 @@ end BSDTwistedSelmerLocalization
 #print axioms BSDTwistedSelmerLocalization.localNormIndex_eq_log_card_residueTwoTorsion_of_padic_model
 #print axioms BSDTwistedSelmerLocalization.localNormIndex_eq_of_square_mul
 #print axioms BSDTwistedSelmerLocalization.selmerEquivTwistedSelmerSubgroup
+
+namespace BSDTwistedSelmerLocalization
+open WeierstrassCurve BSDTwoKummer BSDLocalKummerCohomology BSDLocalKummerNorm
+open scoped Padic
+universe w
+variable {K M : Type w} [Field K] [NumberField K] [Field M]
+variable (f : K →+* M) (W : Affine K) [W.IsElliptic]
+variable {d : K} {r : AlgebraicClosure K} (hr : r ≠ 0)
+  (hs : r^2 = algebraMap K (AlgebraicClosure K) d) (hd : d ≠ 0)
+
+/-- The ramified and unramified local conditions intersect trivially at a good odd prime. -/
+theorem disjoint_ramified {p : ℕ} [Fact p.Prime]
+    (e : M ≃+* ℚ_[p]) (V₀ : Affine ℤ_[p])
+    (hV : (W.map f).map e.toRingHom = V₀.map (algebraMap ℤ_[p] ℚ_[p]))
+    [(V₀.map PadicInt.toZMod).IsElliptic] (hp : p ≠ 2) (u : ℤ_[p]ˣ)
+    (hu : e (f d) = algebraMap ℤ_[p] ℚ_[p] (BSDRamifiedPadic.radicand u)) :
+    letI : CharZero M := charZero_of_injective_ringHom f.injective
+    ∀ P : (W.map f).Point, pointKummer (W.map f) P ∈ twistedLocalImage f W hr hs hd →
+      pointKummer (W.map f) P = 0 := by
+  let : CharZero M := charZero_of_injective_ringHom f.injective
+  intro P hP
+  have hne : f d ≠ 0 := (map_ne_zero f).mpr hd
+  have hm := (pointKummer_mem_twistImage_iff (W.map f) (mappedRoot_ne f hr)
+    (mappedRoot_sq f hs) hne P).mp hP
+  rw [localOverlap_eq_doubles_of_ramified_model e _ V₀ hV hp u _ hu, ← pointKummer_ker] at hm
+  exact hm
+
+end BSDTwistedSelmerLocalization
+#print axioms BSDTwistedSelmerLocalization.disjoint_ramified

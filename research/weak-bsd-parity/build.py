@@ -40,5 +40,5 @@ if __name__ == "__main__":
     env = os.environ.copy()
     env["LEAN_PATH"] = os.pathsep.join(filter(None, [str(OUTPUT), env.get("LEAN_PATH")]))
     done = set()
-    for module in sys.argv[1:] or ["BSDTwistRootNumber"]:
+    for module in sys.argv[1:] or ["BSDSquarefreeComparison"]:
         build(module, done, env)
