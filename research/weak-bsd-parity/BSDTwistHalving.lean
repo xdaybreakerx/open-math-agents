@@ -52,20 +52,16 @@ theorem scaled_nonzero (hp : p ≠ 2) (hx : x ≠ 0) (t : I) (ht : res t = 0)
   simp only [b, map_add, map_mul, map_pow, map_ofNat, htK]
   field_simp
 
-theorem half (hn : NoRoot W) (hp : p ≠ 2) (hd : d ≠ 0) (hv : d.valuation = 1)
-    [(W.map res).IsElliptic] (P : (twist (W.map f) d).Point) :
-    ∃ Q : (twist (W.map f) d).Point, (2 : ℕ) • Q = P := by
-  let := genericFibre_isElliptic W
-  let := twist_isElliptic (W.map f) hd
-  let V := twist (W.map f) d
-  cases P with
-  | zero => exact ⟨0, nsmul_zero _⟩
-  | some x y hxy =>
+theorem half_large (hp : p ≠ 2) (hd : d ≠ 0) [(W.map res).IsElliptic]
+    (hxy : (twist (W.map f) d).Nonsingular x y) (hl : 1 < ‖x/d‖) :
+    ∃ Q : (twist (W.map f) d).Point, (2 : ℕ) • Q = Point.some x y hxy := by
+    let := genericFibre_isElliptic W
+    let := twist_isElliptic (W.map f) hd
+    let V := twist (W.map f) d
     have he : (2*y)^2 = 4*x^3 + d*f W.b₂*x^2 + 2*d^2*f W.b₄*x + d^3*f W.b₆ := by
       have eq := (equation_iff _ _).mp hxy.1
       simp only [BSDTwistLocalFactor.twist_model, residueTwist, map_b₂, map_b₄, map_b₆] at eq
       linear_combination 4*eq
-    have hl := large W hn hd hv he
     have hx : x ≠ 0 := by intro hz; rw [hz, zero_div, norm_zero] at hl; linarith
     have hlt : ‖d*x⁻¹‖ < 1 := by
       rw [← div_eq_mul_inv, ← inv_div, norm_inv, inv_lt_one₀ (by linarith : 0 < ‖x/d‖)]
@@ -101,6 +97,20 @@ theorem half (hn : NoRoot W) (hp : p ≠ 2) (hd : d ≠ 0) (hv : d.valuation = 1
     · refine ⟨-Point.some a b hQ, ?_⟩
       rw [two_nsmul, ← neg_add, ← two_nsmul, hh, neg_neg]
 
+
+theorem half (hn : NoRoot W) (hp : p ≠ 2) (hd : d ≠ 0) (hv : d.valuation = 1)
+    [(W.map res).IsElliptic] (P : (twist (W.map f) d).Point) :
+    ∃ Q : (twist (W.map f) d).Point, (2 : ℕ) • Q = P := by
+  let := genericFibre_isElliptic W
+  let := twist_isElliptic (W.map f) hd
+  cases P with
+  | zero => exact ⟨0, nsmul_zero _⟩
+  | some x y hxy =>
+    have he : (2*y)^2 = 4*x^3 + d*f W.b₂*x^2 + 2*d^2*f W.b₄*x + d^3*f W.b₆ := by
+      have eq := (equation_iff _ _).mp hxy.1
+      simp only [BSDTwistLocalFactor.twist_model, residueTwist, map_b₂, map_b₄, map_b₆] at eq
+      linear_combination 4*eq
+    exact half_large W hp hd hxy (large W hn hd hv he)
 
 theorem original_half (hn : NoRoot W) (hp : p ≠ 2) [(W.map res).IsElliptic]
     (P : (W.map f).Point) : ∃ Q : (W.map f).Point, (2 : ℕ) • Q = P := by

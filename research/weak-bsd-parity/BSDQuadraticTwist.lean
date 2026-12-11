@@ -247,7 +247,7 @@ noncomputable def pointEquivTwist (W : Affine F) [W.IsElliptic] {r : L} {d : F}
   exact (completeSquareBaseChangePointEquiv W).trans
     ((scalePointEquiv (V⁄L) hr).trans (pointModelCongr (scaled_model_eq_twist W hs)))
 
-private theorem pointEquivTwist_some (W : Affine F) [W.IsElliptic] {r : L} {d : F}
+theorem pointEquivTwist_some (W : Affine F) [W.IsElliptic] {r : L} {d : F}
     (hr : r ≠ 0) (hs : r^2 = algebraMap F L d) {x y : L} (h : (W⁄L).Nonsingular x y) :
     ∃ h', pointEquivTwist W hr hs (.some x y h) =
       .some (r^2*x) (r^3 * completeSquareY (W⁄L) x y) h' := by

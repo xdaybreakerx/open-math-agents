@@ -26,6 +26,10 @@ When the reduced two-torsion cubic has no root at every prime dividing d, `BSDTw
 
 `BSDTwistExample.example_dimension` checks equality of the finite two-Selmer dimensions for y² = x³ + 2 and its twist by 73. It does not compute either dimension.
 
+At every prime on the ramified support, `BSDRamifiedTwist.quotientEquiv` identifies twist points modulo doubling with the two-torsion on the original special fibre. `BSDLocalDimensions.product_dimension` gives equal dimensions of the two products of local conditions. `BSDSelmerBounds.distance` bounds the difference between the two corrected coranks by this common dimension, with no global duality hypothesis.
+
+`BSDLocalSplitting.dual_exists` constructs an abstract identification of one product with the dual of the other. `BSDLocalSplitting.reciprocity` proves the required global rank and reciprocity statement if that identification satisfies two arithmetic properties. Every relaxed class must split into two components that pair to zero. Every twisted tuple annihilating all original components must lift to a global class with zero original component. The abstract dimension calculation alone gives neither property.
+
 ## Central values and derivatives
 
 Given a matching Fricke model of level at most 26, `BSDSmallLevel.order` proves that the central order is zero or one. The proof folds the Mellin integral at the symmetry point, expands the two resulting integrals in Fourier coefficients, and bounds the tail using the estimate |aₙ| ≤ n². The first term dominates at these levels. The series tests and truncation bounds also apply at larger levels.
@@ -49,4 +53,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closures of `BSDMomentReduction` and `BSDTwistExample` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDLocalSplitting` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
