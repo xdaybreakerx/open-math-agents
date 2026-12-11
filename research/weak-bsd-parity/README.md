@@ -26,6 +26,20 @@ When the reduced two-torsion cubic has no root at every prime dividing d, `BSDTw
 
 `BSDTwistExample.example_dimension` checks equality of the finite two-Selmer dimensions for y² = x³ + 2 and its twist by 73. It does not compute either dimension.
 
+## Central values and derivatives
+
+Given a matching Fricke model of level at most 26, `BSDSmallLevel.order` proves that the central order is zero or one. The proof folds the Mellin integral at the symmetry point, expands the two resulting integrals in Fourier coefficients, and bounds the tail using the estimate |aₙ| ≤ n². The first term dominates at these levels. The series tests and truncation bounds also apply at larger levels.
+
+`BSDMomentReduction.weakBSD` proves the original rational weak BSD statement **conditionally**. Five inputs remain.
+
+1. Matching Fricke models for all rational elliptic curves.
+2. For each model and nonzero modulus, a positive squarefree twist satisfying the prescribed local square conditions with nonzero ordinary or logarithmic moment.
+3. Rank agreement and finite 2-primary Sha at central orders zero and one.
+4. For the allowed twists, either the inert condition or the reciprocity statement in `BSDCrossPairing`, together with equal parity of the reduced Sha corrections.
+5. At levels above 26 where both series tests fail and the order a is at least two, rank at least a and classical 2-primary Selmer corank at most a + 1.
+
+[Dokchitser–Dokchitser, §4.6, Theorem 4.19](https://arxiv.org/pdf/math/0610290#page=26) provides context for the parity goal. The paper cites Monsky for the case p = 2. The theorem and the required twist nonvanishing result are not formalized here.
+
 ## Rebuilding
 
 Use a Formal Conjectures checkout at commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` with the Mathlib cache and the imported Formal Conjectures modules built. From that checkout, run:
@@ -35,4 +49,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closures of `BSDInertCorank` and `BSDTwistExample` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDMomentReduction` and `BSDTwistExample` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
