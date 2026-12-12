@@ -1,5 +1,5 @@
 import BSDGoodReductionPoints
-import BSDResidueFieldNorm
+import BSDAllResidueNorm
 import BSDUnramifiedPadic
 
 /-! Lift the quadratic norm of a reduced elliptic curve to local points. -/
@@ -30,15 +30,14 @@ private theorem residue_two_ne_zero (hp : p ≠ 2) : (2 : ZMod p) ≠ 0 := by
   exact hp (((Nat.dvd_prime Nat.prime_two).mp hdiv).resolve_left (Fact.out : p.Prime).ne_one)
 
 private theorem residueNorm_surjective (W : Affine (ZMod p)) [W.IsElliptic]
-    (hsize : 64 ≤ p) (h₂ : (2 : ZMod p) ≠ 0) : Function.Surjective (residueNorm u W h₂) := by
+    (h₂ : (2 : ZMod p) ≠ 0) : Function.Surjective (residueNorm u W h₂) := by
   let : Fintype (Residue u) := Fintype.ofFinite _
-  apply BSDResidueFieldNorm.pointNorm_surjective_of_quadratic W (conjugation (res u))
+  exact BSDAllResidueNorm.pointNorm_surjective W (conjugation (res u))
     (conjugation_sq _) (conjugation_ne_one _ h₂) (conjugation_generates _ h₂)
-    (QuadraticAlgebra.finrank_eq_two _ _) _ h₂
-  simpa only [Nat.card_eq_fintype_card, ZMod.card] using hsize
+    (QuadraticAlgebra.finrank_eq_two _ _) h₂
 
 private theorem norm_lifts_mod_reduction (W : Affine I) [(W.map res).IsElliptic]
-    (hsize : 64 ≤ p) (P : (W.map res).Point) :
+    (hp : p ≠ 2) (P : (W.map res).Point) :
     ∃ Q : ((W.map (algebraMap I K))⁄(Extension u)).Point,
       reducePoint W (extensionNorm u (W.map (algebraMap I K)) Q) = P := by
   let V := W.map (algebraMap I K)
@@ -49,13 +48,13 @@ private theorem norm_lifts_mod_reduction (W : Affine I) [(W.map res).IsElliptic]
   let σ := conjugation (algebraMap I K u)
   let τ := conjugation (res u)
   let δ := conjugation u
-  have h₂ := residue_two_ne_zero (by omega : p ≠ 2)
+  have h₂ := residue_two_ne_zero hp
   have hj : U.map j = V⁄(Extension u) := by ext <;> rfl
   have hg : U.map g = Vbar⁄(Residue u) := by
     apply WeierstrassCurve.ext <;> exact reduction_base u _
   have hδ : U.map δ.toRingHom = U := by
     apply WeierstrassCurve.ext <;> exact δ.commutes _
-  have hbar := residueNorm_surjective u Vbar hsize h₂
+  have hbar := residueNorm_surjective u Vbar h₂
   cases P with
   | zero => exact ⟨0, by rw [map_zero]; rfl⟩
   | some x y hP =>
@@ -157,19 +156,19 @@ private theorem norm_lifts_mod_reduction (W : Affine I) [(W.map res).IsElliptic]
           rw [hybar', ← hb₀, reduction_base])
         exact reducePoint_of_integral_coordinates W hNxy hP a₀ b₀ hx hy hx' hy'
 
-/-- A nonsplit unit twist at a good prime `p ≥ 64` has a surjective local point norm. -/
-theorem extensionNorm_surjective (W : Affine I) [(W.map res).IsElliptic] (hsize : 64 ≤ p) :
+/-- A nonsplit unit twist at a good odd prime has a surjective local point norm. -/
+theorem extensionNorm_surjective (W : Affine I) [(W.map res).IsElliptic] (hp : p ≠ 2) :
     Function.Surjective (extensionNorm u (W.map (algebraMap I K))) := by
   apply pointNorm_surjective_of_base_reduction _ _ _ _ (reductionHom W)
   · intro P
-    exact norm_lifts_mod_reduction u W hsize (reducePoint W P)
-  · exact (two_nsmul_bijective_on_reduction_kernel W (by omega)).2
+    exact norm_lifts_mod_reduction u W hp (reducePoint W P)
+  · exact (two_nsmul_bijective_on_reduction_kernel W hp).2
 
 /-- Transport surjectivity from the explicit unramified quadratic algebra
 to a degree-two field presented using a root of the same unit. -/
 theorem pointNorm_surjective_of_squareRoot {S : Type*} [Field S] [Algebra K S]
     [Algebra.IsQuadraticExtension K S] [IsGalois K S] [DecidableEq S]
-    (W : Affine I) [(W.map res).IsElliptic] (hsize : 64 ≤ p)
+    (W : Affine I) [(W.map res).IsElliptic] (hp : p ≠ 2)
     (r : S) (hr : r^2 = algebraMap K S (algebraMap I K u))
     (τ : S ≃ₐ[K] S) (hτ : τ*τ = 1) (hgen : ∀ γ : S ≃ₐ[K] S, γ = 1 ∨ γ = τ)
     (hneg : τ r = -r) : Function.Surjective (pointNorm (W.map (algebraMap I K)) τ hτ hgen) := by
@@ -183,7 +182,7 @@ theorem pointNorm_surjective_of_squareRoot {S : Type*} [Field S] [Algebra K S]
     intro x
     exact algEquivOfSquareRoot_conjugation (algebraMap I K u) r hr τ hneg x
   intro P
-  obtain ⟨Q, hQ⟩ := extensionNorm_surjective u W hsize P
+  obtain ⟨Q, hQ⟩ := extensionNorm_surjective u W hp P
   let Q' := Point.map (W' := V) e.toAlgHom Q
   refine ⟨Q', Point.map_injective (W' := V) i ?_⟩
   calc

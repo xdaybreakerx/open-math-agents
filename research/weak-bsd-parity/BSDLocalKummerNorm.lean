@@ -505,10 +505,10 @@ noncomputable def pointEquivOfRingEquiv {K : Type v} [Field K] [DecidableEq K]
 open scoped Padic in
 set_option maxHeartbeats 1000000 in
 /-- The local point norm is onto in the actual square-root field whenever
-the curve has good reduction and the twist parameter is a unit at `p ≥ 64`. -/
+the curve has good reduction and the twist parameter is a unit at an odd prime. -/
 theorem localNorm_surjective_of_padic_model {p : ℕ} [Fact p.Prime] (e : F ≃+* ℚ_[p])
     (W : Affine F) (W₀ : Affine ℤ_[p]) (hW : W.map e.toRingHom = W₀.map (algebraMap ℤ_[p] ℚ_[p]))
-    [(W₀.map PadicInt.toZMod).IsElliptic] (hp : 64 ≤ p)
+    [(W₀.map PadicInt.toZMod).IsElliptic] (hp : p ≠ 2)
     {d : F} {r : Ω} (hs : r^2 = algebraMap F Ω d) (hns : ¬ ∃ x : F, x^2 = d)
     (u : ℤ_[p]) (hu : IsUnit u) (hd : e d = algebraMap ℤ_[p] ℚ_[p] u) :
     Function.Surjective (localNorm W hs hns) := by
@@ -518,7 +518,7 @@ theorem localNorm_surjective_of_padic_model {p : ℕ} [Fact p.Prime] (e : F ≃+
     have ha₀ : a ≠ 0 := by
       intro hz
       exact (hu.map PadicInt.toZMod).ne_zero (by simpa [hz] using ha.symm)
-    obtain ⟨b, hb⟩ := BSDPadicHilbertNorm.exists_square_of_residue_square (by omega : p ≠ 2) u ⟨a, ha₀, ha⟩
+    obtain ⟨b, hb⟩ := BSDPadicHilbertNorm.exists_square_of_residue_square hp u ⟨a, ha₀, ha⟩
     apply hns
     refine ⟨e.symm (algebraMap ℤ_[p] K b), e.injective ?_⟩
     rw [map_pow, e.apply_symm_apply, ← map_pow, hb, hd]
@@ -539,7 +539,7 @@ noncomputable def localOverlap (W : Affine F) {d : F} {r : Ω} (hs : r^2 = algeb
 open scoped Padic in
 theorem localOverlap_eq_top_of_padic_model {p : ℕ} [Fact p.Prime] (e : F ≃+* ℚ_[p])
     (W : Affine F) (W₀ : Affine ℤ_[p]) (hW : W.map e.toRingHom = W₀.map (algebraMap ℤ_[p] ℚ_[p]))
-    [(W₀.map PadicInt.toZMod).IsElliptic] (hp : 64 ≤ p)
+    [(W₀.map PadicInt.toZMod).IsElliptic] (hp : p ≠ 2)
     {d : F} {r : Ω} (hs : r^2 = algebraMap F Ω d)
     (u : ℤ_[p]) (hu : IsUnit u) (hd : e d = algebraMap ℤ_[p] ℚ_[p] u) : localOverlap W hs = ⊤ := by
   by_cases he : ∃ x : F, x^2 = d

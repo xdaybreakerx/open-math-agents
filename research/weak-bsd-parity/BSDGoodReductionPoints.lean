@@ -360,6 +360,95 @@ private theorem exists_scaled_halving_roots (W : Affine I) (t : I) (ht : res t =
   · simpa [G, D] using hGs
 
 open scoped Classical in
+/-- Halving using scaled coefficients even when the equation has bad reduction. -/
+theorem half_scaled (W : Affine I) (V : Affine K) (hΔ : V.Δ ≠ 0) (hp : p ≠ 2)
+    {x y : K} (hxy : V.Nonsingular x y) (hx₀ : x ≠ 0) (hdP₀ : y - V.negY x y ≠ 0)
+    (t : I) (ht : res t = 0) (z : K) (htK : algebraMap I K t = z*x⁻¹)
+    (h2 : V.b₂ = algebraMap I K W.b₂ * z)
+    (h4 : V.b₄ = algebraMap I K W.b₄ * z^2)
+    (h6 : V.b₆ = algebraMap I K W.b₆ * z^3)
+    (h8 : V.b₈ = algebraMap I K W.b₈ * z^4) :
+    ∃ a b : K, ∃ hQ : V.Nonsingular a b, ‖a‖ = ‖x‖ ∧
+      ((2 : ℕ) • Point.some a b hQ = Point.some x y hxy ∨
+       (2 : ℕ) • Point.some a b hQ = -Point.some x y hxy) := by
+    let f := algebraMap I K
+    have h₂ : (2 : ZMod p) ≠ 0 := by
+      intro h
+      have hdiv : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa only [Nat.cast_ofNat] using h)
+      exact hp (((Nat.dvd_prime Nat.prime_two).mp hdiv).resolve_left (Fact.out : p.Prime).ne_one)
+    obtain ⟨u, s, hu, hs, hU, hS⟩ := exists_scaled_halving_roots W t ht h₂
+    have hu₀ : res u ≠ 0 := by
+      rw [hu, show (4 : ZMod p) = 2^2 by norm_num]
+      exact pow_ne_zero _ h₂
+    have hs₀ : res s ≠ 0 := by
+      rw [hs, show (8 : ZMod p) = 2^3 by norm_num]
+      exact pow_ne_zero _ h₂
+    have hsK₀ : f s ≠ 0 := norm_ne_zero_iff.mp (by rw [norm_of_residue_ne_zero s hs₀]; exact one_ne_zero)
+    let a := f u*x
+    let D (z : K) := 4*z^3 + V.b₂*z^2 + 2*V.b₄*z + V.b₆
+    let F (z : K) := z^4 - V.b₄*z^2 - 2*V.b₆*z - V.b₈
+    have escale : (f s)^2 * (4 + V.b₂*x⁻¹ + 2*V.b₄*(x⁻¹)^2 + V.b₆*(x⁻¹)^3) =
+        4*(f u)^3 + V.b₂*x⁻¹*(f u)^2 + 2*V.b₄*(x⁻¹)^2*f u + V.b₆*(x⁻¹)^3 := by
+      convert congrArg f hS using 1 <;>
+        simp only [f, map_mul, map_add, map_pow, map_ofNat, htK, h2, h4, h6] <;> ring
+    have equartic : (f u)^4 - V.b₄*(x⁻¹)^2*(f u)^2 - 2*V.b₆*(x⁻¹)^3*f u - V.b₈*(x⁻¹)^4 =
+        4*(f u)^3 + V.b₂*x⁻¹*(f u)^2 + 2*V.b₄*(x⁻¹)^2*f u + V.b₆*(x⁻¹)^3 := by
+      convert congrArg f hU using 1 <;>
+        simp only [f, map_mul, map_add, map_sub, map_pow, map_ofNat, htK, h2, h4, h6, h8] <;> ring
+    have hD : (f s)^2*D x = D a := by
+      calc
+        _ = ((f s)^2 * (4 + V.b₂*x⁻¹ + 2*V.b₄*(x⁻¹)^2 + V.b₆*(x⁻¹)^3))*x^3 := by
+          dsimp only [D]
+          field_simp [hx₀]
+        _ = _ := by
+          rw [escale]
+          dsimp only [D, a]
+          field_simp [hx₀]
+    have hF : F a = x*D a := by
+      calc
+        _ = ((f u)^4 - V.b₄*(x⁻¹)^2*(f u)^2 - 2*V.b₆*(x⁻¹)^3*f u - V.b₈*(x⁻¹)^4)*x^4 := by
+          dsimp only [F, a]
+          field_simp [hx₀]
+        _ = _ := by
+          rw [equartic]
+          dsimp only [D, a]
+          field_simp [hx₀]
+    have hdP : (y - V.negY x y)^2 = D x := by
+      have h := ordinate_square_sub_discriminant V x y
+      rw [(equation_iff' _ _).mp hxy.1, mul_zero] at h
+      exact sub_eq_zero.mp h
+    let b := (f s * (y - V.negY x y) - V.a₁*a - V.a₃) / 2
+    have hb : b - V.negY a b = f s * (y - V.negY x y) := by
+      simp only [b, negY]
+      ring
+    have hb₀ : b - V.negY a b ≠ 0 := hb ▸ mul_ne_zero hsK₀ hdP₀
+    have hdQ : (b - V.negY a b)^2 = D a := by rw [hb, mul_pow, hdP, hD]
+    have hEq : V.Equation a b := by
+      rw [equation_iff']
+      have h := ordinate_square_sub_discriminant V a b
+      rw [hdQ, show 4*a^3 + V.b₂*a^2 + 2*V.b₄*a + V.b₆ = D a from rfl, sub_self] at h
+      exact (mul_eq_zero.mp h.symm).resolve_left (by norm_num)
+    have hQ := (V.equation_iff_nonsingular_of_Δ_ne_zero hΔ).mp hEq
+    let Q : V.Point := .some a b hQ
+    refine ⟨a, b, hQ, by simp only [a, f, norm_mul, norm_of_residue_ne_zero u hu₀, one_mul], ?_⟩
+    have hAddX : V.addX a a (V.slope a a b b) = x := by
+      apply mul_right_cancel₀ (pow_ne_zero 2 hb₀)
+      rw [tangent_abscissa_mul_ordinate_square V hEq (sub_ne_zero.mp hb₀), hdQ, ← hF]
+    let z := V.addY a a b (V.slope a a b b)
+    have hnot : ¬(a = a ∧ b = V.negY a b) := fun h => hb₀ (sub_eq_zero.mpr h.2)
+    have hZ : V.Nonsingular x z := hAddX ▸ nonsingular_add hQ hQ hnot
+    have hdouble : (2 : ℕ) • Q = Point.some x z hZ := by
+      rw [two_nsmul]
+      change Point.some a b hQ + Point.some a b hQ = _
+      rw [Point.add_some hnot, Point.some.injEq]
+      exact ⟨hAddX, rfl⟩
+    rcases Y_eq_of_X_eq hZ.1 hxy.1 rfl with hz | hz
+    · left
+      exact hdouble.trans (by rw [Point.some.injEq]; exact ⟨rfl, hz⟩)
+    · right
+      exact hdouble.trans (by rw [Point.neg_some, Point.some.injEq]; exact ⟨rfl, hz⟩)
+
+open scoped Classical in
 private theorem exists_half_of_reduction_eq_zero (W : Affine I) [(W.map res).IsElliptic]
     (hp : p ≠ 2) (P : (W.map (algebraMap I K)).Point) (hP : reducePoint W P = 0) :
     ∃ Q : (W.map (algebraMap I K)).Point, reducePoint W Q = 0 ∧ (2 : ℕ) • Q = P := by
@@ -384,66 +473,11 @@ private theorem exists_half_of_reduction_eq_zero (W : Affine I) [(W.map res).IsE
     have ht : res t = 0 := by
       by_contra h
       exact htSmall.ne (norm_of_residue_ne_zero t h)
-    have h₂ : (2 : ZMod p) ≠ 0 := by
-      intro h
-      have hdiv : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa only [Nat.cast_ofNat] using h)
-      exact hp (((Nat.dvd_prime Nat.prime_two).mp hdiv).resolve_left (Fact.out : p.Prime).ne_one)
-    obtain ⟨u, s, hu, hs, hU, hS⟩ := exists_scaled_halving_roots W t ht h₂
-    have hu₀ : res u ≠ 0 := by
-      rw [hu, show (4 : ZMod p) = 2^2 by norm_num]
-      exact pow_ne_zero _ h₂
-    have hs₀ : res s ≠ 0 := by
-      rw [hs, show (8 : ZMod p) = 2^3 by norm_num]
-      exact pow_ne_zero _ h₂
-    have hsK₀ : f s ≠ 0 := norm_ne_zero_iff.mp (by rw [norm_of_residue_ne_zero s hs₀]; exact one_ne_zero)
-    let a := f u*x
-    let D (z : K) := 4*z^3 + V.b₂*z^2 + 2*V.b₄*z + V.b₆
-    let F (z : K) := z^4 - V.b₄*z^2 - 2*V.b₆*z - V.b₈
-    have escale : (f s)^2 * (4 + V.b₂*x⁻¹ + 2*V.b₄*(x⁻¹)^2 + V.b₆*(x⁻¹)^3) =
-        4*(f u)^3 + V.b₂*x⁻¹*(f u)^2 + 2*V.b₄*(x⁻¹)^2*f u + V.b₆*(x⁻¹)^3 := by
-      simpa only [map_mul, map_add, map_pow, map_ofNat, ← map_b₂, ← map_b₄, ← map_b₆, htK] using congrArg f hS
-    have equartic : (f u)^4 - V.b₄*(x⁻¹)^2*(f u)^2 - 2*V.b₆*(x⁻¹)^3*f u - V.b₈*(x⁻¹)^4 =
-        4*(f u)^3 + V.b₂*x⁻¹*(f u)^2 + 2*V.b₄*(x⁻¹)^2*f u + V.b₆*(x⁻¹)^3 := by
-      simpa only [map_mul, map_add, map_sub, map_pow, map_ofNat, ← map_b₂, ← map_b₄, ← map_b₆, ← map_b₈, htK]
-        using congrArg f hU
-    have hD : (f s)^2*D x = D a := by
-      calc
-        _ = ((f s)^2 * (4 + V.b₂*x⁻¹ + 2*V.b₄*(x⁻¹)^2 + V.b₆*(x⁻¹)^3))*x^3 := by
-          dsimp only [D]
-          field_simp [hx₀]
-        _ = _ := by
-          rw [escale]
-          dsimp only [D, a]
-          field_simp [hx₀]
-    have hF : F a = x*D a := by
-      calc
-        _ = ((f u)^4 - V.b₄*(x⁻¹)^2*(f u)^2 - 2*V.b₆*(x⁻¹)^3*f u - V.b₈*(x⁻¹)^4)*x^4 := by
-          dsimp only [F, a]
-          field_simp [hx₀]
-        _ = _ := by
-          rw [equartic]
-          dsimp only [D, a]
-          field_simp [hx₀]
-    have hdP : (y - V.negY x y)^2 = D x := by
-      have h := ordinate_square_sub_discriminant V x y
-      rw [(equation_iff' _ _).mp hxy.1, mul_zero] at h
-      exact sub_eq_zero.mp h
     have hdP₀ : y - V.negY x y ≠ 0 := by
       intro hzero
       have hz : (2 : ℕ) • (Point.some x y hxy) = 0 := by
         rw [two_nsmul, Point.add_of_Y_eq rfl (sub_eq_zero.mp hzero)]
       exact Point.some_ne_zero hxy (eq_zero_of_two_nsmul_eq_zero_of_reduction_eq_zero W hp _ hP hz)
-    let b := (f s * (y - V.negY x y) - V.a₁*a - V.a₃) / 2
-    have hb : b - V.negY a b = f s * (y - V.negY x y) := by
-      simp only [b, negY]
-      ring
-    have hb₀ : b - V.negY a b ≠ 0 := hb ▸ mul_ne_zero hsK₀ hdP₀
-    have hdQ : (b - V.negY a b)^2 = D a := by rw [hb, mul_pow, hdP, hD]
-    have hEq : V.Equation a b := by
-      rw [equation_iff']
-      have h := ordinate_square_sub_discriminant V a b
-      rw [hdQ, show 4*a^3 + V.b₂*a^2 + 2*V.b₄*a + V.b₆ = D a from rfl, sub_self] at h
-      exact (mul_eq_zero.mp h.symm).resolve_left (by norm_num)
     have hΔ : V.Δ ≠ 0 := by
       intro hz
       change (W.map f).Δ = 0 at hz
@@ -451,39 +485,23 @@ private theorem exists_half_of_reduction_eq_zero (W : Affine I) [(W.map res).IsE
       have hW : W.Δ = 0 := FaithfulSMul.algebraMap_injective I K hz
       apply (W.map res).isUnit_Δ.ne_zero
       rw [map_Δ, hW, map_zero]
-    have hQ := (V.equation_iff_nonsingular_of_Δ_ne_zero hΔ).mp hEq
+    obtain ⟨a,b,hQ,ha,hdouble⟩ := half_scaled W V hΔ hp hxy hx₀ hdP₀ t ht 1
+      (by rwa [one_mul]) (by simp [V, f, map_b₂]) (by simp [V, f, map_b₄])
+      (by simp [V, f, map_b₆]) (by simp [V, f, map_b₈])
     let Q : V.Point := .some a b hQ
-    have hlarge : 1 < ‖a‖ := by dsimp [a]; rwa [norm_mul, norm_of_residue_ne_zero u hu₀, one_mul]
+    have hlarge : 1 < ‖a‖ := ha.symm ▸ hx
     have hred : reducePoint W Q = 0 := by
       change reducePoint W (Point.some a b hQ) = 0
       simp only [reducePoint, dif_neg (fun h : ‖a‖ ≤ 1 ∧ ‖b‖ ≤ 1 => hlarge.not_ge h.1)]
       rfl
-    have hAddX : V.addX a a (V.slope a a b b) = x := by
-      apply mul_right_cancel₀ (pow_ne_zero 2 hb₀)
-      rw [tangent_abscissa_mul_ordinate_square V hEq (sub_ne_zero.mp hb₀), hdQ, ← hF]
-    let z := V.addY a a b (V.slope a a b b)
-    have hnot : ¬(a = a ∧ b = V.negY a b) := fun h => hb₀ (sub_eq_zero.mpr h.2)
-    have hZ : V.Nonsingular x z := hAddX ▸ nonsingular_add hQ hQ hnot
-    have hdouble : (2 : ℕ) • Q = Point.some x z hZ := by
-      rw [two_nsmul]
-      change Point.some a b hQ + Point.some a b hQ = _
-      rw [Point.add_some hnot, Point.some.injEq]
-      exact ⟨hAddX, rfl⟩
-    rcases Y_eq_of_X_eq hZ.1 hxy.1 rfl with hz | hz
-    · refine ⟨Q, hred, hdouble.trans ?_⟩
-      rw [Point.some.injEq]
-      exact ⟨rfl, hz⟩
+    rcases hdouble with he | he
+    · exact ⟨Q,hred,he⟩
     · refine ⟨-Q, ?_, ?_⟩
       · change reductionHom W (-Q) = 0
         rw [map_neg, show reductionHom W Q = 0 from hred, neg_zero]
-      · have hneg : (2 : ℕ) • (-Q) = -((2 : ℕ) • Q) := by
-          simp only [two_nsmul]
-          abel
-        rw [hneg, hdouble]
-        have he : Point.some x z hZ = -Point.some x y hxy := by
-          rw [Point.neg_some, Point.some.injEq]
-          exact ⟨rfl, hz⟩
-        rw [he, neg_neg]
+      · change (2 : ℕ) • Q = -Point.some x y hxy at he
+        have hn : (2 : ℕ) • (-Q) = -((2 : ℕ) • Q) := by simp only [two_nsmul]; abel
+        rw [hn, he, neg_neg]
 
 open scoped Classical in
 /-- Doubling is bijective on the kernel of reduction at an odd prime. -/

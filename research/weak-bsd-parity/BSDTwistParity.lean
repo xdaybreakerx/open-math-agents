@@ -241,9 +241,9 @@ theorem exists_padic_uniformizer_unit (p : HeightOneSpectrum (𝓞 ℚ)) (d : �
       have hq : (q.val : K) ≠ 0 := Nat.cast_ne_zero.mpr q.property.ne_zero
       rw [mul_left_comm, mul_inv_cancel₀ hq, mul_one]
 
-/-- The norm index vanishes at a large good prime where the twist parameter is a unit. -/
+/-- The norm index vanishes at a good odd prime where the twist parameter is a unit. -/
 theorem localNormIndex_eq_zero_of_good_prime (p : HeightOneSpectrum (𝓞 ℚ))
-    (hq : 64 ≤ (Rat.HeightOneSpectrum.primesEquiv p).val)
+    (hq : (Rat.HeightOneSpectrum.primesEquiv p).val ≠ 2)
     (hGood : hasSmoothIntegralModel p (localCurve A (.inr p))) (hUnit : p.valuation ℚ d = 1) :
     localNormIndex (completionMap (.inr p)) A hr hs = 0 := by
   let q := Rat.HeightOneSpectrum.primesEquiv p
@@ -254,16 +254,17 @@ theorem localNormIndex_eq_zero_of_good_prime (p : HeightOneSpectrum (𝓞 ℚ))
   let := hV₀'
   exact localNormIndex_eq_zero_of_padic_model (completionMap (.inr p)) A hr hs e V₀ hV₀ hq u hu hd'
 
-private theorem eventually_large_prime : ∀ᶠ p : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
-    64 ≤ (Rat.HeightOneSpectrum.primesEquiv p).val := by
-  have hf : {p : HeightOneSpectrum (𝓞 ℚ) | (Rat.HeightOneSpectrum.primesEquiv p).val < 64}.Finite :=
-    (Set.finite_lt_nat 64).preimage (Subtype.val_injective.comp Rat.HeightOneSpectrum.primesEquiv.injective).injOn
-  filter_upwards [hf.eventually_cofinite_notMem] with p hq using le_of_not_gt hq
+private theorem eventually_odd_prime : ∀ᶠ p : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
+    (Rat.HeightOneSpectrum.primesEquiv p).val ≠ 2 := by
+  have hf : {p : HeightOneSpectrum (𝓞 ℚ) | (Rat.HeightOneSpectrum.primesEquiv p).val = 2}.Finite :=
+    (Set.finite_singleton (2 : ℕ)).preimage
+      (Subtype.val_injective.comp Rat.HeightOneSpectrum.primesEquiv.injective).injOn
+  exact hf.eventually_cofinite_notMem
 
 include hd in
 theorem eventually_localNormIndex_eq_zero : ∀ᶠ p : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
     localNormIndex (completionMap (.inr p)) A hr hs = 0 := by
-  filter_upwards [eventually_good_twist_primes A hd, eventually_large_prime] with p h hq
+  filter_upwards [eventually_good_twist_primes A hd, eventually_odd_prime] with p h hq
   exact localNormIndex_eq_zero_of_good_prime A hr hs p hq h.1 h.2.2.2
 
 /-- The local twisted condition, viewed as an F₂-subspace of the original
@@ -282,7 +283,7 @@ theorem twistedCondition_eq_of_square (v : Place) (hsquare : ∃ a : Completion 
 theorem eventually_twistedCondition_eq : ∀ᶠ p : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
     letI : CharZero (Completion (.inr p)) := charZero_of_injective_ringHom (completionMap (.inr p)).injective
     twistedCondition A hr hs hd (.inr p) = originalSubmodule (localCurve A (.inr p)) := by
-  filter_upwards [eventually_good_twist_primes A hd, eventually_large_prime] with p h hq
+  filter_upwards [eventually_good_twist_primes A hd, eventually_odd_prime] with p h hq
   let q := Rat.HeightOneSpectrum.primesEquiv p
   let : Fact q.val.Prime := ⟨q.property⟩
   let e := (Rat.HeightOneSpectrum.adicCompletion.padicEquiv p).toAlgEquiv.toRingEquiv
@@ -413,6 +414,31 @@ private theorem finrank_twistedSelmer_eq :
   let j : T ≃+ U := selmerEquivTwistedSelmerSubgroup A hr hs hd
   let i := LinearEquiv.ofBijective (j.toAddMonoidHom.toZModLinearMap 2) j.bijective
   exact i.symm.finrank_eq.trans (finrank_selmerSubgroup_eq (twist A d))
+
+theorem relaxed_finite : Finite (relaxedSelmer A S) := by
+  let (v : S) : FiniteDimensional (ZMod 2) (H1 (localCurve A v.val)) :=
+    finiteDimensional_cohomology A v.val
+  exact finite_relaxedSelmer A S
+
+noncomputable abbrev originalPreimage :=
+  (Submodule.pi Set.univ (fun v : S => originalSubmodule (localCurve A v.val))).comap
+    (finiteLocalization A S)
+
+noncomputable abbrev twistedPreimage :=
+  (Submodule.pi Set.univ (fun v : S => twistedCondition A hr hs hd v.val)).comap
+    (finiteLocalization A S)
+
+theorem originalPreimage_dimension :
+    Module.finrank (ZMod 2) (originalPreimage A S) = BSDClassicalFiniteSelmer.classicalTwoDimension A :=
+  (finrank_preimage A S (selmer_le_relaxed A S) _ (mem_originalPreimage_iff A S)).trans
+    (finrank_selmerSubgroup_eq A)
+
+theorem twistedPreimage_dimension
+    (hout : ∀ v : Place, v ∉ S → twistedCondition A hr hs hd v = originalSubmodule (localCurve A v)) :
+    Module.finrank (ZMod 2) (twistedPreimage A hr hs hd S) =
+      BSDClassicalFiniteSelmer.classicalTwoDimension (twist A d) :=
+  (finrank_preimage A S (twistedSelmer_le_relaxed A hr hs hd S hout) _
+    (mem_twistedPreimage_iff A hr hs hd S hout)).trans (finrank_twistedSelmer_eq A hr hs hd)
 
 /-- The global parity comparison for a curve and its twist follows from
 the local quadratic spaces and the Lagrangian property of the localization image. -/

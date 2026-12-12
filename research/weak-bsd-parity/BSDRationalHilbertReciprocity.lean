@@ -416,7 +416,7 @@ private theorem generator_padVal_zero (q : Nat.Primes) (i : Option Nat.Primes) (
     rw [Int.natAbs_natCast]
     exact padicValNat.eq_zero_of_not_dvd (mt (Nat.prime_dvd_prime_iff_eq q.property r.property).mp hqr)
 
-private theorem generator_valuation_zero (q : Nat.Primes) [Fact q.val.Prime]
+theorem generator_valuation_zero (q : Nat.Primes) [Fact q.val.Prime]
     (i : Option Nat.Primes) (h : i ≠ some q) : (((generator i : ℚ) : ℚ_[q.val])).valuation = 0 := by
   rw [coe_generator, Rat.cast_intCast, Padic.valuation_intCast, generator_padVal_zero q i h]
   rfl

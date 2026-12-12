@@ -417,6 +417,11 @@ noncomputable def oddSymbol : Kˣ →* Kˣ →* ℤˣ :=
   MonoidHom.mk' (fun a => MonoidHom.mk' (oddValue a) (oddValue_mul_right a))
     (fun a a' => MonoidHom.ext (oddValue_mul_left a a'))
 
+theorem oddSymbol_comm (a b : Kˣ) : oddSymbol a b = oddSymbol b a := by
+  change oddValue a b = oddValue b a
+  unfold oddValue
+  rw [mul_comm (a : K).valuation (b : K).valuation, mul_right_comm]
+
 private theorem intUnit_zpow_mod_two (u : ℤˣ) (n : ℤ) : u^n = u^(n % 2) := by
   have h2 : u^(2 : ℤ) = 1 := Int.units_sq u
   calc

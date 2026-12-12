@@ -62,7 +62,7 @@ private theorem even_finrank_of_alternating (C : LinearMap.BilinForm 𝔽₂ V) 
   rw [hcard] at hk
   exact ⟨k, (Nat.pow_right_injective (by decide : 2 ≤ (2 : ℕ)) hk).trans (two_mul k)⟩
 
-private theorem even_rank_alternating (C : LinearMap.BilinForm 𝔽₂ V) (ha : C.IsAlt) :
+theorem even_rank_alternating (C : LinearMap.BilinForm 𝔽₂ V) (ha : C.IsAlt) :
     Even (finrank 𝔽₂ V - finrank 𝔽₂ C.ker) := by
   obtain ⟨U, hU⟩ := C.ker.exists_isCompl
   have he := Submodule.finrank_add_eq_of_isCompl hU
@@ -109,7 +109,7 @@ private theorem orth_sup (S T : Submodule 𝔽₂ V) :
   obtain ⟨s, hS, t, hT, rfl⟩ := Submodule.mem_sup.mp hu
   simp only [map_add, LinearMap.add_apply, hs s hS, ht t hT, add_zero]
 
-private theorem orth_inf (hnd : (polarForm q).Nondegenerate) (S T : Submodule 𝔽₂ V) :
+theorem orth_inf (hnd : (polarForm q).Nondegenerate) (S T : Submodule 𝔽₂ V) :
     (polarForm q).orthogonal (S ⊓ T) =
       (polarForm q).orthogonal S ⊔ (polarForm q).orthogonal T := by
   have h := orth_sup q ((polarForm q).orthogonal S) ((polarForm q).orthogonal T)
@@ -117,7 +117,7 @@ private theorem orth_inf (hnd : (polarForm q).Nondegenerate) (S T : Submodule �
     BilinForm.orthogonal_orthogonal hnd (polar_refl q)] at h
   rw [← h, BilinForm.orthogonal_orthogonal hnd (polar_refl q)]
 
-private theorem lagrangian_finrank (hnd : (polarForm q).Nondegenerate)
+theorem lagrangian_finrank (hnd : (polarForm q).Nondegenerate)
     {S : Submodule 𝔽₂ V} (h : (polarForm q).orthogonal S = S) :
     finrank 𝔽₂ S + finrank 𝔽₂ S = finrank 𝔽₂ V := by
   have he := (polarForm q).finrank_add_finrank_orthogonal' S
@@ -320,7 +320,7 @@ section LocalProduct
 variable {ι : Type*} [Fintype ι] {M : ι → Type*}
   [∀ i, AddCommGroup (M i)] [∀ i, Module 𝔽₂ (M i)]
 
-private theorem polar_pi_single (q : ∀ i, QuadraticForm 𝔽₂ (M i)) (x : ∀ i, M i)
+theorem polar_pi_single (q : ∀ i, QuadraticForm 𝔽₂ (M i)) (x : ∀ i, M i)
     [DecidableEq ι] (i : ι) (y : M i) :
     polarForm (QuadraticMap.pi q) (Pi.single i y) x = polarForm (q i) y (x i) := by
   change QuadraticMap.polar (QuadraticMap.pi q) (Pi.single i y) x = _
@@ -330,7 +330,7 @@ private theorem polar_pi_single (q : ∀ i, QuadraticForm 𝔽₂ (M i)) (x : �
   rw [QuadraticMap.Ring.polar_pi, hsum, Pi.single_eq_same]
   rfl
 
-private theorem polar_pi_nondegenerate (q : ∀ i, QuadraticForm 𝔽₂ (M i))
+theorem polar_pi_nondegenerate (q : ∀ i, QuadraticForm 𝔽₂ (M i))
     (hnd : ∀ i, (polarForm (q i)).Nondegenerate) : (polarForm (QuadraticMap.pi q)).Nondegenerate := by
   classical
   have hr (x : ∀ i, M i) (hx : ∀ y, polarForm (QuadraticMap.pi q) y x = 0) : x = 0 := by
@@ -341,7 +341,7 @@ private theorem polar_pi_nondegenerate (q : ∀ i, QuadraticForm 𝔽₂ (M i))
     exact hx _
   exact ⟨fun x hx => hr x (fun y => polar_refl (QuadraticMap.pi q) x y (hx y)), hr⟩
 
-private theorem lagrangian_pi (q : ∀ i, QuadraticForm 𝔽₂ (M i))
+theorem lagrangian_pi (q : ∀ i, QuadraticForm 𝔽₂ (M i))
     (X : ∀ i, Submodule 𝔽₂ (M i)) (hX : ∀ i, Lagrangian (q i) (X i)) :
     Lagrangian (QuadraticMap.pi q) (Submodule.pi Set.univ X) := by
   constructor
@@ -367,7 +367,7 @@ private theorem lagrangian_pi (q : ∀ i, QuadraticForm 𝔽₂ (M i))
 
 variable [∀ i, FiniteDimensional 𝔽₂ (M i)]
 
-private theorem finrank_pi_submodule (X : ∀ i, Submodule 𝔽₂ (M i)) :
+theorem finrank_pi_submodule (X : ∀ i, Submodule 𝔽₂ (M i)) :
     finrank 𝔽₂ (Submodule.pi Set.univ X) = ∑ i, finrank 𝔽₂ (X i) := by
   let e : Submodule.pi Set.univ X ≃ₗ[𝔽₂] (∀ i, X i) :=
     { toFun := fun x i => ⟨x.val i, x.property i (Set.mem_univ i)⟩
