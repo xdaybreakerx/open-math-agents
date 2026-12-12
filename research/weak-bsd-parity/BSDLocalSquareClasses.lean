@@ -8,7 +8,7 @@ namespace BSDLocalSquareClasses
 open IsLocalRing Polynomial
 open scoped Classical
 
-private theorem exists_square_of_sub_one_mem {R : Type*} [CommRing R] [IsLocalRing R]
+theorem exists_square_of_sub_one_mem {R : Type*} [CommRing R] [IsLocalRing R]
     [HenselianRing R (maximalIdeal R)]
     (u : Rˣ) (hu : (u : R) - 1 ∈ Ideal.span {(4 : R)} * maximalIdeal R) :
     ∃ w : Rˣ, w^2 = u := by
@@ -59,10 +59,10 @@ private theorem finite_unit_squareClasses {R : Type*} [CommRing R] [IsDomain R] 
     obtain ⟨u, rfl⟩ := QuotientGroup.mk'_surjective _ x
     exact ⟨QuotientGroup.mk u, rfl⟩)
 
-private theorem finite_fraction_squareClasses {R K : Type*} [CommRing R] [IsDomain R]
+theorem fraction_surjection {R K : Type*} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-    [Finite (BSDRestrictedSquareClasses.SquareClasses Rˣ)] :
-    Finite (BSDQuadraticCharacters.SquareClasses K) := by
+    : ∃ f : Fin 2 × BSDRestrictedSquareClasses.SquareClasses Rˣ →
+      BSDQuadraticCharacters.SquareClasses K, Function.Surjective f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
   let v := Units.mk0 (algebraMap R K π) (by simpa using hπ.ne_zero)
   let q := QuotientGroup.mk' ((powMonoidHom 2 : Kˣ →* Kˣ).range)
@@ -70,7 +70,7 @@ private theorem finite_fraction_squareClasses {R K : Type*} [CommRing R] [IsDoma
   let mSq := BSDRestrictedSquareClasses.squareClassMap m
   let f (a : Fin 2 × BSDRestrictedSquareClasses.SquareClasses Rˣ) : BSDQuadraticCharacters.SquareClasses K :=
     mSq a.2 * (q v)^a.1.val
-  apply Finite.of_surjective f
+  refine ⟨f, ?_⟩
   intro x
   obtain ⟨a, rfl⟩ := QuotientGroup.mk'_surjective _ x
   obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.exists_units_eq_smul_zpow_of_irreducible hπ a.ne_zero
@@ -105,7 +105,8 @@ theorem finite_squareClasses (K : Type*) [Field K] [CharZero K] [ValuativeRel K]
   let : Finite (BSDRestrictedSquareClasses.SquareClasses 𝒪[K]ˣ) :=
     finite_unit_squareClasses (fun n => Valued.integer.finite_quotient_maximalIdeal_pow_of_finite_residueField
       hres n)
-  exact finite_fraction_squareClasses (R := 𝒪[K])
+  obtain ⟨f, hf⟩ := fraction_surjection (R := 𝒪[K]) (K := K)
+  exact Finite.of_surjective f hf
 
 /-- The cardinality of square classes only depends on the underlying field. -/
 theorem finite_of_ringEquiv {K L : Type*} [Field K] [Field L] (e : K ≃+* L)

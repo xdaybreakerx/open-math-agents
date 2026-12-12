@@ -30,6 +30,12 @@ At every prime on the ramified support, `BSDRamifiedTwist.quotientEquiv` identif
 
 `BSDLocalSplitting.dual_exists` constructs an abstract identification of one product with the dual of the other. `BSDLocalSplitting.reciprocity` proves the required global rank and reciprocity statement if that identification satisfies two arithmetic properties. Every relaxed class must split into two components that pair to zero. Every twisted tuple annihilating all original components must lift to a global class with zero original component. The abstract dimension calculation alone gives neither property.
 
+## Local splitting and forms
+
+`BSDOrbitDimension.upper` bounds the order of local H¹ with two-torsion coefficients by the square of the order of the local rational two-torsion, at any odd prime. The proof adds one quadratic character to the cocycle, then records one character on each stabilizer of a nonzero geometric point of order two, using one representative per Galois orbit. Each stabilizer allows at most four characters. The extra character has four choices. Counting the orbits gives the bound.
+
+At the ramified primes of the allowed twists, `BSDLocalComplement.compl` combines that bound with the disjointness and dimensions of the two Kummer images. This proves that every local class splits uniquely into the two components. `BSDLocalComplement.projections` constructs the resulting maps on the relaxed group. `BSDLocalForms.local_forms` proves that nondegenerate quadratic forms exist locally with both images Lagrangian. The global cancellation and lifting conditions remain to be established for a compatible choice of forms.
+
 ## Central values and derivatives
 
 Given a matching Fricke model of level at most 26, `BSDSmallLevel.order` proves that the central order is zero or one. The proof folds the Mellin integral at the symmetry point, expands the two resulting integrals in Fourier coefficients, and bounds the tail using the estimate |aₙ| ≤ n². The first term dominates at these levels. The series tests and truncation bounds also apply at larger levels.
@@ -53,4 +59,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDLocalSplitting` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDLocalForms` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
