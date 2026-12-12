@@ -52,19 +52,20 @@ Choose a finite set T containing infinity, 2, the twist support, and all primes 
 
 `BSDOutsideSupport.finite_parity` establishes parity of the two finite Selmer dimensions for the allowed twists conditional on a purely local bound. The original Kummer image must have dimension at least one over the reals, three at 2, and two at all odd primes. `BSDCoordinateValuation.kernel` proves that with this bound the outside conditions are precisely even valuation in both coordinates. `BSDSplitReal.large` proves the real bound. At a finite place, `BSDNearCompact.finite_index` proves that points sufficiently near infinity form a subgroup of finite index. This subgroup has no nonzero two-torsion. At 2 one can choose it so doubling fails to be onto, by the duplication formula and the existence of arbitrarily large abscissas. Counting the index of doubling gives the required dimensions in `BSDSplitPadic.all`, with no restriction on reduction at these places.
 
-`BSDSplitParity.finite_parity` proves that the finite 2-Selmer dimensions have the same parity for the split models and allowed twists above. `BSDSplitParity.parity_iff` proves that equality of classical Selmer corank parity is equivalent to equality of the reduced Sha corrections modulo two. The latter equality and the general nonsplit case remain open.
+`BSDSplitParity.finite_parity` proves that the finite 2-Selmer dimensions have the same parity for the split models and allowed twists above. `BSDSplitParity.parity_iff` proves that equality of classical Selmer corank parity is equivalent to equality of the reduced Sha corrections modulo two. `BSDSplitReciprocity.comparison` supplies the maps required by the original arithmetic input. The reduced Sha equality and the general nonsplit case remain open.
 
 ## Central values and derivatives
 
 Given a matching Fricke model of level at most 26, `BSDSmallLevel.order` proves that the central order is zero or one. The proof folds the Mellin integral at the symmetry point, expands the two resulting integrals in Fourier coefficients, and bounds the tail using the estimate |aₙ| ≤ n². The first term dominates at these levels. The series tests and truncation bounds also apply at larger levels.
 
-`BSDMomentReduction.weakBSD` proves the original rational weak BSD statement **conditionally**. Five inputs remain.
+`BSDRemainingInput.weakBSD` proves the original rational weak BSD statement **conditionally**. The first five inputs below suffice for the parity witness in `BSDRemainingInput.parity`.
 
 1. Matching Fricke models for all rational elliptic curves.
 2. For each model and nonzero modulus, a positive squarefree twist satisfying the prescribed local square conditions with nonzero ordinary or logarithmic moment.
 3. Rank agreement and finite 2-primary Sha at central orders zero and one.
-4. For the allowed twists, either the inert condition or the reciprocity statement in `BSDCrossPairing`, together with equal parity of the reduced Sha corrections.
-5. At levels above 26 where both series tests fail and the order a is at least two, rank at least a and classical 2-primary Selmer corank at most a + 1.
+4. For nonsplit models and allowed twists outside the inert family, the reciprocity statement in `BSDCrossPairing`.
+5. Equal parity of the reduced Sha corrections for all allowed twists.
+6. At levels above 26 where both series tests fail and the order a is at least two, rank at least a and classical 2-primary Selmer corank at most a + 1.
 
 [Dokchitser–Dokchitser, §4.6, Theorem 4.19](https://arxiv.org/pdf/math/0610290#page=26) provides context for the parity goal. The paper cites Monsky for the case p = 2. The theorem and the required twist nonvanishing result are not formalized here.
 
@@ -77,4 +78,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDSplitParity` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDRemainingInput` and `BSDTwistExample` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
