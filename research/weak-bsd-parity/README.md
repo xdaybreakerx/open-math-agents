@@ -36,6 +36,12 @@ At every prime on the ramified support, `BSDRamifiedTwist.quotientEquiv` identif
 
 At the ramified primes of the allowed twists, `BSDLocalComplement.compl` combines that bound with the disjointness and dimensions of the two Kummer images. This proves that every local class splits uniquely into the two components. `BSDLocalComplement.projections` constructs the resulting maps on the relaxed group. `BSDLocalForms.local_forms` proves that nondegenerate quadratic forms exist locally with both images Lagrangian. The global cancellation and lifting conditions remain to be established for a compatible choice of forms.
 
+## A global calculation for split cubic models
+
+For y² = (x−a)(x−b)(x−c) with distinct rational roots, put A = (a−b)(a−c) and B = (b−a)(b−c). For descent coordinates u and v the sign at each place is the Hilbert symbol (uA, vB). `BSDSplitRestriction.on_image` and `BSDSplitTwistConic.on_twist` show that this symbol is trivial on both Kummer images by producing a solution of the conic X² = uA + vB Y².
+
+`BSDSplitGlobal.coordinates` constructs rational representatives of the two square classes for every relaxed Selmer class and proves that the product of these signs over the relaxed places is one. It uses Hilbert reciprocity and compatibility of the descent coordinates with restriction. This result assumes a split cubic model. The relation to a nondegenerate quadratic form and the global lifting argument require further work.
+
 ## Central values and derivatives
 
 Given a matching Fricke model of level at most 26, `BSDSmallLevel.order` proves that the central order is zero or one. The proof folds the Mellin integral at the symmetry point, expands the two resulting integrals in Fourier coefficients, and bounds the tail using the estimate |aₙ| ≤ n². The first term dominates at these levels. The series tests and truncation bounds also apply at larger levels.
@@ -59,4 +65,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDLocalForms` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` `BSDLocalForms` and `BSDSplitTwistConic` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
