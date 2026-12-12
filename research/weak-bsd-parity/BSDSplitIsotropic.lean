@@ -36,24 +36,25 @@ theorem sign (x : F) (z : ℤ) (hz : IsUnit z) (he : x = 0 ↔ z = 1) : (-1 : �
     exact hj.symm
 
 include hE in
-theorem isotropic (q : ∀ v : S, QuadraticForm F (M v))
-    (hq : ∀ v, Compatible E hab hac hbc v (q v)) :
-    ∀ y ∈ (loc).range, QuadraticMap.pi q y = 0 := by
+theorem isotropic (T : Finset BSDTwistParity.Place) (q : ∀ v : T, QuadraticForm F (H1 (localCurve E v.val)))
+    (hq : ∀ (v : T) (C : cocycles E) (u w : ℚˣ), Witness E a C u → Witness E b C w →
+      (q v (restriction E v.val (classOf E C)) = 0 ↔ obstruction a b c hab hac hbc u w v.val = 1)) :
+    ∀ y ∈ (finiteLocalization E T).range, QuadraticMap.pi q y = 0 := by
   rintro _ ⟨x,rfl⟩
-  obtain ⟨C,u,w,hC,hu,hw,hprod⟩ := BSDSplitGlobal.coordinates E hE hab hac hbc S x
+  obtain ⟨C,u,w,hC,hu,hw,hprod⟩ := BSDSplitGlobal.coordinates E hE hab hac hbc T x
   let f := obstruction a b c hab hac hbc u w
-  have hj (v : S) : (-1 : ℤ) ^ (q v (loc x v)).val = f v.val := by
+  have hj (v : T) : (-1 : ℤ) ^ (q v (finiteLocalization E T x v)).val = f v.val := by
     have hc := hq v C u w hu hw
     rw [hC] at hc
     apply sign _ _ _ hc
     unfold obstruction
     exact IsUnit.map _ (Group.isUnit _)
-  have he : (-1 : ℤ) ^ (∑ v : S, (q v (loc x v)).val) = 1 := by
+  have he : (-1 : ℤ) ^ (∑ v : T, (q v (finiteLocalization E T x v)).val) = 1 := by
     rw [← Finset.prod_pow_eq_pow_sum]
     exact (Finset.prod_congr rfl (fun v _ => hj v)).trans
-      ((Finset.prod_coe_sort S f).trans hprod)
+      ((Finset.prod_coe_sort T f).trans hprod)
   rw [QuadraticMap.pi_apply]
-  let n := ∑ v : S, (q v (loc x v)).val
+  let n := ∑ v : T, (q v (finiteLocalization E T x v)).val
   have hev : n % 2 = 0 := by
     rw [neg_one_pow_eq_pow_mod_two n] at he
     by_contra hn
@@ -70,7 +71,7 @@ theorem forms :
       (∀ v, Lagrangian (q v) (twistedCondition E hr hs hd v.val)) ∧
       ∀ y ∈ (loc).range, QuadraticMap.pi q y = 0 := by
   choose q hn hx hy hc using local_choice E hE hab hac hbc hr hs hd h hsf
-  exact ⟨q,hn,hx,hy,isotropic E hE hab hac hbc q hc⟩
+  exact ⟨q,hn,hx,hy,isotropic E hE hab hac hbc S q hc⟩
 
 theorem half_bound {V : Type*} [AddCommGroup V] [Module F V] [FiniteDimensional F V]
     (q : QuadraticForm F V) (hn : (polarForm q).Nondegenerate) (T : Submodule F V)

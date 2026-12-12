@@ -42,7 +42,15 @@ For y² = (x−a)(x−b)(x−c) with distinct rational roots, put A = (a−b)(a�
 
 `BSDSplitGlobal.coordinates` constructs rational representatives of the two square classes for every relaxed Selmer class and proves that the product of these signs over the relaxed places is one. It uses Hilbert reciprocity and compatibility of the descent coordinates with restriction. This result assumes a split cubic model.
 
-For the positive squarefree twists allowed above, `BSDSplitIsotropic.forms` proves that these signs give nondegenerate quadratic forms at the ramified primes. Both local Kummer images are Lagrangian, and the sum of the forms vanishes on every relaxed global class. Thus `BSDSplitIsotropic.upper` bounds the dimension of the localization image by half the local dimension. `BSDSplitIsotropic.duality_of_lower` gives the required duality data conditional on the reverse inequality. This leaves the lower bound, the reduced Sha correction, and the extension beyond split cubic models open.
+For the positive squarefree twists allowed above, `BSDSplitIsotropic.forms` proves that these signs give nondegenerate quadratic forms at the ramified primes. Both local Kummer images are Lagrangian, and the sum of the forms vanishes on every relaxed global class. Thus `BSDSplitIsotropic.upper` bounds the dimension of the localization image by half the local dimension. `BSDSplitIsotropic.duality_of_lower` gives the required duality data conditional on the reverse inequality.
+
+## Counting global classes
+
+`BSDSplitDescent.equiv` identifies H¹ with two square classes over any field of characteristic zero for a split model. `BSDSplitAllPlaces.local_form` extends the local conic calculation to all completions, including 2 and the real place.
+
+Choose a finite set T containing infinity, 2, the twist support, and all primes where the roots fail to be integral and distinct modulo the prime. `BSDSupportedUnits.distinguish` recovers the choice of signs and prime factors of supported products from their local square classes. Using two such products gives 2|T| independent choices of bits. This suffices for half the local dimension by `BSDSplitDimension.dimension_sum`. The argument requires the classes to satisfy the original conditions off T. `BSDLocalizationProjection.orthogonal_projection` then removes the extra places, assuming the local Kummer images there are Lagrangian.
+
+`BSDOutsideSupport.finite_parity` establishes parity of the two finite Selmer dimensions for the allowed twists conditional on a purely local bound. The original Kummer image must have dimension at least one over the reals, three at 2, and two at all odd primes. `BSDCoordinateValuation.kernel` proves that with this bound the outside conditions are precisely even valuation in both coordinates. `BSDSplitReal.large` proves the real bound. `BSDLocalDoublingIndex.lower` gives a group-theoretic criterion for the remaining finite places. The reduced Sha correction and the extension beyond split curves remain open.
 
 ## Central values and derivatives
 
@@ -67,4 +75,4 @@ lake build FormalConjectures.Millennium.BSD
 lake env python3 /path/to/research/weak-bsd-parity/build.py
 ```
 
-The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDSplitIsotropic` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.
+The build script compiles the local import closures of `BSDMomentReduction`, `BSDTwistExample` and `BSDLocalDoublingIndex` and prints the axiom audits in those sources. Pass module names as arguments to build other parts of the snapshot. The checked reduction dependencies are included under `OMAReductions`. Build outputs go into `.build/`.

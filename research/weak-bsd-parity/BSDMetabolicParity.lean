@@ -109,7 +109,7 @@ private theorem orth_sup (S T : Submodule 𝔽₂ V) :
   obtain ⟨s, hS, t, hT, rfl⟩ := Submodule.mem_sup.mp hu
   simp only [map_add, LinearMap.add_apply, hs s hS, ht t hT, add_zero]
 
-private theorem orth_inf (hnd : (polarForm q).Nondegenerate) (S T : Submodule 𝔽₂ V) :
+theorem orth_inf (hnd : (polarForm q).Nondegenerate) (S T : Submodule 𝔽₂ V) :
     (polarForm q).orthogonal (S ⊓ T) =
       (polarForm q).orthogonal S ⊔ (polarForm q).orthogonal T := by
   have h := orth_sup q ((polarForm q).orthogonal S) ((polarForm q).orthogonal T)
@@ -320,7 +320,7 @@ section LocalProduct
 variable {ι : Type*} [Fintype ι] {M : ι → Type*}
   [∀ i, AddCommGroup (M i)] [∀ i, Module 𝔽₂ (M i)]
 
-private theorem polar_pi_single (q : ∀ i, QuadraticForm 𝔽₂ (M i)) (x : ∀ i, M i)
+theorem polar_pi_single (q : ∀ i, QuadraticForm 𝔽₂ (M i)) (x : ∀ i, M i)
     [DecidableEq ι] (i : ι) (y : M i) :
     polarForm (QuadraticMap.pi q) (Pi.single i y) x = polarForm (q i) y (x i) := by
   change QuadraticMap.polar (QuadraticMap.pi q) (Pi.single i y) x = _
