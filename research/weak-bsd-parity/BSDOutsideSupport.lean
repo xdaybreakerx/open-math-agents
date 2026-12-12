@@ -86,26 +86,33 @@ theorem good (hr : real ∈ T) (ht : two ∈ T) (hc : ∀ p : R, Sum.inr p ∉ T
 
 
 include hE hab hac hbc in
-theorem duality {d : ℕ} (hd : (d : ℚ) ≠ 0) (h : SplitOutsideGood E d) (hsf : Squarefree d)
-    (hl : ∀ v, Large E v) : BSDPrimeComparison.DualityData E d hd := by
+theorem lower (S : Finset P) (hl : ∀ v, Large E v) :
+    finrank F (∀ v : S, originalSubmodule (localCurve E v.val)) ≤
+      finrank F (finiteLocalization E S).range := by
   have he : ∀ᶠ p : R in Filter.cofinite, Clean a b c p :=
     BSDContinuousCohomology.eventually_split_roots_integral_and_separated hab hac hbc
   let B : Set R := {p | ¬ Clean a b c p}
   have hf : B.Finite := Filter.eventually_cofinite.mp he
-  let U : Finset P := insert real (insert two (support d ∪ hf.toFinset.image Sum.inr))
+  let U : Finset P := insert real (insert two (S ∪ hf.toFinset.image Sum.inr))
   have hr : real ∈ U := by simp [U]
   have ht : two ∈ U := by simp [U]
-  have hs : support d ⊆ U := fun v hv => by simp [U,hv]
+  have hs : S ⊆ U := fun v hv => by simp [U,hv]
   have hc (p : R) (hp : Sum.inr p ∉ U) : Clean a b c p := by
     by_contra hn
     have hm : p ∈ B := hn
     exact hp (by simp [U,hm])
+  exact BSDSplitReduction.lower E hE hab hac hbc S U hs hr ht
+    (good U E hE hab hac hbc hr ht hc (fun v _ => hl v)) (fun v _ _ => hl v)
+
+include hE hab hac hbc in
+theorem duality {d : ℕ} (hd : (d : ℚ) ≠ 0) (h : SplitOutsideGood E d) (hsf : Squarefree d)
+    (hl : ∀ v, Large E v) : BSDPrimeComparison.DualityData E d hd := by
   obtain ⟨r,hr'⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap ℚ (AlgebraicClosure ℚ) (d : ℚ))
     (n := 2) (by decide)
   have hn : r ≠ 0 := fun h => (map_ne_zero (algebraMap ℚ (AlgebraicClosure ℚ))).mpr hd
     (by rw [← hr',h]; simp)
-  exact BSDSplitReduction.duality E hE hab hac hbc hn hr' hd h hsf U hs hr ht
-    (good U E hE hab hac hbc hr ht hc (fun v _ => hl v)) (fun v _ _ => hl v)
+  exact BSDSplitIsotropic.duality_of_lower E hE hab hac hbc hn hr' hd h hsf
+    (lower E hE hab hac hbc (support d) hl)
 
 open BSDClassicalFiniteSelmer BSDQuadraticTwist in
 include hE hab hac hbc in

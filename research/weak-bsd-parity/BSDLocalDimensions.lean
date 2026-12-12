@@ -8,7 +8,7 @@ open BSDLocalKummerNorm BSDTwoKummer BSDLocalKummerCohomology BSDTwoSelmerLocali
 open BSDGoodComparison BSDRamifiedSupport BSDGoodReductionPoints BSDQuadraticNorm
 open scoped Classical Padic
 
-private theorem card_doubles {U V : Type*} [AddCommGroup U] [AddCommGroup V] (j : U ≃+ V) :
+theorem card_doubles {U V : Type*} [AddCommGroup U] [AddCommGroup V] (j : U ≃+ V) :
     Nat.card (U ⧸ (nsmulAddMonoidHom (2 : ℕ) : U →+ U).range) =
     Nat.card (V ⧸ (nsmulAddMonoidHom (2 : ℕ) : V →+ V).range) := by
   refine Nat.card_congr (QuotientAddGroup.congr _ _ j ?_).toEquiv
